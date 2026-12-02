@@ -1,0 +1,17 @@
+
+Breakpoints via int3: vector 03h
+opcode at Int3Site = CC  next byte = 05
+vector 03h: handler installed
+patch: Bp1 orig=90 now=CC  Bp2 orig=90 now=CC
+int3 hit #0001 IP=02AC AX=0001 BP-addr=02AB
+ -> byte restored, IP-- (continue)
+int3 hit #0002 IP=02B0 AX=0011 BP-addr=02AF
+ -> byte restored, IP-- (continue)
+int3 hit #0003 IP=02B4 AX=0111 BP-addr=02B3
+ -> static int3: no restore, no IP-- (continue)
+after run: Bp1=90  Bp2=90
+
+--- summary ---
+Hits  = 0003  AX=1111
+Check: 3 hits (2 patched + 1 static), AX=0001+0010+0100+1000=1111
+DONE

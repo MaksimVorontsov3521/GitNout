@@ -1,0 +1,9 @@
+
+Debugger: vector 01h, prints AX after each instruction
+AX=0001
+AX=0003
+
+--- summary ---
+Steps = 0002  AX=0003
+Check: add ax,1 -> AX=0001; add ax,2 -> AX=0003
+DONE

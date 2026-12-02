@@ -1,0 +1,12 @@
+
+TF single-step debugger: vector 01h, TF=1
+Step 0001 IP=01E7 AX=0001
+Step 0002 IP=01EA AX=0003
+Step 0003 IP=01EC AX=0003
+Step 0004 IP=01EF AX=0006
+Step 0005 IP=01F1 AX=0006
+
+--- summary ---
+Steps = 0005  AX=0006  BX=0003  CX=0006
+Check: 1+2=3, 3+3=6 => AX=0006 BX=0003 CX=0006
+DONE
