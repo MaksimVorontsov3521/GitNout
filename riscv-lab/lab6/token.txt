@@ -1,0 +1,5 @@
+task=lab6_interrupt --seed 20261202 (a,b,c 0..10)
+answer=solution.s
+token=eNrLSUwys4q3ysyzKkktKiotKIk3srIyMDIzBFNWhuaWZkZGBsbm5noGlobmFiYAZscM5w==
+minted=2026-12-02 17:06:17+03:00
+expires=2026-12-02 17:11:17+03:00

@@ -1,0 +1,5 @@
+task=lab7_vectors --seed 20261202 -e 3 -o '+,&'
+answer=solution.s
+token=eNrLSbSySjKPL7Oyskq1skouybcqKo63sjIyMDIzBBJWhuaWZkZGRuZGJnpmppbGBoYAYDcMqA==
+minted=2026-12-02 17:45:24+03:00
+expires=2026-12-02 17:50:24+03:00

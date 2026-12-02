@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="lpm4x4">
+		<CBX_INST_ENTRY INSTANCE_NAME="|lpm4x4|LPM_MULT:U1|multcore:mult_core|mpar_add:padder|lpm_add_sub:adder[0]" CBX_FILE_NAME="add_sub_c0h.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|lpm4x4|LPM_MULT:U1|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add|lpm_add_sub:adder[0]" CBX_FILE_NAME="add_sub_d0h.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|lpm4x4|LPM_MULT:U1|multcore:mult_core|mpar_add:padder|lpm_add_sub:adder[1]" CBX_FILE_NAME="add_sub_c0h.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

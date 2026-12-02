@@ -1,0 +1,4 @@
+task=lab2_debug --seed 2026120210 --answer 207
+token=eNqzykm0SjKKt0qxsrJKTSpNt7KKNzIwMrOyMgRSVoYGVobmlmaGQGRhpmdiYmxoaAoAWPQMRQ==
+minted=2026-12-02 10:23:06+03:00
+expires=2026-12-02 10:28:06+03:00

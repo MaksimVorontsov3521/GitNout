@@ -1,0 +1,5 @@
+task=lab6_interrupt --seed 202612022 (povyshennoy slozhnosti, a/b/c vsyo int64)
+answer=solution.s
+token=eNrLsUpMsjKzis_Ms7IqSS0qKi2wKok3MjAyMzSyMjAysjI0tzQzMjIwNzXVA2IDQwBiTAze
+minted=2026-12-02 17:12:36+03:00
+expires=2026-12-02 17:17:36+03:00

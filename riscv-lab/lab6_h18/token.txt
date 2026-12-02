@@ -1,0 +1,5 @@
+task=lab6_interrupt --seed 2026120218 --a/b/c 0..10 (chasovoe, prostayа slozhnost)
+answer=solution.s
+token=eNoFwUEKgDAMRcEbSfKVmLzLFAUXBREp9f7OwM0BZ7TOM-Ea4-OdTaZwgQHCE98rpC1TS5XJ1x_s7g8g
+minted=2026-12-02 18:21:23+03:00
+expires=2026-12-02 18:26:23+03:00

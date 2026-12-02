@@ -1,0 +1,5 @@
+task=lab7_vectors --seed 202612022 -o '+,&,|,^,-' (srednyaya slozhnost)
+answer=solution.s
+token=eNoFwVEKgCAQRdEdxcyLcfBuRiz6EwST1t85DOhXtu-5NxNYLzSZKDgIk_CsRTo9_LBqGfEDpgYNvw==
+minted=2026-12-02 17:52:31+03:00
+expires=2026-12-02 17:57:31+03:00

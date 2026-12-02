@@ -1,0 +1,5 @@
+task=lab1_asm_intro --seed 20261202 -l 5 -b 0.2 -m 0 -o '+,-,^,&,|' (sutochnoe, prostoe vyrazhenie)
+answer=solution.s
+token=eNrLsUpMMrSKTyy2AoLc-My8kqJ8EDPeyMrAyMrM0ApIA7GhuaWZkZGZuYGpnrmJoYGJKQDOtw6K
+minted=2026-12-02 18:51:46+03:00
+expires=2026-12-02 18:56:46+03:00

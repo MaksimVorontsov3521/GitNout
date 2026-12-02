@@ -1,0 +1,5 @@
+task=lab1_asm_intro --seed 2026120210
+answer=solution.s
+token=eNoVxFEKgCAQRdEdhaOM9e5mBvsLTKHaP9X5OJ22WzS4T-IYPBdMIqdc7YufkbBV1eQuLWXzIr3eUw7R
+minted=2026-12-02 10:13:19+03:00
+expires=2026-12-02 10:18:19+03:00

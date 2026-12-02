@@ -1,0 +1,2 @@
+﻿docker: Error response from daemon: invalid volume specification: '/run/desktop/mnt/host/d/Desktop/riscv-lab/lab3_h11/solution.s: /app/solution.s:ro': invalid mount config for type "bind": invalid mount path: ' /app/solution.s' mount path must be absolute.
+See 'docker run --help'.

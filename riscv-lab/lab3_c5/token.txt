@@ -1,0 +1,5 @@
+task=lab3_condition -c 5 --seed 202612012
+answer=solution.s
+token=eNrLSbSyskoCYmOr-OT8vJTMkkyr_Lx4IysDIysrMytDIAOIDc0tzQyNTSxNLPWMzM3MzI0BurwOVg==
+minted=2026-12-01 17:22:29+03:00
+expires=2026-12-01 17:27:29+03:00

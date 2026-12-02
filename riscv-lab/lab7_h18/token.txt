@@ -1,0 +1,5 @@
+task=lab7_vectors --seed 2026120218 -e 3 -o '+,&' (chasovoe, prostoy)
+answer=solution.s
+token=eNoFwdEJgDAQRMGOJLeS2-Q1E1TyJwgq1u8M57ab8TGP9-J-GKIgyFAR0Qj3lGqTl9U1u39-oQ0l
+minted=2026-12-02 18:37:07+03:00
+expires=2026-12-02 18:42:07+03:00

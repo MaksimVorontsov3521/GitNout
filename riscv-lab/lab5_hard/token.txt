@@ -1,0 +1,5 @@
+task=lab5_daemon --seed 20261201 (8 leds/8 buttons)
+answer=solution.s
+token=eNrLSUyyMo23skpJTM3Nz4u3MjKwMjIzNLIyMLQyNLc0MzQxMLA01zMzsjA3NQcAGmULOA==
+minted=2026-12-01 18:48:17+03:00
+expires=2026-12-01 18:53:17+03:00

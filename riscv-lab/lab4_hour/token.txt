@@ -1,0 +1,5 @@
+task=lab4_string --seed 2026120210
+answer=solution.s
+token=eNqzyrFKTDKJt7IqLinKzEuPNzIwMrMytDIysDKysjI0sDI0tzQztDSzMLLQMzW2MDcHAE2kDEI=
+minted=2026-12-02 10:33:48+03:00
+expires=2026-12-02 10:38:48+03:00

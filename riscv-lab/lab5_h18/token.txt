@@ -1,0 +1,5 @@
+task=lab5_daemon --seed 2026120218 --leds 2 --buttons 2 (chasovoe)
+answer=solution.s
+token=eNrLSbRKMo1PsUq0SrWyyrXKz4u3MrIyMDIzBJFWhhZWhuaWZkZGJuaWBnqmhkZGBhYAYugMfA==
+minted=2026-12-02 18:19:50+03:00
+expires=2026-12-02 18:24:50+03:00

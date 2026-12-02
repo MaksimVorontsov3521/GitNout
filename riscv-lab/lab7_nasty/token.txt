@@ -1,0 +1,5 @@
+task=lab7_vectors --seed 202612024 -e 10 -m 0.5 -b 0.7 -l 200 (nepryatnaya slozhnost)
+answer=solution.s
+token=eNqzsspJTDK3ircqS00usbLKLyq2ijcyMDIzNDKwsrIysjKxMjS3NDMyMrYwt9AzM7UAsgF7qg0t
+minted=2026-12-02 18:04:38+03:00
+expires=2026-12-02 18:09:38+03:00

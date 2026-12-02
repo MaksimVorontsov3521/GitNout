@@ -1,0 +1,5 @@
+task=lab7_vectors --seed 20261202182 -o '+,&,|,^,-' (chasovoe, srednyaya)
+answer=solution.s
+token=eNoFwdEJgDAQRMGOJLd6WfOaCRr8EwQV63eGc9tx_47xXvfTVUQlAEFRrCLcqpRtzikXh_0Df00NFw==
+minted=2026-12-02 18:38:55+03:00
+expires=2026-12-02 18:43:55+03:00
