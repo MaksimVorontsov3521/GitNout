@@ -1,0 +1,6 @@
+
+autorepeat: command 0F3h + (delay<<5)|rate
+[NOWAIT] default: delay code 0 (250 ms), rate code 0 (30/s)
+param byte=00
+ACK=0FAh (ok)
+DONE

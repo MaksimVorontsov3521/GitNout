@@ -1,0 +1,12 @@
+
+int 09h hook: scan code + shift flags on each IRQ1
+vector 09h before=F000:E987
+
+[NOWAIT] synthetic IRQ1 events:
+IRQ1: scan=1E  flags=00
+IRQ1: scan=1E  flags=02
+IRQ1: scan=1E  flags=04
+IRQ1: scan=1E  flags=08
+vector 09h after =F000:E987
+
+vector 09h restored, DONE

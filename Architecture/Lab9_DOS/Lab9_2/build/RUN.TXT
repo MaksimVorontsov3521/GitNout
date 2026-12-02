@@ -1,0 +1,10 @@
+
+keyview: keyboard buffer 0040:001Eh..003Eh
+BDA pointers were 0 -> set to 001Eh (as BIOS POST does)
+start: 0040:head=001E tail=001E
+addr=001E  scan=1E  ascii=41  char=A  -> tail moved:0040:head=0024 tail=0020
+addr=0020  scan=30  ascii=62  char=b  -> tail moved:0040:head=0024 tail=0022
+addr=0022  scan=1C  ascii=0D  char=.  -> tail moved:0040:head=0024 tail=0024
+
+buffer EMPTY (head == tail)
+end:   0040:head=0024 tail=0024

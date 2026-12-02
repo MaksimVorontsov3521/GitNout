@@ -1,0 +1,7 @@
+
+LED control: command 0EDh + mask (Caps=04,Num=02,Scroll=01)
+[NOWAIT] all on, then all off:
+mask=07  ACK=0FAh (ok)
+mask=00  ACK=0FAh (ok)
+
+DONE

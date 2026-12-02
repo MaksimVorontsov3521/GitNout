@@ -1,0 +1,14 @@
+
+scancode: key press/release codes from port 60h
+
+[NOWAIT] synthetic scan codes:
+scan=1E  PRESS   (bit7=0)
+scan=9E  RELEASE (bit7=1)
+scan=2A  PRESS   (bit7=0)
+scan=AA  RELEASE (bit7=1)
+scan=1D  PRESS   (bit7=0)
+scan=9D  RELEASE (bit7=1)
+scan=38  PRESS   (bit7=0)
+scan=B8  RELEASE (bit7=1)
+
+vector 09h restored, DONE

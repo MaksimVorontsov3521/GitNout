@@ -1,0 +1,8 @@
+
+keyboard IRQ1 disabled for N seconds; IRQ0 keeps running
+PIC mask before=F8
+PIC mask during=FA
+waiting by DOS clock (int 21h/AH=2Ch, fed by IRQ0)
+PIC mask after =F8
+seconds elapsed by DOS clock=01  (clock advanced => IRQ0 not blocked)
+keyboard IRQ1 enabled again, DONE
