@@ -1,0 +1,185 @@
+|mac42
+P0 <= fa1:H1.S
+A0 => Q00.IN0
+A0 => Q10.IN0
+B0 => Q00.IN1
+B0 => Q01.IN1
+B0 => Q02.IN1
+B0 => Q03.IN1
+C0 => fa1:G1.X
+D0 => fa1:G1.Y
+P1 <= fa1:H2.S
+A1 => Q01.IN0
+A1 => Q11.IN0
+B1 => Q10.IN1
+B1 => Q11.IN1
+B1 => Q12.IN1
+B1 => Q13.IN1
+C1 => fa1:G2.X
+D1 => fa1:G2.Y
+P2 <= fa1:H3.S
+A2 => Q02.IN0
+A2 => Q12.IN0
+C2 => fa1:G3.X
+P3 <= fa1:H4.S
+A3 => Q03.IN0
+A3 => Q13.IN0
+C3 => fa1:G4.X
+P4 <= fa1:H5.S
+P5 <= fa1:H6.S
+
+
+|mac42|fa1:H1
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:G1
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:H2
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:F1
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:G2
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:H3
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:F2
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:G3
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:H4
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:F3
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:G4
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:H5
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:F4
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mac42|fa1:H6
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+

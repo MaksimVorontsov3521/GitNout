@@ -1,0 +1,11 @@
+|fa1
+S <= X2.DB_MAX_OUTPUT_PORT_TYPE
+X => X1.IN0
+X => A1.IN0
+Y => X1.IN1
+Y => A1.IN1
+Cin => X2.IN1
+Cin => A2.IN1
+Cout <= O1.DB_MAX_OUTPUT_PORT_TYPE
+
+
