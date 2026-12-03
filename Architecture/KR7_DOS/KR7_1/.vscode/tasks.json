@@ -1,0 +1,77 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile and Run (DOSBox)",
+            "type": "shell",
+            "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
+            "args": [
+                "-c",
+                "mount c \"D:\\Desktop\\NF\\GitNout\\Architecture\\C\"",
+                "-c",
+                "mount d \"${workspaceFolder}\"",
+                "-c",
+                "d:",
+                "-c",
+                "set PATH=%PATH%;c:\\TCC\\TC;c:\\NTA",
+                "-c",
+                "tasm /zi kr7.asm",
+                "-c",
+                "tlink /v /t kr7",
+                "-c",
+                "kr7"
+            ],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Интерактивно: без /dNOWAIT программа устанавливается резидентно (INT 21h/31h)."
+        },
+        {
+            "label": "Selftest: capture output (DOSBox -> build\\run.txt)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\..\\autotest.ps1",
+                "-Dir",
+                "${workspaceFolder}",
+                "-Cp866",
+                "-TimeoutSec",
+                "60"
+            ],
+            "problemMatcher": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "detail": "Автопрогон с /dNOWAIT: тесты ядра, таймера, восстановление векторов."
+        },
+        {
+            "label": "Compile and Debug in TD (DOSBox)",
+            "type": "shell",
+            "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
+            "args": [
+                "-c",
+                "mount c \"D:\\Desktop\\NF\\GitNout\\Architecture\\C\"",
+                "-c",
+                "mount d \"${workspaceFolder}\"",
+                "-c",
+                "d:",
+                "-c",
+                "set PATH=%PATH%;c:\\TCC\\TC;c:\\NTA",
+                "-c",
+                "tasm /zi kr7.asm",
+                "-c",
+                "tlink /v /t kr7",
+                "-c",
+                "td kr7"
+            ],
+            "problemMatcher": [],
+            "detail": "Отладка в Turbo Debugger."
+        }
+    ]
+}
