@@ -1,5 +1,5 @@
 Fitter report for mem4x8
-Sun Dec 11 02:05:36 2022
+Sun Dec 11 07:03:57 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -56,7 +56,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------------+
 ; Fitter Summary                                                      ;
 +--------------------------+------------------------------------------+
-; Fitter Status            ; Successful - Sun Dec 11 02:05:36 2022    ;
+; Fitter Status            ; Successful - Sun Dec 11 07:03:57 2022    ;
 ; Quartus II Version       ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name            ; mem4x8                                   ;
 ; Top-level Entity Name    ; mem4x8                                   ;
@@ -129,13 +129,13 @@ applicable agreement for further details.
 +------------------+
 ; Fitter Equations ;
 +------------------+
-The equations can be found in C:/dsh/mem4x8/mem4x8.fit.eqn.
+The equations can be found in Z:/GitNout/Моделирование/lab13/sdacha/3_mem4x8/mem4x8.fit.eqn.
 
 
 +--------------+
 ; Pin-Out File ;
 +--------------+
-The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
+The pin-out file can be found in Z:/GitNout/Моделирование/lab13/sdacha/3_mem4x8/mem4x8.pin.
 
 
 +---------------------------------------------------------------------+
@@ -196,14 +196,14 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; a0   ; L21   ; 2        ; 0            ; 19           ; 3           ; 20                    ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
 ; a1   ; L22   ; 2        ; 0            ; 19           ; 2           ; 12                    ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
 ; rd   ; T22   ; 1        ; 0            ; 9            ; 2           ; 8                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[0] ; K20   ; 2        ; 0            ; 20           ; 0           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[1] ; H22   ; 2        ; 0            ; 21           ; 3           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[2] ; K21   ; 2        ; 0            ; 20           ; 1           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[3] ; J21   ; 2        ; 0            ; 21           ; 1           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[4] ; M20   ; 1        ; 0            ; 12           ; 0           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[5] ; P21   ; 1        ; 0            ; 10           ; 0           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[6] ; M22   ; 1        ; 0            ; 12           ; 3           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; w[7] ; M21   ; 1        ; 0            ; 12           ; 2           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w0   ; K20   ; 2        ; 0            ; 20           ; 0           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w1   ; H22   ; 2        ; 0            ; 21           ; 3           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w2   ; K21   ; 2        ; 0            ; 20           ; 1           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w3   ; J21   ; 2        ; 0            ; 21           ; 1           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w4   ; M20   ; 1        ; 0            ; 12           ; 0           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w5   ; P21   ; 1        ; 0            ; 10           ; 0           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w6   ; M22   ; 1        ; 0            ; 12           ; 3           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; w7   ; M21   ; 1        ; 0            ; 12           ; 2           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
 ; wr   ; L20   ; 2        ; 0            ; 19           ; 1           ; 4                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
 +------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
 
@@ -213,22 +213,22 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 +------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+----------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+-------------+
 ; Name ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Cell number ; Output Register ; Output Enable Register ; Power Up High ; Slow Slew Rate ; PCI I/O Enabled ; Open Drain ; TRI Primitive ; Bus Hold ; Weak Pull Up ; I/O Standard ; Current Strength ; Termination ; Location assigned by ; Load        ;
 +------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+----------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+-------------+
-; d[0] ; F21   ; 2        ; 0            ; 23           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; d[1] ; K17   ; 2        ; 0            ; 23           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; d[2] ; J20   ; 2        ; 0            ; 21           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; d[3] ; R22   ; 1        ; 0            ; 10           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; d[4] ; F22   ; 2        ; 0            ; 23           ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; d[5] ; U22   ; 1        ; 0            ; 8            ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; d[6] ; N20   ; 1        ; 0            ; 11           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; d[7] ; M17   ; 1        ; 0            ; 9            ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[0] ; G21   ; 2        ; 0            ; 22           ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[1] ; G22   ; 2        ; 0            ; 22           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[2] ; H21   ; 2        ; 0            ; 21           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[3] ; R21   ; 1        ; 0            ; 10           ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[4] ; L17   ; 2        ; 0            ; 22           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[5] ; P20   ; 1        ; 0            ; 10           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[6] ; N21   ; 1        ; 0            ; 11           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
-; q[7] ; T21   ; 1        ; 0            ; 9            ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D0   ; F21   ; 2        ; 0            ; 23           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D1   ; K17   ; 2        ; 0            ; 23           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D2   ; J20   ; 2        ; 0            ; 21           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D3   ; R22   ; 1        ; 0            ; 10           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D4   ; F22   ; 2        ; 0            ; 23           ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D5   ; U22   ; 1        ; 0            ; 8            ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D6   ; N20   ; 1        ; 0            ; 11           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; D7   ; M17   ; 1        ; 0            ; 9            ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q0   ; G21   ; 2        ; 0            ; 22           ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q1   ; G22   ; 2        ; 0            ; 22           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q2   ; H21   ; 2        ; 0            ; 21           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q3   ; R21   ; 1        ; 0            ; 10           ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q4   ; L17   ; 2        ; 0            ; 22           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q5   ; P20   ; 1        ; 0            ; 10           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q6   ; N21   ; 1        ; 0            ; 11           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
+; Q7   ; T21   ; 1        ; 0            ; 9            ; 3           ; no              ; no                     ; no            ; no             ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; Unspecified ;
 +------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+----------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+-------------+
 
 
@@ -429,8 +429,8 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; F18      ; 7          ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; F19      ;            ;          ; NC                        ;        ;              ;         ; --         ; --          ;                 ;
 ; F20      ;            ;          ; NC                        ;        ;              ;         ; --         ; --          ;                 ;
-; F21      ; 29         ; 2        ; d[0]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; F22      ; 30         ; 2        ; d[4]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; F21      ; 29         ; 2        ; D0                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; F22      ; 30         ; 2        ; D4                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; G1       ; 296        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; G2       ; 295        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; G3       ; 313        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -451,8 +451,8 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; G18      ; 11         ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; G19      ; 15         ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; G20      ; 16         ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
-; G21      ; 34         ; 2        ; q[0]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; G22      ; 33         ; 2        ; q[1]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; G21      ; 34         ; 2        ; Q0                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; G22      ; 33         ; 2        ; Q1                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; H1       ; 290        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; H2       ; 291        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; H3       ; 301        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -473,8 +473,8 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; H18      ; 12         ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; H19      ; 27         ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; H20      ; 28         ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
-; H21      ; 38         ; 2        ; q[2]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; H22      ; 39         ; 2        ; w[1]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; H21      ; 38         ; 2        ; Q2                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; H22      ; 39         ; 2        ; w1                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; J1       ;            ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; J2       ; 288        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; J3       ; 289        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -494,8 +494,8 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; J17      ; 14         ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; J18      ; 37         ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; J19      ; 20         ; 2        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
-; J20      ; 40         ; 2        ; d[2]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; J21      ; 41         ; 2        ; w[3]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; J20      ; 40         ; 2        ; D2                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; J21      ; 41         ; 2        ; w3                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; J22      ;            ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; K1       ;            ; 5        ; VCCIO5                    ; power  ;              ; 3.3V    ; --         ; --          ;                 ;
 ; K2       ; 284        ; 5        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -513,11 +513,11 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; K14      ; 411        ; 3        ; GND*                      ;        ;              ;         ; Column I/O ; --          ;                 ;
 ; K15      ; 413        ; 3        ; GND*                      ;        ;              ;         ; Column I/O ; --          ;                 ;
 ; K16      ; 423        ; 3        ; GND*                      ;        ;              ;         ; Column I/O ; --          ;                 ;
-; K17      ; 32         ; 2        ; d[1]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; K17      ; 32         ; 2        ; D1                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; K18      ;            ; 1        ; VCCG_PLL1                 ; power  ;              ; 1.5V    ; --         ; --          ;                 ;
 ; K19      ;            ;          ; VCCA_PLL1                 ; power  ;              ; 1.5V    ; --         ; --          ;                 ;
-; K20      ; 44         ; 2        ; w[0]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; K21      ; 45         ; 2        ; w[2]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; K20      ; 44         ; 2        ; w0                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; K21      ; 45         ; 2        ; w2                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; K22      ;            ; 2        ; VCCIO2                    ; power  ;              ; 3.3V    ; --         ; --          ;                 ;
 ; L1       ; 283        ; 5        ; GND+                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; L2       ; 282        ; 5        ; GND+                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -535,7 +535,7 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; L14      ;            ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; L15      ; 415        ; 3        ; GND*                      ;        ;              ;         ; Column I/O ; --          ;                 ;
 ; L16      ; 422        ; 3        ; GND*                      ;        ;              ;         ; Column I/O ; --          ;                 ;
-; L17      ; 35         ; 2        ; q[4]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; L17      ; 35         ; 2        ; Q4                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; L18      ;            ;          ; GNDG_PLL1                 ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; L19      ;            ;          ; GNDA_PLL1                 ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; L20      ; 49         ; 2        ; wr                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
@@ -557,12 +557,12 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; M14      ;            ;          ; VCCINT                    ; power  ;              ; 1.5V    ; --         ; --          ;                 ;
 ; M15      ; 414        ; 3        ; GND*                      ;        ;              ;         ; Column I/O ; --          ;                 ;
 ; M16      ; 459        ; 3        ; GND*                      ;        ;              ;         ; Column I/O ; --          ;                 ;
-; M17      ; 66         ; 1        ; d[7]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; M17      ; 66         ; 1        ; D7                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; M18      ;            ;          ; VCCA_PLL2                 ; power  ;              ; 1.5V    ; --         ; --          ;                 ;
 ; M19      ;            ;          ; GNDA_PLL2                 ; gnd    ;              ;         ; --         ; --          ;                 ;
-; M20      ; 52         ; 1        ; w[4]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; M21      ; 50         ; 1        ; w[7]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; M22      ; 51         ; 1        ; w[6]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; M20      ; 52         ; 1        ; w4                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; M21      ; 50         ; 1        ; w7                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; M22      ; 51         ; 1        ; w6                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; N1       ;            ; 6        ; VCCIO6                    ; power  ;              ; 3.3V    ; --         ; --          ;                 ;
 ; N2       ; 273        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; N3       ; 272        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -582,8 +582,8 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; N17      ; 70         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; N18      ;            ; 1        ; VCCG_PLL2                 ; power  ;              ; 1.5V    ; --         ; --          ;                 ;
 ; N19      ;            ;          ; GNDG_PLL2                 ; gnd    ;              ;         ; --         ; --          ;                 ;
-; N20      ; 57         ; 1        ; d[6]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; N21      ; 56         ; 1        ; q[6]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; N20      ; 57         ; 1        ; D6                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; N21      ; 56         ; 1        ; Q6                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; N22      ;            ; 1        ; VCCIO1                    ; power  ;              ; 3.3V    ; --         ; --          ;                 ;
 ; P1       ;            ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; P2       ; 269        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -604,8 +604,8 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; P17      ; 82         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; P18      ; 62         ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; P19      ; 86         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
-; P20      ; 61         ; 1        ; q[5]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; P21      ; 60         ; 1        ; w[5]                      ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; P20      ; 61         ; 1        ; Q5                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; P21      ; 60         ; 1        ; w5                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; P22      ;            ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; R1       ; 271        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; R2       ; 270        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -627,8 +627,8 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; R18      ; 112        ;          ; GND                       ; gnd    ;              ;         ; --         ; --          ;                 ;
 ; R19      ; 74         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; R20      ; 73         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
-; R21      ; 59         ; 1        ; q[3]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
-; R22      ; 58         ; 1        ; d[3]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; R21      ; 59         ; 1        ; Q3                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; R22      ; 58         ; 1        ; D3                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; T1       ; 266        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; T2       ; 265        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; T3       ; 244        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -649,7 +649,7 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; T18      ; 95         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; T19      ; 78         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; T20      ; 77         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
-; T21      ; 64         ; 1        ; q[7]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; T21      ; 64         ; 1        ; Q7                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; T22      ; 63         ; 1        ; rd                        ; input  ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; U1       ; 261        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; U2       ; 262        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -672,7 +672,7 @@ The pin-out file can be found in C:/dsh/mem4x8/mem4x8.pin.
 ; U19      ; 99         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; U20      ; 98         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; U21      ; 67         ; 1        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
-; U22      ; 68         ; 1        ; d[5]                      ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
+; U22      ; 68         ; 1        ; D5                        ; output ; LVTTL        ;         ; Row I/O    ; Off         ; N               ;
 ; V1       ; 250        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; V2       ; 249        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
 ; V3       ; 231        ; 6        ; GND*                      ;        ;              ;         ; Row I/O    ; --          ;                 ;
@@ -805,31 +805,31 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; a0   ; Input    ; ON            ; OFF           ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
 ; a1   ; Input    ; ON            ; OFF           ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
 ; rd   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[7] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; w7   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
 ; wr   ; Input    ; OFF           ; OFF           ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[6] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[5] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[4] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[3] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[2] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[1] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; w[0] ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
-; d[7] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; d[6] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; d[5] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; d[4] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; d[3] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; d[2] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; d[1] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; d[0] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[7] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[6] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[5] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[4] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[3] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[2] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[1] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
-; q[0] ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; w6   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; w5   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; w4   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; w3   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; w2   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; w1   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; w0   ; Input    ; ON            ; ON            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; --   ; --                         ;
+; D7   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; D6   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; D5   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; D4   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; D3   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; D2   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; D1   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; D0   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q7   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q6   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q5   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q4   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q3   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q2   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q1   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
+; Q0   ; Output   ; --            ; --            ; --                    ; --                      ; --                                     ; --                              ; --                             ; --  ; OFF  ; OFF                        ;
 +------+----------+---------------+---------------+-----------------------+-------------------------+----------------------------------------+---------------------------------+--------------------------------+-----+------+----------------------------+
 
 
@@ -873,15 +873,15 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ;      - K3           ; 1                 ; OFF     ;
 ;      - K1           ; 1                 ; OFF     ;
 ; rd                  ;                   ;         ;
-;      - q[7]         ; 0                 ; ON      ;
-;      - q[6]         ; 0                 ; ON      ;
-;      - q[5]         ; 0                 ; ON      ;
-;      - q[4]         ; 0                 ; ON      ;
-;      - q[3]         ; 0                 ; ON      ;
-;      - q[2]         ; 0                 ; ON      ;
-;      - q[1]         ; 0                 ; ON      ;
-;      - q[0]         ; 0                 ; ON      ;
-; w[7]                ;                   ;         ;
+;      - Q7           ; 0                 ; ON      ;
+;      - Q6           ; 0                 ; ON      ;
+;      - Q5           ; 0                 ; ON      ;
+;      - Q4           ; 0                 ; ON      ;
+;      - Q3           ; 0                 ; ON      ;
+;      - Q2           ; 0                 ; ON      ;
+;      - Q1           ; 0                 ; ON      ;
+;      - Q0           ; 0                 ; ON      ;
+; w7                  ;                   ;         ;
 ;      - 74374:R0|20  ; 0                 ; ON      ;
 ;      - 74374:R1|20  ; 0                 ; ON      ;
 ;      - 74374:R2|20  ; 1                 ; ON      ;
@@ -891,37 +891,37 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ;      - K0           ; 1                 ; OFF     ;
 ;      - K3           ; 0                 ; OFF     ;
 ;      - K1           ; 1                 ; OFF     ;
-; w[6]                ;                   ;         ;
+; w6                  ;                   ;         ;
 ;      - 74374:R0|19  ; 1                 ; ON      ;
 ;      - 74374:R1|19  ; 1                 ; ON      ;
 ;      - 74374:R2|19  ; 1                 ; ON      ;
 ;      - 74374:R3|19  ; 1                 ; ON      ;
-; w[5]                ;                   ;         ;
+; w5                  ;                   ;         ;
 ;      - 74374:R0|18  ; 1                 ; ON      ;
 ;      - 74374:R1|18  ; 1                 ; ON      ;
 ;      - 74374:R2|18  ; 1                 ; ON      ;
 ;      - 74374:R3|18  ; 1                 ; ON      ;
-; w[4]                ;                   ;         ;
+; w4                  ;                   ;         ;
 ;      - 74374:R0|17  ; 1                 ; ON      ;
 ;      - 74374:R1|17  ; 1                 ; ON      ;
 ;      - 74374:R2|17  ; 1                 ; ON      ;
 ;      - 74374:R3|17  ; 1                 ; ON      ;
-; w[3]                ;                   ;         ;
+; w3                  ;                   ;         ;
 ;      - 74374:R0|16  ; 1                 ; ON      ;
 ;      - 74374:R1|16  ; 1                 ; ON      ;
 ;      - 74374:R2|16  ; 1                 ; ON      ;
 ;      - 74374:R3|16  ; 1                 ; ON      ;
-; w[2]                ;                   ;         ;
+; w2                  ;                   ;         ;
 ;      - 74374:R0|15  ; 0                 ; ON      ;
 ;      - 74374:R1|15  ; 0                 ; ON      ;
 ;      - 74374:R2|15  ; 1                 ; ON      ;
 ;      - 74374:R3|15  ; 1                 ; ON      ;
-; w[1]                ;                   ;         ;
+; w1                  ;                   ;         ;
 ;      - 74374:R0|14  ; 1                 ; ON      ;
 ;      - 74374:R1|14  ; 1                 ; ON      ;
 ;      - 74374:R2|14  ; 1                 ; ON      ;
 ;      - 74374:R3|14  ; 1                 ; ON      ;
-; w[0]                ;                   ;         ;
+; w0                  ;                   ;         ;
 ;      - 74374:R0|13  ; 0                 ; ON      ;
 ;      - 74374:R1|13  ; 0                 ; ON      ;
 ;      - 74374:R2|13  ; 1                 ; ON      ;
@@ -962,15 +962,15 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; a0             ; 20             ;
 ; a1             ; 12             ;
 ; rd             ; 8              ;
-; w[0]           ; 4              ;
-; w[1]           ; 4              ;
-; w[2]           ; 4              ;
-; w[3]           ; 4              ;
-; w[4]           ; 4              ;
-; w[5]           ; 4              ;
-; w[6]           ; 4              ;
+; w0             ; 4              ;
+; w1             ; 4              ;
+; w2             ; 4              ;
+; w3             ; 4              ;
+; w4             ; 4              ;
+; w5             ; 4              ;
+; w6             ; 4              ;
 ; wr             ; 4              ;
-; w[7]           ; 4              ;
+; w7             ; 4              ;
 ; 74374:R3|40~66 ; 2              ;
 ; 74374:R3|41~66 ; 2              ;
 ; 74374:R3|42~66 ; 2              ;
@@ -1127,21 +1127,8 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 Info: *******************************************************************
 Info: Running Quartus II Fitter
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Copyright (C) 1991-2005 Altera Corporation. All rights reserved.
-    Info: Your use of Altera Corporation's design tools, logic functions 
-    Info: and other software and tools, and its AMPP partner logic       
-    Info: functions, and any output files any of the foregoing           
-    Info: (including device programming or simulation files), and any    
-    Info: associated documentation or information are expressly subject  
-    Info: to the terms and conditions of the Altera Program License      
-    Info: Subscription Agreement, Altera MegaCore Function License       
-    Info: Agreement, or other applicable license agreement, including,   
-    Info: without limitation, that your use is for the sole purpose of   
-    Info: programming logic devices manufactured by Altera and sold by   
-    Info: Altera or its authorized distributors.  Please refer to the    
-    Info: applicable agreement for further details.
-    Info: Processing started: Sun Dec 11 02:05:34 2022
-Info: Command: quartus_fit mem4x8
+    Info: Processing started: Sun Dec 11 07:03:54 2022
+Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off mem4x8 -c mem4x8
 Info: Auto device selection -- successful I/O standard check for EP1S10F484C5
 Info: Auto device selection -- successful PCI I/O clamp diode check for EP1S10F484C5
 Info: Automatically selected device EP1S10F484C5 for design mem4x8
@@ -1149,34 +1136,34 @@ Info: Fitter is performing an Auto Fit compilation, which may decrease Fitter ef
 Info: Device migration not selected. If you intend to use device migration later, you may need to change the pin assignments as they may be incompatible with other devices. 
     Info: Device EP1S20F484C5 is compatible
 Info: No exact pin location assignment(s) for 28 pins of 28 total pins
-    Info: Pin d[7] not assigned to an exact location on the device
-    Info: Pin d[6] not assigned to an exact location on the device
-    Info: Pin d[5] not assigned to an exact location on the device
-    Info: Pin d[4] not assigned to an exact location on the device
-    Info: Pin d[3] not assigned to an exact location on the device
-    Info: Pin d[2] not assigned to an exact location on the device
-    Info: Pin d[1] not assigned to an exact location on the device
-    Info: Pin d[0] not assigned to an exact location on the device
-    Info: Pin q[7] not assigned to an exact location on the device
-    Info: Pin q[6] not assigned to an exact location on the device
-    Info: Pin q[5] not assigned to an exact location on the device
-    Info: Pin q[4] not assigned to an exact location on the device
-    Info: Pin q[3] not assigned to an exact location on the device
-    Info: Pin q[2] not assigned to an exact location on the device
-    Info: Pin q[1] not assigned to an exact location on the device
-    Info: Pin q[0] not assigned to an exact location on the device
+    Info: Pin D7 not assigned to an exact location on the device
+    Info: Pin D6 not assigned to an exact location on the device
+    Info: Pin D5 not assigned to an exact location on the device
+    Info: Pin D4 not assigned to an exact location on the device
+    Info: Pin D3 not assigned to an exact location on the device
+    Info: Pin D2 not assigned to an exact location on the device
+    Info: Pin D1 not assigned to an exact location on the device
+    Info: Pin D0 not assigned to an exact location on the device
+    Info: Pin Q7 not assigned to an exact location on the device
+    Info: Pin Q6 not assigned to an exact location on the device
+    Info: Pin Q5 not assigned to an exact location on the device
+    Info: Pin Q4 not assigned to an exact location on the device
+    Info: Pin Q3 not assigned to an exact location on the device
+    Info: Pin Q2 not assigned to an exact location on the device
+    Info: Pin Q1 not assigned to an exact location on the device
+    Info: Pin Q0 not assigned to an exact location on the device
     Info: Pin a0 not assigned to an exact location on the device
     Info: Pin a1 not assigned to an exact location on the device
     Info: Pin rd not assigned to an exact location on the device
-    Info: Pin w[7] not assigned to an exact location on the device
+    Info: Pin w7 not assigned to an exact location on the device
     Info: Pin wr not assigned to an exact location on the device
-    Info: Pin w[6] not assigned to an exact location on the device
-    Info: Pin w[5] not assigned to an exact location on the device
-    Info: Pin w[4] not assigned to an exact location on the device
-    Info: Pin w[3] not assigned to an exact location on the device
-    Info: Pin w[2] not assigned to an exact location on the device
-    Info: Pin w[1] not assigned to an exact location on the device
-    Info: Pin w[0] not assigned to an exact location on the device
+    Info: Pin w6 not assigned to an exact location on the device
+    Info: Pin w5 not assigned to an exact location on the device
+    Info: Pin w4 not assigned to an exact location on the device
+    Info: Pin w3 not assigned to an exact location on the device
+    Info: Pin w2 not assigned to an exact location on the device
+    Info: Pin w1 not assigned to an exact location on the device
+    Info: Pin w0 not assigned to an exact location on the device
 Info: Timing requirements not specified -- optimizing circuit to achieve the following default global requirements
     Info: Assuming a global fmax requirement of 1 MHz
     Info: Not setting a global tsu requirement
@@ -1230,7 +1217,7 @@ Info: Started post-fitting delay annotation
 Info: Delay annotation completed successfully
 Info: Completed Auto Delay Chain Operation
 Info: Quartus II Fitter was successful. 0 errors, 0 warnings
-    Info: Processing ended: Sun Dec 11 02:05:36 2022
-    Info: Elapsed time: 00:00:02
+    Info: Processing ended: Sun Dec 11 07:03:57 2022
+    Info: Elapsed time: 00:00:03
 
 

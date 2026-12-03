@@ -1,5 +1,5 @@
 Flow report for mem4x8
-Sun Dec 11 02:05:37 2022
+Sun Dec 11 07:04:01 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -36,7 +36,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------------+
 ; Flow Summary                                                        ;
 +--------------------------+------------------------------------------+
-; Flow Status              ; Successful - Sun Dec 11 02:05:37 2022    ;
+; Flow Status              ; Successful - Sun Dec 11 07:04:01 2022    ;
 ; Quartus II Version       ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name            ; mem4x8                                   ;
 ; Top-level Entity Name    ; mem4x8                                   ;
@@ -59,7 +59,7 @@ applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/11/2022 02:05:34 ;
+; Start date & time ; 12/11/2022 07:03:53 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; mem4x8              ;
 +-------------------+---------------------+
@@ -70,21 +70,21 @@ applicable agreement for further details.
 +----------------------+--------------+
 ; Module Name          ; Elapsed Time ;
 +----------------------+--------------+
-; Analysis & Synthesis ; 00:00:00     ;
-; Fitter               ; 00:00:02     ;
+; Analysis & Synthesis ; 00:00:02     ;
+; Fitter               ; 00:00:03     ;
 ; Assembler            ; 00:00:01     ;
-; Timing Analyzer      ; 00:00:00     ;
-; Total                ; 00:00:03     ;
+; Timing Analyzer      ; 00:00:01     ;
+; Total                ; 00:00:07     ;
 +----------------------+--------------+
 
 
 ------------
 ; Flow Log ;
 ------------
-quartus_map mem4x8
-quartus_fit mem4x8
-quartus_asm mem4x8
-quartus_tan mem4x8
+quartus_map --read_settings_files=on --write_settings_files=off mem4x8 -c mem4x8
+quartus_fit --read_settings_files=off --write_settings_files=off mem4x8 -c mem4x8
+quartus_asm --read_settings_files=off --write_settings_files=off mem4x8 -c mem4x8
+quartus_tan --read_settings_files=off --write_settings_files=off mem4x8 -c mem4x8 --timing_analysis_only
 
 
 

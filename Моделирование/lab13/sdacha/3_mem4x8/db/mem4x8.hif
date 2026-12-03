@@ -1,0 +1,73 @@
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+35
+1901
+OFF
+OFF
+OFF
+OFF
+OFF
+FV_OFF
+VRSM_ON
+VHSM_ON
+0
+# entity
+mem4x8
+# case_insensitive
+# source_file
+mem4x8.bdf
+1796277911
+23
+# storage
+db|mem4x8.(0).cnf
+db|mem4x8.(0).cnf
+# hierarchies {
+|
+}
+# end
+# entity
+74374
+# case_insensitive
+# source_file
+74374.bdf
+1795727117
+23
+# storage
+db|mem4x8.(1).cnf
+db|mem4x8.(1).cnf
+# hierarchies {
+74374:R0
+74374:R1
+74374:R2
+74374:R3
+}
+# end
+# entity
+74155
+# case_insensitive
+# source_file
+74155.bdf
+1795727117
+23
+# storage
+db|mem4x8.(2).cnf
+db|mem4x8.(2).cnf
+# hierarchies {
+74155:U1
+}
+# end
+# entity
+74244
+# case_insensitive
+# source_file
+74244.bdf
+1795727117
+23
+# storage
+db|mem4x8.(3).cnf
+db|mem4x8.(3).cnf
+# hierarchies {
+74244:B1
+}
+# end
+# complete
+

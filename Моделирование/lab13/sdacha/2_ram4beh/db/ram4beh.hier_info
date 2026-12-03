@@ -1,0 +1,21 @@
+|ram4beh
+clk => cell[1].CLK
+clk => cell[2].CLK
+clk => cell[3].CLK
+clk => cell[0].CLK
+we => q~0.OE
+a[0] => reduce_nor~1.IN1
+a[0] => reduce_nor~3.IN1
+a[0] => reduce_nor~0.IN1
+a[0] => reduce_nor~2.IN1
+a[1] => reduce_nor~2.IN0
+a[1] => reduce_nor~3.IN0
+a[1] => reduce_nor~0.IN0
+a[1] => reduce_nor~1.IN0
+d => cell[1].DATAIN
+d => cell[2].DATAIN
+d => cell[3].DATAIN
+d => cell[0].DATAIN
+q <= q~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
