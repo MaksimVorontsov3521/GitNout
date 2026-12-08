@@ -1,0 +1,210 @@
+Timing Analyzer report for 1_ram4
+Wed Dec 21 12:43:51 2022
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. tsu
+  6. tco
+  7. tpd
+  8. th
+  9. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic       
+functions, and any output files any of the foregoing           
+(including device programming or simulation files), and any    
+associated documentation or information are expressly subject  
+to the terms and conditions of the Altera Program License      
+Subscription Agreement, Altera MegaCore Function License       
+Agreement, or other applicable license agreement, including,   
+without limitation, that your use is for the sole purpose of   
+programming logic devices manufactured by Altera and sold by   
+Altera or its authorized distributors.  Please refer to the    
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                    ;
++------------------------------+-------+---------------+-------------+-------+--------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time ; From  ; To     ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+-------------+-------+--------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 3.956 ns    ; A1    ; inst7  ;            ; C        ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 8.360 ns    ; inst7 ; Q      ; C          ;          ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 9.726 ns    ; A1    ; Q      ;            ;          ; 0            ;
+; Worst-case th                ; N/A   ; None          ; -1.982 ns   ; D     ; inst10 ;            ; C        ; 0            ;
+; Total number of failed paths ;       ;               ;             ;       ;        ;            ;          ; 0            ;
++------------------------------+-------+---------------+-------------+-------+--------+------------+----------+--------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                ; Setting            ; From ; To ; Entity Name ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                           ; EP1S10F484C5       ;      ;    ;             ;
+; Timing Models                                         ; Final              ;      ;    ;             ;
+; Number of source nodes to report per destination node ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                 ; 10                 ;      ;    ;             ;
+; Number of paths to report                             ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                          ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                            ; Off                ;      ;    ;             ;
+; Default hold multicycle                               ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains             ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                        ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                      ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                 ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements               ; Off                ;      ;    ;             ;
+; Enable Recovery/Removal analysis                      ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                  ; Off                ;      ;    ;             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; C               ;                    ; User Pin ; NONE             ; 0.000 ns      ; 0.000 ns     ; NONE     ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++--------------------------------------------------------------+
+; tsu                                                          ;
++-------+--------------+------------+------+--------+----------+
+; Slack ; Required tsu ; Actual tsu ; From ; To     ; To Clock ;
++-------+--------------+------------+------+--------+----------+
+; N/A   ; None         ; 3.956 ns   ; A1   ; inst7  ; C        ;
+; N/A   ; None         ; 3.953 ns   ; A1   ; inst9  ; C        ;
+; N/A   ; None         ; 3.777 ns   ; A0   ; inst7  ; C        ;
+; N/A   ; None         ; 3.773 ns   ; A0   ; inst9  ; C        ;
+; N/A   ; None         ; 3.351 ns   ; A1   ; inst10 ; C        ;
+; N/A   ; None         ; 3.349 ns   ; A1   ; inst8  ; C        ;
+; N/A   ; None         ; 3.171 ns   ; A0   ; inst10 ; C        ;
+; N/A   ; None         ; 3.167 ns   ; A0   ; inst8  ; C        ;
+; N/A   ; None         ; 2.110 ns   ; D    ; inst9  ; C        ;
+; N/A   ; None         ; 2.109 ns   ; D    ; inst7  ; C        ;
+; N/A   ; None         ; 2.094 ns   ; D    ; inst8  ; C        ;
+; N/A   ; None         ; 2.092 ns   ; D    ; inst10 ; C        ;
++-------+--------------+------------+------+--------+----------+
+
+
++--------------------------------------------------------------+
+; tco                                                          ;
++-------+--------------+------------+--------+----+------------+
+; Slack ; Required tco ; Actual tco ; From   ; To ; From Clock ;
++-------+--------------+------------+--------+----+------------+
+; N/A   ; None         ; 8.360 ns   ; inst7  ; Q  ; C          ;
+; N/A   ; None         ; 7.831 ns   ; inst9  ; Q  ; C          ;
+; N/A   ; None         ; 7.231 ns   ; inst8  ; Q  ; C          ;
+; N/A   ; None         ; 6.697 ns   ; inst10 ; Q  ; C          ;
++-------+--------------+------------+--------+----+------------+
+
+
++---------------------------------------------------------+
+; tpd                                                     ;
++-------+-------------------+-----------------+------+----+
+; Slack ; Required P2P Time ; Actual P2P Time ; From ; To ;
++-------+-------------------+-----------------+------+----+
+; N/A   ; None              ; 9.726 ns        ; A1   ; Q  ;
+; N/A   ; None              ; 9.523 ns        ; A0   ; Q  ;
++-------+-------------------+-----------------+------+----+
+
+
++--------------------------------------------------------------------+
+; th                                                                 ;
++---------------+-------------+-----------+------+--------+----------+
+; Minimum Slack ; Required th ; Actual th ; From ; To     ; To Clock ;
++---------------+-------------+-----------+------+--------+----------+
+; N/A           ; None        ; -1.982 ns ; D    ; inst10 ; C        ;
+; N/A           ; None        ; -1.984 ns ; D    ; inst8  ; C        ;
+; N/A           ; None        ; -1.999 ns ; D    ; inst7  ; C        ;
+; N/A           ; None        ; -2.000 ns ; D    ; inst9  ; C        ;
+; N/A           ; None        ; -3.057 ns ; A0   ; inst8  ; C        ;
+; N/A           ; None        ; -3.061 ns ; A0   ; inst10 ; C        ;
+; N/A           ; None        ; -3.239 ns ; A1   ; inst8  ; C        ;
+; N/A           ; None        ; -3.241 ns ; A1   ; inst10 ; C        ;
+; N/A           ; None        ; -3.663 ns ; A0   ; inst9  ; C        ;
+; N/A           ; None        ; -3.667 ns ; A0   ; inst7  ; C        ;
+; N/A           ; None        ; -3.843 ns ; A1   ; inst9  ; C        ;
+; N/A           ; None        ; -3.846 ns ; A1   ; inst7  ; C        ;
++---------------+-------------+-----------+------+--------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Timing Analyzer
+    Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
+    Info: Processing started: Wed Dec 21 12:43:50 2022
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off 1_ram4 -c 1_ram4 --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "C" is an undefined clock
+Info: No valid register-to-register data paths exist for clock "C"
+Info: tsu for register "inst7" (data pin = "A1", clock pin = "C") is 3.956 ns
+    Info: + Longest pin to register delay is 6.735 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.087 ns) = 1.087 ns; Loc. = PIN_A6; Fanout = 5; PIN Node = 'A1'
+        Info: 2: + IC(3.730 ns) + CELL(0.280 ns) = 5.097 ns; Loc. = LC_X46_Y30_N9; Fanout = 1; COMB Node = 'inst3'
+        Info: 3: + IC(0.933 ns) + CELL(0.705 ns) = 6.735 ns; Loc. = LC_X46_Y29_N4; Fanout = 1; REG Node = 'inst7'
+        Info: Total cell delay = 2.072 ns ( 30.76 % )
+        Info: Total interconnect delay = 4.663 ns ( 69.24 % )
+    Info: + Micro setup delay of destination is 0.010 ns
+    Info: - Shortest clock path from clock "C" to destination register is 2.789 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.725 ns) = 0.725 ns; Loc. = PIN_L2; Fanout = 4; CLK Node = 'C'
+        Info: 2: + IC(1.522 ns) + CELL(0.542 ns) = 2.789 ns; Loc. = LC_X46_Y29_N4; Fanout = 1; REG Node = 'inst7'
+        Info: Total cell delay = 1.267 ns ( 45.43 % )
+        Info: Total interconnect delay = 1.522 ns ( 54.57 % )
+Info: tco from clock "C" to destination pin "Q" through register "inst7" is 8.360 ns
+    Info: + Longest clock path from clock "C" to source register is 2.789 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.725 ns) = 0.725 ns; Loc. = PIN_L2; Fanout = 4; CLK Node = 'C'
+        Info: 2: + IC(1.522 ns) + CELL(0.542 ns) = 2.789 ns; Loc. = LC_X46_Y29_N4; Fanout = 1; REG Node = 'inst7'
+        Info: Total cell delay = 1.267 ns ( 45.43 % )
+        Info: Total interconnect delay = 1.522 ns ( 54.57 % )
+    Info: + Micro clock to output delay of source is 0.156 ns
+    Info: + Longest register to pin delay is 5.415 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X46_Y29_N4; Fanout = 1; REG Node = 'inst7'
+        Info: 2: + IC(0.393 ns) + CELL(0.366 ns) = 0.759 ns; Loc. = LC_X46_Y29_N2; Fanout = 1; COMB Node = 'T2~70'
+        Info: 3: + IC(0.855 ns) + CELL(0.280 ns) = 1.894 ns; Loc. = LC_X46_Y30_N8; Fanout = 1; COMB Node = 'T2~71'
+        Info: 4: + IC(1.117 ns) + CELL(2.404 ns) = 5.415 ns; Loc. = PIN_D6; Fanout = 0; PIN Node = 'Q'
+        Info: Total cell delay = 3.050 ns ( 56.33 % )
+        Info: Total interconnect delay = 2.365 ns ( 43.67 % )
+Info: Longest tpd from source pin "A1" to destination pin "Q" is 9.726 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.087 ns) = 1.087 ns; Loc. = PIN_A6; Fanout = 5; PIN Node = 'A1'
+    Info: 2: + IC(3.703 ns) + CELL(0.280 ns) = 5.070 ns; Loc. = LC_X46_Y29_N2; Fanout = 1; COMB Node = 'T2~70'
+    Info: 3: + IC(0.855 ns) + CELL(0.280 ns) = 6.205 ns; Loc. = LC_X46_Y30_N8; Fanout = 1; COMB Node = 'T2~71'
+    Info: 4: + IC(1.117 ns) + CELL(2.404 ns) = 9.726 ns; Loc. = PIN_D6; Fanout = 0; PIN Node = 'Q'
+    Info: Total cell delay = 4.051 ns ( 41.65 % )
+    Info: Total interconnect delay = 5.675 ns ( 58.35 % )
+Info: th for register "inst10" (data pin = "D", clock pin = "C") is -1.982 ns
+    Info: + Longest clock path from clock "C" to destination register is 2.790 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.725 ns) = 0.725 ns; Loc. = PIN_L2; Fanout = 4; CLK Node = 'C'
+        Info: 2: + IC(1.523 ns) + CELL(0.542 ns) = 2.790 ns; Loc. = LC_X46_Y30_N8; Fanout = 1; REG Node = 'inst10'
+        Info: Total cell delay = 1.267 ns ( 45.41 % )
+        Info: Total interconnect delay = 1.523 ns ( 54.59 % )
+    Info: + Micro hold delay of destination is 0.100 ns
+    Info: - Shortest pin to register delay is 4.872 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.087 ns) = 1.087 ns; Loc. = PIN_E6; Fanout = 4; PIN Node = 'D'
+        Info: 2: + IC(3.700 ns) + CELL(0.085 ns) = 4.872 ns; Loc. = LC_X46_Y30_N8; Fanout = 1; REG Node = 'inst10'
+        Info: Total cell delay = 1.172 ns ( 24.06 % )
+        Info: Total interconnect delay = 3.700 ns ( 75.94 % )
+Info: Quartus II Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Processing ended: Wed Dec 21 12:43:51 2022
+    Info: Elapsed time: 00:00:01
+
+

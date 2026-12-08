@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="4_lpm_ram_dq">
+		<CBX_INST_ENTRY INSTANCE_NAME="|4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_decode:decode" CBX_FILE_NAME="decode_alb.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_mux:mux" CBX_FILE_NAME="mux_qfc.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

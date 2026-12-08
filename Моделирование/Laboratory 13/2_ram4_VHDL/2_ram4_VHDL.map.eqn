@@ -1,0 +1,107 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--cell[2] is cell[2]
+--operation mode is normal
+
+cell[2]_lut_out = D;
+cell[2] = DFFEAS(cell[2]_lut_out, C, VCC, , A1L31, , , , );
+
+
+--cell[1] is cell[1]
+--operation mode is normal
+
+cell[1]_lut_out = D;
+cell[1] = DFFEAS(cell[1]_lut_out, C, VCC, , A1L41, , , , );
+
+
+--cell[0] is cell[0]
+--operation mode is normal
+
+cell[0]_lut_out = D;
+cell[0] = DFFEAS(cell[0]_lut_out, C, VCC, , A1L51, , , , );
+
+
+--A1L11 is Q~17
+--operation mode is normal
+
+A1L11 = A1 & (A0) # !A1 & (A0 & cell[1] # !A0 & (cell[0]));
+
+
+--cell[3] is cell[3]
+--operation mode is normal
+
+cell[3]_lut_out = D;
+cell[3] = DFFEAS(cell[3]_lut_out, C, VCC, , A1L61, , , , );
+
+
+--A1L21 is Q~18
+--operation mode is normal
+
+A1L21 = A1 & (A1L11 & (cell[3]) # !A1L11 & cell[2]) # !A1 & (A1L11);
+
+
+--A1L31 is reduce_nor~55
+--operation mode is normal
+
+A1L31 = A1 & (!A0);
+
+
+--A1L41 is reduce_nor~56
+--operation mode is normal
+
+A1L41 = A0 & (!A1);
+
+
+--A1L51 is reduce_nor~57
+--operation mode is normal
+
+A1L51 = !A1 & !A0;
+
+
+--A1L61 is reduce_nor~58
+--operation mode is normal
+
+A1L61 = A1 & A0;
+
+
+--A1 is A1
+--operation mode is input
+
+A1 = INPUT();
+
+
+--A0 is A0
+--operation mode is input
+
+A0 = INPUT();
+
+
+--D is D
+--operation mode is input
+
+D = INPUT();
+
+
+--C is C
+--operation mode is input
+
+C = INPUT();
+
+
+--Q is Q
+--operation mode is output
+
+Q = OUTPUT(A1L21);
+
+

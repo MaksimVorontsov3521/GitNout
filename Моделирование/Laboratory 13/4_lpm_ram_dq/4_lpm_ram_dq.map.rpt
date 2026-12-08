@@ -1,0 +1,380 @@
+Analysis & Synthesis report for 4_lpm_ram_dq
+Wed Dec 21 14:15:00 2022
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. User-Specified and Inferred Latches
+  8. General Register Statistics
+  9. Parameter Settings for User Entity Instance: lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component
+ 10. Analysis & Synthesis Equations
+ 11. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic       
+functions, and any output files any of the foregoing           
+(including device programming or simulation files), and any    
+associated documentation or information are expressly subject  
+to the terms and conditions of the Altera Program License      
+Subscription Agreement, Altera MegaCore Function License       
+Agreement, or other applicable license agreement, including,   
+without limitation, that your use is for the sole purpose of   
+programming logic devices manufactured by Altera and sold by   
+Altera or its authorized distributors.  Please refer to the    
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                           ;
++-----------------------------+------------------------------------------+
+; Analysis & Synthesis Status ; Successful - Wed Dec 21 14:15:00 2022    ;
+; Quartus II Version          ; 5.0 Build 148 04/26/2005 SJ Full Version ;
+; Revision Name               ; 4_lpm_ram_dq                             ;
+; Top-level Entity Name       ; 4_lpm_ram_dq                             ;
+; Family                      ; MAX II                                   ;
+; Total logic elements        ; 15,307                                   ;
+; Total pins                  ; 27                                       ;
+; Total virtual pins          ; 0                                        ;
+; UFM blocks                  ; 0                                        ;
++-----------------------------+------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                     ;
++--------------------------------------------------------------------+--------------+---------------+
+; Option                                                             ; Setting      ; Default Value ;
++--------------------------------------------------------------------+--------------+---------------+
+; Top-level entity name                                              ; 4_lpm_ram_dq ; 4_lpm_ram_dq  ;
+; Family name                                                        ; MAX II       ; Stratix       ;
+; Use smart compilation                                              ; Off          ; Off           ;
+; Restructure Multiplexers                                           ; Auto         ; Auto          ;
+; Create Debugging Nodes for IP Cores                                ; off          ; off           ;
+; Preserve fewer node names                                          ; On           ; On            ;
+; Disable OpenCore Plus hardware evaluation                          ; Off          ; Off           ;
+; Verilog Version                                                    ; Verilog_2001 ; Verilog_2001  ;
+; VHDL Version                                                       ; VHDL93       ; VHDL93        ;
+; State Machine Processing                                           ; Auto         ; Auto          ;
+; Extract Verilog State Machines                                     ; On           ; On            ;
+; Extract VHDL State Machines                                        ; On           ; On            ;
+; Add Pass-Through Logic to Inferred RAMs                            ; On           ; On            ;
+; NOT Gate Push-Back                                                 ; On           ; On            ;
+; Power-Up Don't Care                                                ; On           ; On            ;
+; Remove Redundant Logic Cells                                       ; Off          ; Off           ;
+; Remove Duplicate Registers                                         ; On           ; On            ;
+; Ignore CARRY Buffers                                               ; Off          ; Off           ;
+; Ignore CASCADE Buffers                                             ; Off          ; Off           ;
+; Ignore GLOBAL Buffers                                              ; Off          ; Off           ;
+; Ignore ROW GLOBAL Buffers                                          ; Off          ; Off           ;
+; Ignore LCELL Buffers                                               ; Off          ; Off           ;
+; Ignore SOFT Buffers                                                ; On           ; On            ;
+; Limit AHDL Integers to 32 Bits                                     ; Off          ; Off           ;
+; Optimization Technique -- MAX II                                   ; Balanced     ; Balanced      ;
+; Carry Chain Length -- Stratix/Stratix GX/Cyclone/MAX II/Cyclone II ; 70           ; 70            ;
+; Auto Carry Chains                                                  ; On           ; On            ;
+; Auto Open-Drain Pins                                               ; On           ; On            ;
+; Remove Duplicate Logic                                             ; On           ; On            ;
+; Perform WYSIWYG Primitive Resynthesis                              ; Off          ; Off           ;
+; Perform gate-level register retiming                               ; Off          ; Off           ;
+; Allow register retiming to trade off Tsu/Tco with Fmax             ; On           ; On            ;
+; Auto Shift Register Replacement                                    ; On           ; On            ;
+; Auto Clock Enable Replacement                                      ; On           ; On            ;
+; Allows Synchronous Control Signal Usage in Normal Mode Logic Cells ; On           ; On            ;
+; Auto RAM Block Balancing                                           ; On           ; On            ;
+; Auto Resource Sharing                                              ; Off          ; Off           ;
+; Maximum Number of M512 Memory Blocks                               ; -1           ; -1            ;
+; Maximum Number of M4K Memory Blocks                                ; -1           ; -1            ;
+; Maximum Number of M-RAM Memory Blocks                              ; -1           ; -1            ;
+; Ignore translate_off and translate_on Synthesis Directives         ; Off          ; Off           ;
+; Show Parameter Settings Tables in Synthesis Report                 ; On           ; On            ;
++--------------------------------------------------------------------+--------------+---------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                 ;
++----------------------------------+-----------------+------------------------------------+--------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                                 ;
++----------------------------------+-----------------+------------------------------------+--------------------------------------------------------------+
+; 4_lpm_ram_dq.bdf                 ; yes             ; User Block Diagram/Schematic File  ; C:/altera/Laboratory 13/4_lpm_ram_dq/4_lpm_ram_dq.bdf        ;
+; lpm_ram_dq0.tdf                  ; yes             ; Other                              ; C:/altera/Laboratory 13/4_lpm_ram_dq/lpm_ram_dq0.tdf         ;
+; lpm_ram_dq.inc                   ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_ram_dq.inc   ;
+; lpm_ram_dq.tdf                   ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/lpm_ram_dq.tdf   ;
+; altram.inc                       ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/altram.inc       ;
+; lpm_mux.inc                      ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_mux.inc      ;
+; lpm_decode.inc                   ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_decode.inc   ;
+; aglobal50.inc                    ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/aglobal50.inc    ;
+; altram.tdf                       ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/altram.tdf       ;
+; memmodes.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/others/maxplus2/memmodes.inc   ;
+; altsyncram.inc                   ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/altsyncram.inc   ;
+; altqpram.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/altqpram.inc     ;
+; lpm_mux.tdf                      ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/lpm_mux.tdf      ;
+; muxlut.inc                       ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/muxlut.inc       ;
+; bypassff.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/bypassff.inc     ;
+; altshift.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/altshift.inc     ;
+; db/mux_qfc.tdf                   ; yes             ; Auto-Generated Megafunction        ; C:/altera/Laboratory 13/4_lpm_ram_dq/db/mux_qfc.tdf          ;
+; lpm_decode.tdf                   ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/lpm_decode.tdf   ;
+; declut.inc                       ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/declut.inc       ;
+; lpm_compare.inc                  ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_compare.inc  ;
+; lpm_constant.inc                 ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_constant.inc ;
+; db/decode_alb.tdf                ; yes             ; Auto-Generated Megafunction        ; C:/altera/Laboratory 13/4_lpm_ram_dq/db/decode_alb.tdf       ;
++----------------------------------+-----------------+------------------------------------+--------------------------------------------------------------+
+
+
++----------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary  ;
++---------------------------------+------------+
+; Resource                        ; Usage      ;
++---------------------------------+------------+
+; Total logic elements            ; 15307      ;
+; Total combinational functions   ; 15307      ;
+;     -- Total 4-input functions  ; 6664       ;
+;     -- Total 3-input functions  ; 8628       ;
+;     -- Total 2-input functions  ; 15         ;
+;     -- Total 1-input functions  ; 0          ;
+;     -- Total 0-input functions  ; 0          ;
+; Combinational cells for routing ; 0          ;
+; Total registers                 ; 0          ;
+; I/O pins                        ; 27         ;
+; Maximum fan-out node            ; ADDRESS[1] ;
+; Maximum fan-out                 ; 4343       ;
+; Total fan-out                   ; 52578      ;
+; Average fan-out                 ; 3.43       ;
++---------------------------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                          ;
++--------------------------------------------+--------------+--------------+------------+------+--------------+--------------+-------------------+------------------+-----------------+------------------------------------------------------------------------------------------------------------------------+
+; Compilation Hierarchy Node                 ; Logic Cells  ; LC Registers ; UFM Blocks ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Full Hierarchy Name                                                                                                    ;
++--------------------------------------------+--------------+--------------+------------+------+--------------+--------------+-------------------+------------------+-----------------+------------------------------------------------------------------------------------------------------------------------+
+; |4_lpm_ram_dq                              ; 15307 (0)    ; 0            ; 0          ; 27   ; 0            ; 15307 (0)    ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq                                                                                                          ;
+;    |lpm_ram_dq0:inst|                      ; 15307 (0)    ; 0            ; 0          ; 0    ; 0            ; 15307 (0)    ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq|lpm_ram_dq0:inst                                                                                         ;
+;       |lpm_ram_dq:lpm_ram_dq_component|    ; 15307 (0)    ; 0            ; 0          ; 0    ; 0            ; 15307 (0)    ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component                                                         ;
+;          |altram:sram|                     ; 15307 (8192) ; 0            ; 0          ; 0    ; 0            ; 15307 (8192) ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram                                             ;
+;             |lpm_decode:decode|            ; 1168 (0)     ; 0            ; 0          ; 0    ; 0            ; 1168 (0)     ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_decode:decode                           ;
+;                |decode_alb:auto_generated| ; 1168 (1168)  ; 0            ; 0          ; 0    ; 0            ; 1168 (1168)  ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_decode:decode|decode_alb:auto_generated ;
+;             |lpm_mux:mux|                  ; 5947 (0)     ; 0            ; 0          ; 0    ; 0            ; 5947 (0)     ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_mux:mux                                 ;
+;                |mux_qfc:auto_generated|    ; 5947 (5947)  ; 0            ; 0          ; 0    ; 0            ; 5947 (5947)  ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |4_lpm_ram_dq|lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_mux:mux|mux_qfc:auto_generated          ;
++--------------------------------------------+--------------+--------------+------------+------+--------------+--------------+-------------------+------------------+-----------------+------------------------------------------------------------------------------------------------------------------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------------------------------------------+
+; User-Specified and Inferred Latches                                                 ;
++------------------------------------------------------------------------------+------+
+; Latch Name                                                                   ;      ;
++------------------------------------------------------------------------------+------+
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[341][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[342][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[340][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[343][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[350][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[349][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[348][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[351][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[337][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[338][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[336][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[339][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[344][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[346][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[345][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[347][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[374][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[373][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[372][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[375][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[381][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[382][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[380][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[383][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[370][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[369][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[368][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[371][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[376][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[378][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[377][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[379][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[325][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[326][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[324][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[327][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[334][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[333][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[332][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[335][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[321][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[322][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[320][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[323][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[328][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[330][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[329][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[331][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[358][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[357][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[356][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[359][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[365][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[366][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[364][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[367][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[354][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[353][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[352][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[355][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[360][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[362][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[361][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[363][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[469][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[470][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[468][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[471][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[478][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[477][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[476][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[479][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[465][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[466][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[464][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[467][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[472][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[474][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[473][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[475][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[502][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[501][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[500][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[503][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[509][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[510][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[508][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[511][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[498][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[497][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[496][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[499][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[504][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[506][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[505][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[507][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[453][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[454][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[452][7] ;      ;
+; lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|latches[455][7] ;      ;
+; Number of user-specified and inferred latches                                ; 8192 ;
++------------------------------------------------------------------------------+------+
+Table restricted to first 100 entries. Note: All latches listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component ;
++------------------------+--------------+-------------------------------------------------------+
+; Parameter Name         ; Value        ; Type                                                  ;
++------------------------+--------------+-------------------------------------------------------+
+; LPM_WIDTH              ; 8            ; Untyped                                               ;
+; LPM_WIDTHAD            ; 10           ; Untyped                                               ;
+; LPM_NUMWORDS           ; 1024         ; Untyped                                               ;
+; LPM_INDATA             ; UNREGISTERED ; Untyped                                               ;
+; LPM_ADDRESS_CONTROL    ; UNREGISTERED ; Untyped                                               ;
+; LPM_OUTDATA            ; UNREGISTERED ; Untyped                                               ;
+; LPM_FILE               ; UNUSED       ; Untyped                                               ;
+; USE_EAB                ; ON           ; Untyped                                               ;
+; DEVICE_FAMILY          ; MAX II       ; Untyped                                               ;
+; CBXI_PARAMETER         ; NOTHING      ; Untyped                                               ;
+; AUTO_CARRY_CHAINS      ; ON           ; AUTO_CARRY                                            ;
+; IGNORE_CARRY_BUFFERS   ; OFF          ; IGNORE_CARRY                                          ;
+; AUTO_CASCADE_CHAINS    ; ON           ; AUTO_CASCADE                                          ;
+; IGNORE_CASCADE_BUFFERS ; OFF          ; IGNORE_CASCADE                                        ;
++------------------------+--------------+-------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in C:/altera/Laboratory 13/4_lpm_ram_dq/4_lpm_ram_dq.map.eqn.
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
+    Info: Processing started: Wed Dec 21 14:02:34 2022
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off 4_lpm_ram_dq -c 4_lpm_ram_dq
+Info: Found 1 design units, including 1 entities, in source file 4_lpm_ram_dq.bdf
+    Info: Found entity 1: 4_lpm_ram_dq
+Info: Elaborating entity "4_lpm_ram_dq" for the top level hierarchy
+Info: Using design file lpm_ram_dq0.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: lpm_ram_dq0
+Info: Elaborating entity "lpm_ram_dq0" for hierarchy "lpm_ram_dq0:inst"
+Info: Found 1 design units, including 1 entities, in source file ../../quartus50/libraries/megafunctions/lpm_ram_dq.tdf
+    Info: Found entity 1: lpm_ram_dq
+Info: Elaborating entity "lpm_ram_dq" for hierarchy "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component"
+Info: Found 1 design units, including 1 entities, in source file ../../quartus50/libraries/megafunctions/altram.tdf
+    Info: Found entity 1: altram
+Info: Elaborating entity "altram" for hierarchy "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram"
+Info: Issued messages during elaboration of megafunction "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram", which is child of megafunction "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component"
+Info: Instantiated megafunction "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component" with the following parameter:
+    Info: Parameter "LPM_TYPE" = "LPM_RAM_DQ"
+    Info: Parameter "INTENDED_DEVICE_FAMILY" = "ACEX1K"
+    Info: Parameter "LPM_WIDTH" = "8"
+    Info: Parameter "LPM_WIDTHAD" = "10"
+    Info: Parameter "LPM_INDATA" = "UNREGISTERED"
+    Info: Parameter "LPM_ADDRESS_CONTROL" = "UNREGISTERED"
+    Info: Parameter "LPM_OUTDATA" = "UNREGISTERED"
+Warning: Assertion warning: Current device family (MAX II) does not support asynchronous RAM -- implementing the asynchronous RAM as a latch array instead
+Info: Found 1 design units, including 1 entities, in source file ../../quartus50/libraries/megafunctions/lpm_mux.tdf
+    Info: Found entity 1: lpm_mux
+Info: Elaborating entity "lpm_mux" for hierarchy "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_mux:mux"
+Info: Found 1 design units, including 1 entities, in source file db/mux_qfc.tdf
+    Info: Found entity 1: mux_qfc
+Info: Elaborating entity "mux_qfc" for hierarchy "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_mux:mux|mux_qfc:auto_generated"
+Info: Found 1 design units, including 1 entities, in source file ../../quartus50/libraries/megafunctions/lpm_decode.tdf
+    Info: Found entity 1: lpm_decode
+Info: Elaborating entity "lpm_decode" for hierarchy "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_decode:decode"
+Info: Found 1 design units, including 1 entities, in source file db/decode_alb.tdf
+    Info: Found entity 1: decode_alb
+Info: Elaborating entity "decode_alb" for hierarchy "lpm_ram_dq0:inst|lpm_ram_dq:lpm_ram_dq_component|altram:sram|lpm_decode:decode|decode_alb:auto_generated"
+Info: Implemented 15334 device resources after synthesis - the final resource count might be different
+    Info: Implemented 19 input pins
+    Info: Implemented 8 output pins
+    Info: Implemented 15307 logic cells
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 1 warning
+    Info: Processing ended: Wed Dec 21 14:14:59 2022
+    Info: Elapsed time: 00:12:26
+
+
