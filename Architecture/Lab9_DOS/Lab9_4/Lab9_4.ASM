@@ -160,7 +160,12 @@ KbdIsr:
         and  byte ptr [RingHead],0Fh
         mov  bl,[RingHead]
         xor  bh,bh
-        mov  al,[ShiftFlags]
+        push es
+        push 40h                   ; bajt flagov iz BDA 0:0417h
+        pop  es
+        mov  al,es:[17h]
+        pop  es
+        mov  [ShiftFlags],al
         mov  [RingBuf+bx],al
         inc  byte ptr [RingHead]
         and  byte ptr [RingHead],0Fh
