@@ -17,7 +17,6 @@ ENDM
 ORG 100h
 
 START:
-       ShowS MsgTitle
 
 ; 0. Старый вектор 00h
        xor  ax, ax
@@ -27,15 +26,12 @@ START:
        mov  ax, es:[00h*4]
        mov  OldOfs, ax
 
-       ShowS MsgIvtHdr
        ShowS MsgIvtOld
        mov  ax, OldSeg
        call Phex16
        ShowS MsgSep
        mov  ax, OldOfs
        call Phex16
-       ShowC
-       ShowS MsgFirstTen
        ShowC
 
 ; 1. Запомнить старый вектор и установить новый
@@ -57,6 +53,7 @@ START:
        call Phex16
        ShowC
 
+       call  WaitKey
 ; 2. Возбудить особый случай: деление на нуль
        ShowS MsgHead1
        ShowS MsgOper
@@ -153,9 +150,8 @@ L_whoDone:
        dec  cx
        jnz  L_dump
 
-       ShowS MsgWhy18
-       ShowC
 
+       call  WaitKey
 ; 5. Адрес возврата: до и после add [bp+18], 2
        ShowS MsgHead3
        ShowS MsgIpBefore
@@ -182,9 +178,9 @@ L_whoDone:
        ShowS MsgFlIn
        mov  ax, FlIn
        call Pflags
-       ShowS MsgIfNote
        ShowC
 
+       call  WaitKey
 ; 6. Результат, выданный ПП через кадр
        ShowS MsgHead4
        ShowS MsgRes
@@ -204,13 +200,9 @@ L_whoDone:
        ShowS MsgEntries
        mov  ax, Entries
        call Pdec16
-       ShowS MsgEntriesNote
        ShowC
 
-; 7. Сравнение с шагом 3 на Си
-       ShowS MsgHead5
-       ShowS MsgCompare
-       ShowC
+       call  WaitKey
        ShowS MsgPause
 IFNDEF NOWAIT
        mov  ah, 00h
@@ -382,11 +374,21 @@ Pflags PROC
        shr  ax, 9
        and  ax, 1
        call Pdec16
-       ShowS MsgBrkC
        pop  cx
        pop  bx
        ret
 Pflags ENDP
+
+
+WaitKey PROC
+IFNDEF NOWAIT
+       ShowS MsgPress
+       mov   ah, 00h
+       int   16h
+       ShowC
+ENDIF
+       ret
+WaitKey ENDP
 
 .DATA
 Dividend    DW  24680
@@ -440,12 +442,12 @@ MsgBytes     DB  '  = $'
 MsgBytesUnit DB  ' bytes$'
 MsgWords     DB  '  = $'
 MsgWordsUnit DB  ' words$'
-MsgPointsAt  DB  '   <- points AT the DIV opcode (F7 F3)$'
-MsgPointsAfter DB '   <- points AFTER the DIV: the faulting command is SKIPPED$'
+MsgPointsAt  DB  '   <- AT the DIV$'
+MsgPointsAfter DB '   <- AFTER the DIV$'
 MsgDelta2    DB  '  IP advanced by $'
-MsgDeltaUnit DB  ' bytes  (= length of DIV BX: F7 F3)$'
-MsgWhoCpu    DB  '   <- PROCESSOR (INT / exception)$'
-MsgWhoProlog DB  '   <- compiler prologue (push ax..bp)$'
+MsgDeltaUnit DB  ' bytes$'
+MsgWhoCpu    DB  '   <- PROCESSOR$'
+MsgWhoProlog DB  '   <- prologue$'
 MsgNCF       DB  '  CF=$'
 MsgNPF       DB  ' PF=$'
 MsgNAF       DB  ' AF=$'
@@ -453,47 +455,32 @@ MsgNZF       DB  ' ZF=$'
 MsgNSF       DB  ' SF=$'
 MsgNTF       DB  ' TF=$'
 MsgNIF       DB  ' IF=$'
-MsgBrkC      DB  '   (bits 0,2,4,6,7,8,9)$'
 
-MsgTitle     DB  13,10,'=== Lab6 steps 3+4 (ASM): exception int 00h + skipping the faulting DIV ===',13,10,'$'
-MsgIvtHdr    DB  'IVT[00h] is the Divide Error vector (one of the first ten):',13,10,'$'
 MsgIvtOld    DB  '  old vector 00h = $'
 MsgIvtNew    DB  '  new vector 00h = $'
-MsgFirstTen  DB  '  00h DIVIDE ERROR, 01h TRAP, 02h NMI, 03h BREAKPOINT, 04h INTO,',13,10
-             DB  '  05h BOUND, 06h INVALID OPCODE, 07h DEVICE NOT AVAILABLE,',13,10
-             DB  '  08h DOUBLE FAULT, 09h COPROCESSOR SEGMENT OVERRUN',13,10,'$'
-MsgRestored  DB  '  vector 00h restored = $'
+MsgRestored  DB  13,10,'  vector 00h restored = $'
 
-MsgHead1     DB  13,10,'--- 1) raise the exception: DIV with a zero divisor ---',13,10,'$'
+MsgHead1     DB  13,10,'--- 1) EXCEPTION ---',13,10,'$'
 MsgOper      DB  '  Dividend = $'
 MsgOper2     DB  ',  Divisor = $'
 
-MsgHead2     DB  13,10,'--- 2) STACK FILL of the exception (snapshot inside the PP) ---',13,10,'$'
+MsgHead2     DB  13,10,'--- 2) STACK FILL ---',13,10,'$'
 MsgSpMain    DB  '  SP before the exception = $'
 MsgFrSS      DB  '  frame address  SS:BP = $'
-MsgWhy18     DB  '  9 prologue words = 18 bytes, so the processor-pushed IP sits at bp+18.',13,10
-             DB  '  That is exactly why the assignment writes:  add [bp+18], 2',13,10,'$'
 
-MsgHead3     DB  13,10,'--- 3) return address before / after "add word ptr [bp+18], 2" ---',13,10,'$'
+MsgHead3     DB  13,10,'--- 3) RETURN ADDRESS ---',13,10,'$'
 MsgIpBefore  DB  '  IP in frame before add = $'
 MsgIpAfter   DB  '  IP in frame after  add = $'
 MsgCsIn      DB  '  CS in frame            = $'
 MsgFlIn      DB  '  FLAGS in frame (old)   = $'
-MsgIfNote    DB  13,10,'  TF and IF were cleared by the CPU entering the PP; the frame keeps',13,10
-             DB  '  their PREVIOUS values, and IRET restores them.',13,10,'$'
 
-MsgHead4     DB  13,10,'--- 4) result supplied by the PP THROUGH the frame ---',13,10,'$'
+MsgHead4     DB  13,10,'--- 4) RESULT ---',13,10,'$'
 MsgRes       DB  '  quotient  = $'
 MsgResRem    DB  ',  remainder = $'
 MsgSlots     DB  '  frame slots written by PP: [bp+16] AX = $'
 MsgEntries   DB  '  entries into PP = $'
-MsgEntriesNote DB '   (DIV was NOT re-executed: IP was moved)$'
 
-MsgHead5     DB  13,10,'--- 5) comparison with the C version of step 3 ---',13,10,'$'
-MsgCompare   DB  '  step 3 (C) : IP untouched -> CPU RE-EXECUTED DIV, PP fixed BX=1;',13,10
-             DB  '  step 4 here : add [bp+18],2 -> DIV SKIPPED, PP wrote AX and DX.',13,10
-             DB  '  Exception and software INT fill the stack IDENTICALLY (FLAGS,CS,IP);',13,10
-             DB  '  only the SOURCE differs: internal CPU fault vs the INT instruction.',13,10,'$'
+MsgPress     DB  13,10,'--- Press Enter to Continue --- $'
 MsgPause     DB  13,10,'>>> Press any key to finish... $'
 
 END START

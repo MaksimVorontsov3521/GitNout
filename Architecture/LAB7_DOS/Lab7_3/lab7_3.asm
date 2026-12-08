@@ -71,28 +71,21 @@
 ORG 100h
 
 START:
-       lea  dx, MsgHead
-       mov  ah, 09h
-       int  21h
-       call Pnl
 ;------------------------------------------------------------- 1) CW: Fields
        lea  dx, MsgH1
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        finit
        fstcw CWv
        lea  dx, MsgCwHex
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, CWv
        call Phex16
        call Pnl
        call Pcw
 ;--------------------------------------------------------------- 2) PC test
        lea  dx, MsgH2
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        mov  word ptr Idx, 0
 L_h2:
@@ -113,19 +106,16 @@ L_h2:
        fldcw CWtmp
        fstcw CWv
        lea  dx, MsgPcSet
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, CWv
        call Phex16
        call Pnl
        call PcFromCw
        lea  dx, MsgRes13
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Div3
        lea  dx, MsgRes13b
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call DivM3
        inc  word ptr Idx
        mov  ax, word ptr Idx
@@ -133,8 +123,7 @@ L_h2:
        jb   near ptr L_h2
 ;--------------------------------------------------------------- 3) RC test
        lea  dx, MsgH3
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        mov  word ptr Idx, 0
 L_h3:
@@ -157,14 +146,12 @@ L_h3:
        fldcw CWtmp
        fstcw CWv
        lea  dx, MsgRcSet
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, CWv
        call Phex16
        call Pnl
        lea  dx, MsgRcIs
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr Idx
        mov  bx, ax
        mov  ax, 64
@@ -173,16 +160,13 @@ L_h3:
        lea  si, RcNames
        add  si, ax
        mov  dx, si
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        lea  dx, MsgRes13
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Div3
        lea  dx, MsgRes13b
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call DivM3
        inc  word ptr Idx
        mov  ax, word ptr Idx
@@ -190,41 +174,19 @@ L_h3:
        jb   near ptr L_h3
 ;------------------------------------------------------------- 4) SW: Fields
        lea  dx, MsgH4
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        finit
        fstsw SWv
        lea  dx, MsgSwHex
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWv
        call Phex16
        call Pnl
        call Psw
-       lea  dx, MsgTopProof
-       mov  ah, 09h
-       int  21h
-       mov  ax, 2900h
-       call Phex16
-       call Pnl
-       lea  dx, MsgTopProof2
-       mov  ah, 09h
-       int  21h
-       mov  ax, 2900h                ; Phex16 вернул AX изменённым - берём заново
-       mov  cx, 11
-       shr  ax, cl
-       and  ax, 7
-       call Pdec16
-       call Pnl
-       lea  dx, MsgTopProof3
-       mov  ah, 09h
-       int  21h
-       call Pnl
 ;------------------------------------------------------- 5) FSTSW AX vs mem
        lea  dx, MsgH5
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        finit
        fld1
@@ -234,44 +196,37 @@ L_h3:
        mov  SWax, ax
        fstsw SWmem
        lea  dx, MsgSwAx
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWax
        call Phex16
        call Pnl
        lea  dx, MsgSwMem
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWmem
        call Phex16
        call Pnl
        lea  dx, MsgSwSame
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWax
        cmp  ax, SWmem
        je   L_h5_eq
        lea  dx, MsgNo
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        jmp  near ptr L_h5_end
 L_h5_eq:
        lea  dx, MsgYes
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
 L_h5_end:
        lea  dx, MsgCr
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWax
        mov  SWv, ax
        call Psw
 ;------------------------------------------- 6) КАЖДЫЙ ФЛАГ ИСКЛЮЧЕНИЙ ОТДЕЛЬНО
        lea  dx, MsgH6
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        ; Все маски после FINIT взведены (CW=037Fh), поэтому опыты безопасны:
        ; флаги только накапливаются в слове состояния, прерываний нет.
@@ -323,28 +278,11 @@ L_h5_end:
        fld1                         ; 10-й FLD в 8-регистровый стек
        lea  dx, MsgSF
        call RepSw
-       lea  dx, MsgSfNote
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgSfNote2
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgSfNote3
-       mov  ah, 09h
-       int  21h
-       call Pnl
        finit
 
 ;-------------------------------------------------- 6b) коды условия C0..C3
        lea  dx, MsgH6b
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgCondIntro
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        finit
        fild word ptr Two
@@ -375,19 +313,10 @@ L_h5_end:
        fstsw SWv
        call Pcond
        finit
-       lea  dx, MsgCondIntel
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgCondIntel2
-       mov  ah, 09h
-       int  21h
-       call Pnl
 
 ;----------------------------------------------------------------- 7) FCLEX
        lea  dx, MsgH7
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        finit
        fldz
@@ -395,32 +324,21 @@ L_h5_end:
        fdivp
        fstsw SWv
        lea  dx, MsgBefore
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWv
        call Phex16
        call Pnl
        fclex
        fstsw SWv
        lea  dx, MsgAfter
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWv
        call Phex16
-       call Pnl
-       lea  dx, MsgFclexNote
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgFclexNote2
-       mov  ah, 09h
-       int  21h
        call Pnl
 
 ;---------------------------------------- 8) TAG-слово и FINCSTP/FDECSTP
        lea  dx, MsgH8
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        finit
        fld1
@@ -431,20 +349,17 @@ L_h5_end:
                                       ; но показываем приём обязательным: после
                                       ; FSAVE режим точности надо восстанавливать)
        lea  dx, MsgSaveHdr
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr FBUF + 0
        call Phex16
        call Pnl
        lea  dx, MsgSaveHdr2
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr FBUF + 2
        call Phex16
        call Pnl
        lea  dx, MsgSaveHdr3
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr FBUF + 4
        call Phex16
        call Pnl
@@ -452,134 +367,57 @@ L_h5_end:
        mov  SWv, ax
        mov  ax, word ptr FBUF + 4
        mov  TAGv, ax
-       lea  dx, MsgTagTop
-       mov  ah, 09h
-       int  21h
-       call Pnl
        call PswTop
        call Pnl
        lea  dx, MsgTagDecode
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        call Ptag
        call Pnl
        lea  dx, MsgSt0
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        lea  si, FBUF + 14
        call Pst
        call Pnl
        lea  dx, MsgSt1
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        lea  si, FBUF + 24
        call Pst
        call Pnl
        lea  dx, MsgSt2
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        lea  si, FBUF + 34
        call Pst
        call Pnl
        lea  dx, MsgRot
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        finit
        fild word ptr OneI
        fild word ptr Two
        fild word ptr Three
        fstsw SWv
-       lea  dx, MsgRotBefore
-       mov  ah, 09h
-       int  21h
        call PswTop
        call Pnl
        fincstp
        fstsw SWv
        lea  dx, MsgIncstp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call PswTop
        call Pnl
        fdecstp
        fdecstp
        fstsw SWv
        lea  dx, MsgDecstp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call PswTop
        call Pnl
-       lea  dx, MsgRotNote
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgRotNote2
-       mov  ah, 09h
-       int  21h
-       call Pnl
 
-;--------------------------------------------------------------- 9) инструкция TD
-       lea  dx, MsgH9
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgTd1
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgTd2
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgTd3
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgTd4
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgTd5
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgTd6
-       mov  ah, 09h
-       int  21h
-       call Pnl
 
-;--------------------------------------------------------------- 10) ответы
-       lea  dx, MsgH10
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgA1
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgA2
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgA3
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgA4
-       mov  ah, 09h
-       int  21h
-       call Pnl
-       lea  dx, MsgA5
-       mov  ah, 09h
-       int  21h
-       call Pnl
 
 IFNDEF NOWAIT            ; /dNOWAIT: автопрогон без ожидания клавиши
        lea  dx, MsgPause
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ah, 00h
        int  16h
 ENDIF
@@ -641,15 +479,13 @@ Pbin ENDP
 Pcw PROC
        push ax bx cx dx di
        lea  dx, MsgBits15_0
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 
        mov  ax, CWv
        call Pbin
        call Pnl
        lea  dx, MsgCwMasks
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        call Pnl
 
@@ -670,8 +506,7 @@ L_cw_m:
        lea  si, MaskNames
        add  si, ax
        mov  dx, si
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        inc  di
        loop L_cw_m
@@ -687,15 +522,13 @@ Pcw ENDP
 Psw PROC
        push ax bx cx dx di
        lea  dx, MsgBits15_0b
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 
        mov  ax, SWv
        call Pbin
        call Pnl
        lea  dx, MsgSwFields
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        call Pnl
 
@@ -716,8 +549,7 @@ L_sw_l:
        lea  si, SwNames
        add  si, ax
        mov  dx, si
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        inc  di
        loop L_sw_l
@@ -732,8 +564,7 @@ Psw ENDP
 Pprio PROC
        push ax bx cx dx
        lea  dx, MsgPrioLbl
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 
        mov  ax, SWv
        test ax, 01h
@@ -770,17 +601,8 @@ L_pr_6:
 L_pr_0:
        lea  dx, MsgP0
 L_pr_sh:
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
-       mov  ax, SWv
-       test ax, 40h
-       jz   L_pr_ns
-       lea  dx, MsgPsf
-       mov  ah, 09h
-       int  21h
-       call Pnl
-L_pr_ns:
        mov  ax, SWv
        test ax, 80h
        jz   L_pr_ne
@@ -789,8 +611,7 @@ L_pr_ns:
 L_pr_ne:
        lea  dx, MsgPes0
 L_pr_show:
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        pop  dx cx bx ax
        ret
@@ -846,11 +667,9 @@ Pflags7 ENDP
 ;============================================================================
 RepSw PROC
        push ax bx cx dx
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        lea  dx, MsgSwIs
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        fstsw SWv
        mov  ax, SWv
        call Phex16
@@ -873,8 +692,7 @@ RepSw ENDP
 Pcond PROC
        push ax bx cx dx
        lea  dx, MsgCondLbl
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 
        mov  ax, SWv
        mov  bx, 8
@@ -898,16 +716,13 @@ Pcond PROC
        mov  bx, 14
        call Pbit
         lea  dx, MsgCondSWx
-        mov  ah, 09h
-        int  21h
+        call ShowStr
         mov  ax, SWv
         call Phex16
         lea  dx, MsgCondH
-        mov  ah, 09h
-        int  21h
+        call ShowStr
        lea  dx, MsgCondEq
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 
        mov  ax, SWv
        and  ax, 4500h                ; маска C3 (14), C2 (10), C0 (8)
@@ -935,8 +750,7 @@ L_cd_gt:
 L_cd_other:
        lea  dx, MsgCondOther
 L_cd_sh:
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        call Pnl
        pop  dx cx bx ax
        ret
@@ -956,8 +770,7 @@ Div3 PROC
        lea  si, FBUF + 14
        call Pst
        lea  dx, MsgValIs
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 
        fld  tbyte ptr FBUF + 14
        call Pfloat
@@ -978,8 +791,7 @@ DivM3 PROC
        lea  si, FBUF + 14
        call Pst
        lea  dx, MsgValIs
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 
        fld  tbyte ptr FBUF + 14
        call Pfloat
@@ -1037,15 +849,13 @@ L_by_loop:
        mov  al, [di]
        call Phex8
        lea  dx, MsgSp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        inc  di
        inc  cx
        cmp  cx, si
        jb   L_by_loop
        lea  dx, MsgCr
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        pop  di si dx cx ax
        ret
 Pbytes ENDP
@@ -1064,8 +874,7 @@ L_d1:
        test ax, ax
        jnz  L_d1
        lea  dx, [bx]
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        pop  si dx cx bx
        ret
 Pdec16 ENDP
@@ -1076,23 +885,19 @@ Pst PROC
        mov  ax, word ptr [bx + 8]
        call Phex16
        lea  dx, MsgSp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr [bx + 6]
        call Phex16
        lea  dx, MsgSp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr [bx + 4]
        call Phex16
        lea  dx, MsgSp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr [bx + 2]
        call Phex16
        lea  dx, MsgSp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, word ptr [bx]
        call Phex16
        pop  si dx cx bx ax
@@ -1102,16 +907,14 @@ Pst ENDP
 PswTop PROC
        push ax bx cx dx
        lea  dx, MsgTopLbl
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, SWv
        mov  cx, 11
        shr  ax, cl
        and  ax, 7
        call Pdec16
        lea  dx, MsgCr
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        pop  dx cx bx ax
        ret
 PswTop ENDP
@@ -1129,8 +932,7 @@ Pbit ENDP
 Ptag PROC
        push ax bx cx dx si
        lea  dx, MsgTagVals
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  si, 0
 L_tg_loop:
        mov  ax, TAGv
@@ -1145,14 +947,12 @@ L_tg_loop:
        mov  ah, 02h
        int  21h
        lea  dx, MsgSp
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        inc  si
        cmp  si, 8
        jb   L_tg_loop
        lea  dx, MsgCr
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        pop  si dx cx bx ax
        ret
 Ptag ENDP
@@ -1188,8 +988,7 @@ L_m_pos:
        cmp  word ptr Negf, 0
        je   L_m_digits
        lea  dx, MsgMinus
-       mov  ah, 09h
-       int  21h
+       call ShowStr
 L_m_digits:
        lea  di, DigBuf + 18
        mov  si, 10
@@ -1260,47 +1059,99 @@ PMic ENDP
 PcFromCw PROC
        push ax bx cx dx
        lea  dx, MsgPcLbl
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, CWv
        mov  cx, 8
        shr  ax, cl
        and  ax, 3
        call Pdec16
-       lea  dx, MsgPcMap
-       mov  ah, 09h
-       int  21h
        lea  dx, MsgRcLbl
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, CWv
        mov  cx, 10
        shr  ax, cl
        and  ax, 3
        call Pdec16
-       lea  dx, MsgRcMap
-       mov  ah, 09h
-       int  21h
        lea  dx, MsgIcLbl
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, CWv
        mov  cx, 12
        shr  ax, cl
        and  ax, 1
        call Pdec16
        lea  dx, MsgMaskLbl
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        mov  ax, CWv
        and  ax, 3Fh
        call Phex16
        lea  dx, MsgCr
-       mov  ah, 09h
-       int  21h
+       call ShowStr
        pop  dx cx bx ax
        ret
 PcFromCw ENDP
+
+;-----------------------------------------------------------------------------
+; ShowStr: pechat stroki DX (konchaetsja "$") s podschetom perevodov strok.
+; Kazhdye 21 strok - pauza "Press Enter to Continue" (v /dNOWAIT propuskaetsja).
+; Sohranjaem BX,CX,SI,DI,DS; AX i DX ostavljajutsja kak posle int 21h/09h.
+;-----------------------------------------------------------------------------
+ShowStr PROC
+       push bx
+       push cx
+       push si
+       push di
+       push ds
+       push cs
+       pop  ds
+       mov  si, dx
+       xor  bx, bx
+L73_cnt:
+       lodsb
+       cmp  al, 24h
+       je   L73_pr
+       cmp  al, 0Ah
+       jne  L73_cnt
+       inc  bx
+       jmp  L73_cnt
+L73_pr:
+       mov  ah, 09h
+       int  21h
+       add  word ptr PageLines, bx
+       pop  ds
+       pop  di
+       pop  si
+       pop  cx
+       pop  bx
+       cmp  word ptr PageLines, 21
+       jb   L73_done
+       mov  word ptr PageLines, 0
+       call WaitKey
+L73_done:
+       ret
+ShowStr ENDP
+
+;-----------------------------------------------------------------------------
+; WaitKey: pauza mezhdu ekranami (v avtoprohone /dNOWAIT propuskaetsja).
+;-----------------------------------------------------------------------------
+WaitKey PROC
+IFNDEF NOWAIT
+       push ax
+       push dx
+       lea  dx, MsgPress
+       mov  ah, 09h
+       int  21h
+       mov  ah, 00h
+       int  16h
+       mov  ax, 0E0Dh
+       int  10h
+       mov  ax, 0E0Ah
+       int  10h
+       pop  dx
+       pop  ax
+ENDIF
+       ret
+WaitKey ENDP
+
 ;============================================================================
 ;  ДАННЫЕ - ПОСЛЕ кода (обязательно для .COM)
 ;  Плавающих констант НЕТ (TASM 4.1 меняет нибблы в каждом байте - проверено):
@@ -1337,15 +1188,15 @@ Ten8      DD  100000000              ; 10^8   (целое, для FILD)
 OneI      DW  1
 CentI     DW  100
 TagTab    DB  56h, 5Ah, 53h, 45h        ; V Z S E
+PageLines   DW  0
+MsgPress    DB  '--- Press Enter to Continue ---','$'
 MsgCr     DB  13, 10, '$'              ; перевод строки (в Lab7_1 тоже исправлен)
 MsgSp DB  ' ','$'
 MsgMinus DB  '-','$'
-MsgTopLbl DB  '  TOP (status bits 13..11) = ','$'
-MsgTagVals DB  '  tags R0..R7 (V=valid Z=zero S=special E=empty): ','$'
+MsgTopLbl DB  '  TOP = ','$'
+MsgTagVals DB  '  tags R0..R7 = ','$'
 MsgPcLbl DB  '   PC=','$'
-MsgPcMap DB  ' (00=24, 10=53, 11=64)','$'
 MsgRcLbl DB  '  RC=','$'
-MsgRcMap DB  ' (00=nearest, 01=down, 10=up, 11=truncate)','$'
 MsgIcLbl DB  '  IC=','$'
 MsgMaskLbl DB  '  exception masks = ','$'
 MsgPause DB  '>>> Press any key to finish... ','$'
@@ -1373,49 +1224,44 @@ SwNames      DB  '0  invalid operation IE      ', '$'
              DB  '14 condition code    C3      ', '$'
              DB  '15 FPU busy        BUSY      ', '$'
 FlagAbbr    DB  'IE','DE','ZE','OE','UE','PE','SF','ES'
-RcNames      DB  '00 nearest, ties to even                                       ', '$'
-             DB  '01 down (toward minus infinity)                                ', '$'
-             DB  '10 up (toward plus infinity)                                   ', '$'
-             DB  '11 truncate (toward zero)                                      ', '$'
-MsgHead        DB  '=== Lab7 step 3: reading and analysing the FPU control and status words ===','$'
-MsgH1          DB  '--- 1) CONTROL WORD: fields as given by A7.txt lines 128-152 ---','$'
+RcNames      DB  '00 nearest                                                     ', '$'
+             DB  '01 down                                                        ', '$'
+             DB  '10 up                                                          ', '$'
+             DB  '11 truncate                                                    ', '$'
+MsgH1          DB  '--- 1) CONTROL WORD ---','$'
 MsgCwHex       DB  '  CW = ','$'
 MsgBits15_0    DB  '  bits 15..0 (most significant bit first): ','$'
-MsgCwMasks     DB  '  exception masks, bits 5..0 (0 = unmasked, 1 = masked):','$'
-MsgH2          DB  '--- 2) PRECISION CONTROL (bits 9..8): the same 1.0/3.0 at every PC ---','$'
+MsgCwMasks     DB  '  exception masks:','$'
+MsgH2          DB  '--- 2) PRECISION CONTROL ---','$'
 MsgPcSet       DB  '  CW set to ','$'
 MsgRes13       DB  '    1.0 / 3.0 -> ','$'
 MsgRes13b      DB  '   -1.0 / 3.0 -> ','$'
 MsgValIs       DB  '    = ','$'
-MsgH3          DB  '--- 3) ROUNDING CONTROL (bits 11..10), A7.txt lines 142-146 ---','$'
+MsgH3          DB  '--- 3) ROUNDING CONTROL ---','$'
 MsgRcSet       DB  '  CW = ','$'
 MsgRcIs        DB  '    mode ','$'
-MsgH4          DB  '--- 4) STATUS WORD: fields as given by A7.txt lines 160-184 ---','$'
+MsgH4          DB  '--- 4) STATUS WORD ---','$'
 MsgSwHex       DB  '  SW = ','$'
 MsgBits15_0b   DB  '  bits 15..0 (most significant bit first): ','$'
-MsgSwFields    DB  '  every bit of the status word:','$'
-MsgPrioLbl     DB  '  class by PRIORITY (A7.txt lines 84-95): ','$'
-MsgP1          DB  '1) invalid operation (bit 0)','$'
-MsgP2          DB  '2) zero divide (bit 2)','$'
-MsgP3          DB  '3) denormalized operand (bit 1)','$'
-MsgP4          DB  '4) overflow (bit 3)','$'
-MsgP5          DB  '5) underflow (bit 4)','$'
-MsgP6          DB  '6) inexact result (bit 5)','$'
+MsgSwFields    DB  '  status word bits:','$'
+MsgPrioLbl     DB  '  class by priority: ','$'
+MsgP1          DB  '1) invalid operation','$'
+MsgP2          DB  '2) zero divide','$'
+MsgP3          DB  '3) denormalized operand','$'
+MsgP4          DB  '4) overflow','$'
+MsgP5          DB  '5) underflow','$'
+MsgP6          DB  '6) inexact result','$'
 MsgP0          DB  'no unmasked special case detected','$'
-MsgPsf         DB  '   also: stack fault (bit 6) - NOT in the priority list of A7.txt','$'
-MsgPes         DB  '   ES (bit 7) = 1: an UNMASKED case is pending','$'
-MsgPes0        DB  '   ES (bit 7) = 0: no unmasked case (all masks are set)','$'
-MsgTopProof    DB  '  proof that TOP lives in bits 13..11 (MEASURED in Lab7_1): SW = ','$'
-MsgTopProof2   DB  '    bits 13..11 of it give TOP = ','$'
-MsgTopProof3   DB  '  note: Phex16 changes AX, so the value is reloaded before the shift','$'
-MsgH5          DB  '--- 5) FSTSW AX vs FSTSW memory (A7.txt lines 157-159) ---','$'
+MsgPes         DB  '   ES (bit 7) = 1','$'
+MsgPes0        DB  '   ES (bit 7) = 0','$'
+MsgH5          DB  '--- 5) FSTSW AX VS MEM ---','$'
 MsgSwIs        DB  '  SW = ','$'
 MsgSwAx        DB  '  FSTSW AX    -> ','$'
 MsgSwMem       DB  '  FSTSW memory-> ','$'
 MsgSwSame      DB  '  identical: ','$'
 MsgNo          DB  'NO','$'
 MsgYes         DB  'YES','$'
-MsgH6          DB  '--- 6) EVERY EXCEPTION FLAG, ONE EXPERIMENT AT A TIME (masks all set) ---','$'
+MsgH6          DB  '--- 6) EXCEPTION FLAGS ---','$'
 MsgIE          DB  '  0.0 / 0.0                :','$'
 MsgDE          DB  '  FADD with a denormal operand:','$'
 MsgZE          DB  '  1.0 / 0.0                :','$'
@@ -1423,54 +1269,29 @@ MsgOE          DB  '  2^16383 * 2^16383        :','$'
 MsgUE          DB  '  2^-16445 * 2^-16445      :','$'
 MsgPE          DB  '  1.0 / 3.0                :','$'
 MsgSF          DB  '  the 10th FLD into 8 registers:','$'
-MsgH6b         DB  '--- 6b) CONDITION CODES C0..C3 (A7.txt lines 181-184) ---','$'
-MsgCondIntro   DB  '  only FCOM/FTST/FXAM change C0..C3; arithmetic leaves them unchanged','$'
+MsgH6b         DB  '--- 6b) CONDITION CODES ---','$'
 MsgCondLbl     DB  '  C0 C1 C2 C3 = ','$'
 MsgCondSWx     DB  '   SW = ','$'
 MsgCondH       DB  'h ','$'
-MsgCondEq      DB  '   -> meaning: ','$'
+MsgCondEq      DB  '   -> ','$'
 MsgCondGt      DB  'ST(0) greater than ST(1)','$'
 MsgCondLt      DB  'ST(0) less than ST(1)','$'
 MsgCondE       DB  'ST(0) equal to ST(1)','$'
-MsgCondU       DB  'UNORDERED (at least one operand is a NaN)','$'
+MsgCondU       DB  'UNORDERED','$'
 MsgCondOther   DB  'any other combination','$'
-MsgH7          DB  '--- 7) FCLEX: clearing the flags ---','$'
+MsgH7          DB  '--- 7) FCLEX ---','$'
 MsgBefore      DB  '  SW before FCLEX = ','$'
 MsgAfter       DB  '   SW after  FCLEX = ','$'
-MsgFclexNote   DB  '  Without FCLEX the flag stays set: the next WAIT-form instruction would','$'
-MsgFclexNote2  DB  '  report the SAME special case again, over and over.','$'
-MsgH8          DB  '--- 8) TAG WORD AND STACK ROTATION (A7.txt lines 186-205) ---','$'
-MsgSaveHdr     DB  '  FSAVE header, bytes 0..1  (control word)      = ','$'
-MsgSaveHdr2    DB  '  FSAVE header, bytes 2..3  (status word)      = ','$'
-MsgSaveHdr3    DB  '  FSAVE header, bytes 4..5  (tag word)         = ','$'
-MsgTagTop      DB  '  TOP taken from the saved status word:','$'
+MsgH8          DB  '--- 8) TAG WORD, TOP ROTATION ---','$'
+MsgSaveHdr     DB  '  FSAVE hdr CW  = ','$'
+MsgSaveHdr2    DB  '  FSAVE hdr SW  = ','$'
+MsgSaveHdr3    DB  '  FSAVE hdr TAG = ','$'
 MsgTagDecode   DB  '  tag word decoded:','$'
-MsgSt0         DB  '  ST(0) (the last pushed, 3.0) : ','$'
-MsgSt1         DB  '  ST(1)               (2.0)   : ','$'
-MsgSt2         DB  '  ST(2)               (1.0)   : ','$'
-MsgRot         DB  '  rotation without moving data: FINCSTP / FDECSTP change TOP only','$'
-MsgRotBefore   DB  '  three values pushed, TOP =','$'
-MsgIncstp      DB  '  after FINCSTP (TOP + 1 mod 8):','$'
-MsgDecstp      DB  '  after two FDECSTP (TOP - 2 mod 8):','$'
-MsgRotNote     DB  '  The data did not move: only the circular pointer changed, so the same','$'
-MsgRotNote2    DB  '  physical register is now seen as another logical ST(i).','$'
-MsgH9          DB  '--- 9) HOW TO TRACE THE SAME THINGS IN TURBO DEBUGGER (interactive) ---','$'
-MsgTd1         DB  '  TD cannot be captured by the autotest (it is a full-screen debugger), so','$'
-MsgTd2         DB  '  this is the manual procedure for the defence:','$'
-MsgTd3         DB  '    1. Run the "Compile and Debug in TD" task (Ctrl+Shift+B, second task).','$'
-MsgTd4         DB  '    2. View -> Floating Point: ST(0)..ST(7) as 10-byte values, the tag word','$'
-MsgTd5         DB  '       and the Control/Status words live there. F2 sets a breakpoint, F7 steps','$'
-MsgTd6         DB  '       one instruction - watch TOP decrease on FLD and increase on FSTP.','$'
-MsgSfNote      DB  '  MEASURED: the 9th and 10th FLD did NOT set SF (bit 6) here.','$'
-MsgSfNote2     DB  '  DOSBox 0.74-3 does not report stack overflow at all, so a real','$'
-MsgSfNote3     DB  '  8087 must be consulted for the SF behaviour (A7.txt line 167).','$'
-MsgCondIntel   DB  '  Intel 8087 differs: greater = C3=1,C0=1 (4100h), less = 0000h.','$'
-MsgCondIntel2  DB  '  The table above is the MEASURED DOSBox behaviour, not the book.','$'
-MsgH10         DB  '--- 10) ANSWERS ---','$'
-MsgA1          DB  '  1. The control word selects MODES (PC, RC, IC, six masks); the status word','$'
-MsgA2          DB  '     reports FACTS (six flags, SF, ES, TOP, four condition codes, BUSY).','$'
-MsgA3          DB  '  2. TOP occupies bits 13..11, the condition codes are split: C0,C1,C2 in bits','$'
-MsgA4          DB  '     8,9,10 and C3 in bit 14 - that is why FSTSW AX + SAHF maps only C0 and C3','$'
-MsgA5          DB  '     onto CF and ZF, and C2 (the unordered indicator) is lost in C code.','$'
+MsgSt0         DB  '  ST(0) (3.0): ','$'
+MsgSt1         DB  '  ST(1) (2.0): ','$'
+MsgSt2         DB  '  ST(2) (1.0): ','$'
+MsgRot         DB  '  FINCSTP / FDECSTP:','$'
+MsgIncstp      DB  '  after FINCSTP:','$'
+MsgDecstp      DB  '  after two FDECSTP:','$'
 
 END START

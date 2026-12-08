@@ -109,6 +109,44 @@
 #include <stdio.h>
 #include <string.h>
 #include <conio.h>
+#include <stdarg.h>
+
+/*--------------------------------------------------------------
+  ПОСТРАНИЧНЫЙ ВЫВОД: экран 80x25, поэтому каждые 21 строку печатается
+  "--- Press Enter to Continue ---" и программа ждёт клавишу. В автопрогоне
+  (-DNOWAIT) пауза не печатается и не ждёт, поэтому build\run.txt не меняется.
+  Строки считаются по переводам "\n" в строке формата: %c в этой программе не
+  используется, а все %s-аргументы - без переводов строки.
+--------------------------------------------------------------*/
+static int LinesOut = 0;
+
+static void Pause(void)
+{
+#ifndef NOWAIT
+    printf("\n--- Press Enter to Continue ---");
+    getch();
+    printf("\r\n");
+#endif
+}
+
+static int PagedPrintf(const char *fmt, ...)
+{
+    va_list ap;
+    int n, k;
+    va_start(ap, fmt);
+    n = vprintf(fmt, ap);
+    va_end(ap);
+    for (k = 0; fmt[k] != 0; k++)
+        if (fmt[k] == '\n')
+            LinesOut++;
+    if (LinesOut >= 21) {
+        LinesOut = 0;
+        Pause();
+    }
+    return n;
+}
+#define printf PagedPrintf
+
 
 /*--------------------------------------------------------------
   Целочисленный калькулятор: 6 слов по 16 бит = 96 бит.
@@ -609,8 +647,6 @@ static void report_value(const char *lbl, const word_t *sig, int pp, int kk,
     common = 0;
     while (vbuf[common] != '\0' && vbuf[common] == exact_str[common]) common++;
     printf("        sovpadenie ZAPISI s tochnym 16.02: pervye %d simvola\n", common);
-    printf("        (sravnivajte zapisi, a ne verit' im: 16.01999... rascxoditsja\n");
-    printf("         rano, hotja oshibka v njom mala)\n");
 }
 
 static void decode_kv_bytes(const unsigned char *b)
@@ -658,21 +694,14 @@ int main(void)
                                               0x03u, 0x40u };
     int i;
 
-    printf("=== Lab7 shag 5 (C): mehanizm prevrashhenija 16.02 v plavajushhij format ===\n");
-    printf("    KV = 32 bita (float), DV = 64 bita (double),\n");
-    printf("    VV = 80 bitov (long double / ST(0) u FPU)\n");
-    printf("    Sekcii 1-5: vsja arifmetika celochislennaja (96 bit iz 16-bitnyh slov).\n");
-    printf("    Plavajushhie literaly - tol'ko kak kontrol' v sekcii 6.\n\n");
 
     build_bits();
     compute_images();
     w_digits(exact_num, 0, 50u, 24, exact_str);
 
     /*================== SEKCIA 1 ==================*/
-    printf("--- 1) ISHODNOE CHISLO 16.02: CELOJA I DROBNAYA CHASTI ---\n");
-    printf("  16.02 = 1602/100 = 801/50, to est' celaja 16 + drobnaja 1/50.\n");
-    printf("  Drobnaja chast' vedetsja kak para chislitel/50: ostatok vsegda beretsja\n");
-    printf("  po modulju 50, pojetomu nikakogo okruglenija zdes' voobshhe net.\n\n");
+    printf("--- 1) 16.02 -> BITS ---\n");
+    printf("  16.02 = 1602/100 = 801/50 = 16 + 1/50\n");
 
     printf("  1a) celaja chast' 16 -> dvoinoe, delenie na 2 s ostatkom:\n");
     {
@@ -689,33 +718,23 @@ int main(void)
     for (i = n_whole - 1; i >= 0; i--) printf("%d ", whole_bits[i]);
     printf("\n        16 = ");
     for (i = 0; i < n_whole; i++) printf("%d", whole_bits[i]);
-    printf("b    (starsnij bit = 1; v KV/DV on stanet PODRAZUMEVAEMYM)\n\n");
+    printf("b\n\n");
 
     printf("  1b) drobnaja chast' 1/50 -> dvoinoe, umnozhenie na 2 (36 shagov):\n");
     show_frac_steps(36);
     printf("\n        dvoinye cifry drobi (pervye 32): ");
     for (i = 0; i < 32; i++) { printf("%d", fbit[i]); if ((i % 4) == 3) putchar(' '); }
-    printf("\n\n        Ostatki povtarjajutsja, znachit povtarjajutsja i cifry:\n");
+    printf("\n\n");
     printf("        golovka (bity do perioda) = %d bit(ov), period = %d bitov\n",
            period_first, period_len);
     printf("        period: (%s)\n", period_pat);
     printf("        0.02 = 0.");
     for (i = 0; i < period_first; i++) printf("%d", fbit[i]);
-    printf("(%s)(%s)...  - beskonechno\n", period_pat, period_pat);
-    printf("        Proverka po tablice vyshe: ostatok 2/50 voznik posle shaga 1 i\n");
-    printf("        voznik snova posle shaga %d. Znachit bity %d..%d povtoryajutsja\n",
-           period_first + period_len, period_first + 1, period_first + period_len);
-    printf("        v bity %d..%d, i tak beskonechno (period %d).\n",
-           period_first + period_len + 1, period_first + 2 * period_len, period_len);
+    printf("(%s)(%s)...  - beskonechno\n\n", period_pat, period_pat);
 
-    printf("\n  1c) VYVOD: 0.02 v dvoinoj sisteme - BESKONECHNAYA periodicheskaja drob':\n");
-    printf("      znamenatel' 50 = 2 x 5^2 soderzhit mnozhitel' 5, kotoryj v dvoinoj\n");
-    printf("      sisteme ne skorat'sja. Znachit 16.02 TOCHNO NE PREDSTAVIMO ni v KV,\n");
-    printf("      ni v DV, ni v VV: luboj sokhranennyj bitovoj obraz - eto OKRUGLENIE.\n");
-    printf("      Dalshe pokazano, kakie bita vyzhivajut i kakaja oshibka ostajetsja.\n\n");
 
     /*================== SEKCIA 2 ==================*/
-    printf("--- 2) NORMALIZACIJA: sdvig dvoinoj tochki do mantissy v [1,2) ---\n");
+    printf("--- 2) NORMALIZATION ---\n");
     printf("        ishodnoe:  ");
     for (i = 0; i < n_whole; i++) printf("%d", whole_bits[i]);
     putchar('.');
@@ -725,27 +744,20 @@ int main(void)
     printf("                     1.");
     for (i = 1; i < n_whole; i++) printf("%d", whole_bits[i]);
     for (i = 0; i < 20; i++) printf("%d", fbit[i]);
-    printf("...  x 2^%d\n", expo);
-    printf("        (starsnaja 1 v pole KV/DV bol'she NE pishetsja - ona PODRAZUMEVAEMAYA;\n");
-    printf("         v 80-bitnov VV ona, naoborot, IZOBRAZHAETSJA: A7.txt, stroki 65-66)\n\n");
-    printf("        znak               S = 0   (chislo polozhitel'noe)\n");
+    printf("...  x 2^%d\n\n", expo);
+    printf("        znak               S = 0\n");
     printf("        istinnyj pjorjadok     e = %d\n", expo);
-    printf("        harakteristika      E = e + bias:\n");
+    printf("        harakteristika      E:\n");
     printf("          KV (bias 2^7-1  = 127)  : E = %3d + 127   = %3d = ", expo, (int) e_kv);
     p_bin(e_kv, 8);  printf("b = %02Xh\n", e_kv);
     printf("          DV (bias 2^10-1 = 1023) : E = %3d + 1023  = %4d = ", expo, (int) e_dv);
     p_bin(e_dv, 11); printf("b = %03Xh\n", e_dv);
     printf("          VV (bias 2^14-1 = 16383): E = %3d + 16383 = %5d = ", expo, (int) e_vv);
-    p_bin(e_vv, 15); printf("b = %04Xh\n", e_vv);
-    printf("\n        Smeshchenie nuzhno, chtoby pjorjadki sravnivalis kak bezznakovie\n");
-    printf("        celye i chtoby ne vodyt' otdel'nyj bit znaka pjorjadka. Znachenija\n");
-    printf("        E=0 i E=max rezervirujutsja pod nuli/denormali i pod Inf/NaN, pojetomu\n");
-    printf("        rabochij diapazon e uzhe ne vsja shirina polja.\n\n");
+    p_bin(e_vv, 15); printf("b = %04Xh\n\n", e_vv);
 
     /*================== SEKCIA 3 ==================*/
-    printf("--- 3) MANTISSA: bity, otdbrosyvaemaja chast', guard/round/sticky ---\n");
-    printf("        Normalizovannaja mantissa = 1.[bity nizhe]; starsnaja 1 v pole\n");
-    printf("        KV/DV ne hodit, pojetomu pole - eto imenno drob'naja chast'.\n\n");
+    printf("--- 3) MANTISSA ---\n");
+    printf("\n");
     printf("        Drob'naja chast' mantissy, bity 1..%d (numeracija s 1):\n", WIN);
     printf("        bit   : ");
     for (i = 1; i <= WIN; i++) { putchar((char) ('0' + (int) sb[i])); if ((i % 4) == 0) putchar(' '); }
@@ -755,21 +767,15 @@ int main(void)
     for (i = 1; i <= WIN; i++) { putchar((char) ('0' + (int) (i % 10))); if ((i % 4) == 0) putchar(' '); }
     printf("\n        pole KV:\n");
     p_ruler(1, 23);
-    printf("        (<..=> 23 bita pola KV; G bit 24 guard; R bit 25 round;\n");
-    printf("         s bity 26.. - sticky: vse, cto ostalos' za round)\n");
-    printf("        Pole DV (52 bita) v etom okne ne pomestitsja - sm. 3b.\n");
-    printf("        Pole VV (64 bita) nachinaetsja s YVNOGO starsnogo bita - sm. 3c.\n\n");
+    printf("\n");
 
     printf("  3a) KV: pole 23 bita\n");
     printf("        otschyomnye 23 bita : 0x"); p_hexbits(t_kv, 23);
     printf("   ("); p_field_bits(t_kv, 0, 23); printf(")\n");
     printf("        otdbrosyvaetsja     : ");
     for (i = 24; i <= 34; i++) printf("%d", sb[i]);
-    printf("...  [bit 24 guard, bit 25 round, bity 26+ sticky]\n");
+    printf("...\n");
     printf("        G=%d  R=%d  S=%d\n", g_kv, r_kv, s_kv);
-    printf("        pravilo RC=00: G=0 -> syom;  G=1 i (R|S)=1 -> +1;\n");
-    printf("                       G=1, R=0, S=0 (roavno 1/2 ulp) -> +1 tol'ko pri\n");
-    printf("                       netchetnom pole\n");
     printf("        priroshchenie = %d,  vykhod za starsnij bit pola = %d\n", inc_kv, ovfl_kv);
     printf("        itogovoe pole 23 bita: 0x"); p_hexbits(m_kv, 23);
     printf("   ("); p_field_bits(m_kv, 0, 23); printf(")\n\n");
@@ -779,31 +785,23 @@ int main(void)
     printf("        (bity 1..52): "); p_field_raw(t_dv, 0, 52); printf("\n");
     printf("        otdbrosyvaetsja     : ");
     for (i = 53; i <= 66; i++) printf("%d", sb[i]);
-    printf("...  [bit 53 guard, bit 54 round, bity 55+ sticky]\n");
+    printf("...\n");
     printf("        G=%d  R=%d  S=%d  ->  priroshchenie = %d,  vykhod za pole = %d\n",
            g_dv, r_dv, s_dv, inc_dv, ovfl_dv);
-    printf("        Zdes' otdbrosyvaetsja MENSHE poloviny ulp (G=0), pojetomu DV lezhit\n");
-    printf("        SNUZU ot 16.02.\n");
     printf("        itogovoe pole 52 bita: 0x"); p_hexbits(m_dv, 52); printf("\n");
     printf("        (bity 1..52): "); p_field_raw(m_dv, 0, 52); printf("\n\n");
 
-    printf("  3c) VV: pole 64 bita (starsnij bit - YVNYJ, eto zhe sb[0])\n");
+    printf("  3c) VV: pole 64 bita\n");
     printf("        otschyomnye 64 bita : 0x"); p_hexbits(t_vv, 64); printf("\n");
     printf("        otdbrosyvaetsja     : ");
     for (i = 64; i <= 76; i++) printf("%d", sb[i]);
-    printf("...  [bit 65 guard, bit 66 round, bity 67+ sticky]\n");
+    printf("...\n");
     printf("        G=%d  R=%d  S=%d  ->  priroshchenie = %d,  vykhod za pole = %d\n",
            g_vv, r_vv, s_vv, inc_vv, ovfl_vv);
     printf("        itogovoe pole 64 bita: 0x"); p_hexbits(m_vv, 64); printf("\n\n");
-    printf("        Podskazka dlya zashhity: u 1/50 beskonechnyj dvoinoj period, i v njom\n");
-    printf("        est' edinitcy, pojetomu S vsegda = 1 vsled za G=1. Sluchaj 'roavno\n");
-    printf("        1/2 ulp' (R=0, S=0) byvaet tol'ko u chisel s konechnym dvoinym\n");
-    printf("        razlozheniem - 16.02 k nim ne otnositsja. Vykhoda za pole (mantissy\n");
-    printf("        2.0) zdes' net ni v odnom formate: ovfl = %d/%d/%d.\n\n",
-           ovfl_kv, ovfl_dv, ovfl_vv);
 
     /*================== SEKCIA 4 ==================*/
-    printf("--- 4) SBORKA SLOVA: pola po bitam, HEX, bayty v pjorjadke pamjati ---\n\n");
+    printf("--- 4) WORD ASSEMBLY ---\n\n");
     printf("  4a) KV (32 bita): S(1) | E(8) | M(23)\n");
     printf("        bit  31      : %d   (znak)\n", (int) w_bits(img_kv, 31, 1));
     printf("        bity 30..23  : "); p_field_bits(img_kv, 23, 8);
@@ -816,11 +814,7 @@ int main(void)
     p_field_raw(img_kv, 23, 8); putchar(' ');
     p_field_raw(img_kv, 0, 23);
     printf("\n        slovo tselikom : 0x"); p_hexbits(img_kv, 32); printf("\n");
-    printf("        bayty (LE)     : "); p_word_bytes_le(img_kv, 4); printf("\n");
-    printf("           byte[0] = bity 7..0    (mladshie 8 bitov mantissy)\n");
-    printf("           byte[1] = bity 15..8\n");
-    printf("           byte[2] = bity 23..16  (starsnij bit mantissy + 7 bitov E)\n");
-    printf("           byte[3] = bity 31..24  (ZNAK + 7 starsnih bitov E)\n\n");
+    printf("        bayty (LE)     : "); p_word_bytes_le(img_kv, 4); printf("\n\n");
 
     printf("  4b) DV (64 bita): S(1) | E(11) | M(52)\n");
     printf("        bit  63      : %d   (znak)\n", (int) w_bits(img_dv, 63, 1));
@@ -833,9 +827,7 @@ int main(void)
     p_field_raw(img_dv, 52, 11); putchar(' ');
     p_field_raw(img_dv, 0, 52);
     printf("\n        slovo tselikom : 0x"); p_hexbits(img_dv, 64); printf("\n");
-    printf("        bayty (LE)     : "); p_word_bytes_le(img_dv, 8); printf("\n");
-    printf("           byte[7] = ZNAK + 7 starsnih bitov E (E=403h -> bayt 40h)\n");
-    printf("           byte[0] = mladshie 8 bitov 52-bitnogo pola mantissy\n\n");
+    printf("        bayty (LE)     : "); p_word_bytes_le(img_dv, 8); printf("\n\n");
 
     printf("  4c) VV (80 bitov): S(1) | E(15) | M(64, starsnij bit IZOBRAZHEN)\n");
     printf("        bit  79      : %d   (znak)\n", (int) w_bits(img_vv, 79, 1));
@@ -843,17 +835,10 @@ int main(void)
     printf("  = %04Xh = %d\n", e_vv, (int) e_vv);
     printf("        bity 63..0   : 0x"); p_hexbits(m_vv, 64); printf("\n");
     printf("        slovo tselikom : 0x"); p_hexbits(img_vv, 80); printf("\n");
-    printf("        bayty (LE)     : "); p_word_bytes_le(img_vv, 10); printf("\n");
-    printf("           bayty 0..7 - mantissa (byte[7] soderzhit YVNYJ starsnij bit = 1)\n");
-    printf("           bayty 8..9 - pjorjadok (znak v bit 7 bayta 9)\n\n");
-    printf("        Raznica: v KV/DV starsnaja 1 v pole NE hodit (ekonomija odnogo bita),\n");
-    printf("        v VV ona IZOBRAZHEMA - otuda 64 znashhih bita pri 80-bitnovom sleve.\n\n");
+    printf("        bayty (LE)     : "); p_word_bytes_le(img_vv, 10); printf("\n\n");
 
     /*================== SEKCIA 5 ==================*/
-    printf("--- 5) OBRATNAYA REKONSTRUKCIYA: iz bitov snova v desjatichnoe, i oshibka ---\n");
-    printf("        Formula: V = (-1)^S x (1 + sum M_i x 2^-i) x 2^e   dlya KV/DV,\n");
-    printf("                 V = (-1)^S x (M s yvnym bitom) x 2^(E - 16383 - 63) dlya VV.\n");
-    printf("        V celikh chislakh: V = SIG / 2^k, gde k = (ves starsnogo bita) - e.\n\n");
+    printf("--- 5) RECONSTRUCTION ---\n\n");
 
     printf("  5a) pervye 12 slagaemyh drobnoj chasti mantissy (tochnye desjatichnye):\n");
     for (i = 1; i <= 12; i++) {
@@ -863,10 +848,8 @@ int main(void)
         printf("        M_%2d = %d   x   2^-%2d = %-14s  %s\n", i, (int) sb[i], i, buf,
                sb[i] ? "uchastvuet" : "nol'");
     }
-    printf("        (podrazumevaemaja 1 davaet 1.000000..., dalshe idut bity pola;\n");
-    printf("         pervaja edinitca v pole - eto bit 10, ves 2^-10)\n\n");
 
-    printf("  5b) rekonstrukcija i oshibka po kazhdomu formatu:\n");
+    printf("\n  5b) rekonstrukcija i oshibka po kazhdomu formatu:\n");
     printf("        tochnoe 16.02 = 801/50 = %s\n", exact_str);
     report_value("KV", sig_kv, p_kv, k_kv, exact_str, &fe_kv);
     putchar('\n');
@@ -874,21 +857,9 @@ int main(void)
     putchar('\n');
     report_value("VV", sig_vv, p_vv, k_vv, exact_str, &fe_vv);
     putchar('\n');
-    printf("        Vyvod: pervaja oshibka posle tochki - na %d-m znake u KV, na %d-m u DV,\n",
-           fe_kv, fe_dv);
-    printf("        na %d-m u VV; to est' vernyh cifr posle tochki %d, %d i %d.\n",
-           fe_vv, fe_kv - 1, fe_dv - 1, fe_vv - 1);
-    printf("        Garantirovannaja tochnost' iz A7.txt (stroka 63): 6, 15 i 19 vernyh\n");
-    printf("        desjatichnyh cifr. U KV i DV eta cifra - rovno chislo vernyh cifr posle\n");
-    printf("        tochki; u VV k nim dobavljajutsja dve cifry celoj chasti (16), to est'\n");
-    printf("        na 2 bolshe, chem ukazano vyshe, i garant 19 perekryvaetsja.\n");
-    printf("        Chislo okrugljaetsja uzhe na shage 3 (sekciya 3) i bolshe ne menyatsja:\n");
-    printf("        rekonstrukcija dajet to zhe samoe, chto lezit v pamjati.\n");
-    printf("        Umnozenie na 2^%d vcheno v k = (ves starsnogo bita) - e, pojetomu\n", expo);
-    printf("        otdel'nogo 'plavajushhego' shaga net: vse tochno v celikh.\n\n");
 
     /*================== SEKCIA 6 ==================*/
-    printf("--- 6) SRAVNENIE S REAL'NOST'YU: bayty kompilyatora protiv rascheta ---\n\n");
+    printf("--- 6) BYTES VS COMPILER ---\n\n");
     cf = 16.02f;
     cd = 16.02;
     cl = (long double) 16.02;
@@ -911,8 +882,7 @@ int main(void)
            (memcmp(mb, img_kv, 4) == 0) ? "OK" : "RAZNICHA");
     printf("        verdit raschet-vs-kontrol' : %s\n",
            (memcmp(mb, ctrl_f, 4) == 0) ? "OK" : "RAZNICHA");
-    printf("        tot zhe float cherez printf: %%.8f -> %.8f\n", cf);
-    printf("        (sravnit' s oshibkoj iz 5b: v 8 znakax ona uzhe vidna)\n\n");
+    printf("        tot zhe float cherez printf: %%.8f -> %.8f\n\n", cf);
 
     printf("  6b) DV\n");
     printf("        raschet (sekciya 4b) : "); p_word_bytes_le(img_dv, 8); printf("\n");
@@ -923,11 +893,9 @@ int main(void)
            (memcmp(md, img_dv, 8) == 0) ? "OK" : "RAZNICHA");
     printf("        verdit raschet-vs-kontrol' : %s\n",
            (memcmp(md, ctrl_d, 8) == 0) ? "OK" : "RAZNICHA");
-    printf("        tot zhe double cherez printf: %%.8lf -> %.8lf\n", cd);
-    printf("        (oshibka DV v 8 znakax ne projavljaetsja - no eto NE znachit, chto\n");
-    printf("         predstavlenie tochnoe: sm. 5b)\n\n");
+    printf("        tot zhe double cherez printf: %%.8lf -> %.8lf\n\n", cd);
 
-    printf("  6c) VV (80 bit, to chto lezit v registre FPU)\n");
+    printf("  6c) VV (80 bit)\n");
     printf("        raschet (sekciya 4c) : "); p_word_bytes_le(img_vv, 10); printf("\n");
     printf("        iz pamjati, (long double)16.02 : "); p_bytes_le(ml, 10); printf("\n");
     printf("        kontrol'nyi progon             : "); p_bytes_le(ctrl_l, 10); printf("\n");
@@ -937,7 +905,7 @@ int main(void)
            (memcmp(ml, ctrl_l, 10) == 0) ? "OK" : "RAZNICHA");
     printf("\n");
 
-    printf("  6d) rashirenie double -> 80 bit (to zhe chislo, no zagruzhennoe v FPU iz DV)\n");
+    printf("  6d) double -> 80 bit\n");
     printf("        iz pamjati (cwiden = cd) : "); p_bytes_le(mw, 10); printf("\n");
     w_zero(expct);
     w_copy(expct, m_dv);
@@ -947,82 +915,24 @@ int main(void)
     printf("        raschet (53 bita -> 64, mladshie 11 bitov = 0):\n");
     printf("           mantissa 64 bita: 0x"); p_hexbits(expct, 64);
     printf("   pjorjadok: %04Xh\n", e_vv);
-    printf("        verdit tol'ko po mantisse (bayty 0..7): %s\n",
+    printf("        verdit tol'ko po mantisse (bayty 0..7): %s\n\n",
            (memcmp(mw, expct, 8) == 0) ? "OK" : "RAZNICHA");
-    printf("        Smysl: DV-chislo, zagruzhennoe v FPU, NE stanovit tochnee - k ego\n");
-    printf("        mantisse prosto dobavlyajutsja nuli, i tochnost' 16.02 ogranichena\n");
-    printf("        uzhe 53 bitami DV. Nastojashhij 80-bitnyi obraz (6c) ima druguju\n");
-    printf("        mantissu: on okrugljaetsja po pravilu 64 bitov, a ne 52, i potomu\n");
-    printf("        on tochnee oboikh.\n\n");
 
-    printf("  6e) pochemu v 80-bitnov formate 16.02 lejit TOCHNEE vsego:\n");
-    printf("        1) pole mantissy 64 bita protiv 23 (KV) i 52 (DV);\n");
-    printf("        2) starsnij bit v nem IZOBRAZHEN, a ne podrazumevaetsja, to est' vse\n");
-    printf("           64 bita real'no znashhie (A7.txt, stroki 62-66: 'Neyavnyj bit:\n");
-    printf("           opushchen / izobrazhaetsja'), i okruglenie idet po 64, a ne po 52\n");
-    printf("           dvoinym cifram;\n");
-    printf("        3) pjorjadok 15 bit daet diapazon 10^-4931 .. 10^4932 - sdvig zdes'\n");
-    printf("           daleko ot granicy, pojetomu ogranichenie tol'ko na mantissu.\n");
-    printf("        Otdel'no: 80-bitnyi format - eto arifmeticheskij format REGISTRA, a ne\n");
-    printf("        format xranenija; TCC xranit long double tem zhe obrazom (10 bayt),\n");
-    printf("        chto i proveryeno vyshe v 6c.\n\n");
 
     asm finit
     asm fstcw hw_cw
     asm fstsw hw_sw
-    printf("  6f) slovo upravlenija FPU posle FINIT (inline asm, bez 386-registrov):\n");
+    printf("  6e) FPU CONTROL WORD:\n");
     printf("        CW = %04Xh   SW = %04Xh\n", hw_cw, hw_sw);
     printf("        bity 11..10 (RC, okruglenie) = ");
     p_bin((hw_cw >> 10) & 3u, 2);
     printf("\n");
-    printf("        -> 00 = do blizhajshego, pri ravnyh k chetnomu.\n");
-    printf("           Eto rovno to pravilo, chto primenjeno v sekicii 3.\n");
     printf("        bity  9..8  (PC, tochnost')  = ");
     p_bin((hw_cw >> 8) & 3u, 2);
     printf("\n");
-    printf("        -> 11 = 64 bita (rasshirennaja tochnost').\n");
-    printf("           FPU schitaet s 64-bitnovoj mantissoj, a pola KV/DV okrugljajutsja\n");
-    printf("           pri xranenii - otuda i raznica mezhdu 16.02f, 16.02 (double) i\n");
-    printf("           80-bitnov ST(0).\n");
-    printf("        maski iskluchenij (bity 5..0) = %02Xh -> vse zamaskirovany: FPU\n",
-           (unsigned) (hw_cw & 0x3Fu));
-    printf("           obrabatyvaet osobyye sluchai sam; osobennyh situacij eta programma\n");
-    printf("           ne provociruet.\n\n");
+    printf("        maski iskluchenij (bity 5..0) = %02Xh\n\n", (unsigned) (hw_cw & 0x3Fu));
 
     /*================== SEKCIA 7 ==================*/
-    printf("--- 7) KRATKYY OTVET (dlya zashhity) ---\n");
-    printf("  1. 16.02 = 801/50, a 50 = 2 x 5^2. Dvojnaya drob' konechna tol'ko pri\n");
-    printf("     znamenatele vida 2^n; mnozhitel' 5 skorat' nechem. Znachit 0.02 -\n");
-    printf("     beskonechnaja periodicheskaja drob' (period %d bitov), i 16.02 TOCHNO\n",
-           period_len);
-    printf("     ne predstavimo ni v 32, ni v 64, ni v 80 bitov: luboj bitovoj obraz -\n");
-    printf("     eto priblizhenie.\n");
-    printf("  2. Mehanizm: 16.02 -> 10000.0000010100011110...b ->\n");
-    printf("     1.00000000001010001111...b x 2^4 -> znak 0, harakteristika\n");
-    printf("     4+127=131=83h (KV) / 4+1023=1027=403h (DV), mantissa 23/52 bita s\n");
-    printf("     okrugleniem do blizhajshego (pri ravnyh - k chetnomu).\n");
-    printf("  3. Garantirovannye tochnye desjatichnye cifry: KV 6, DV 15, VV 19\n");
-    printf("     (A7.txt, stroka 63). Po etomu chislu: oshibka KV na %d-m znake posle\n",
-           fe_kv);
-    printf("     tochki, DV na %d-m, VV na %d-m (25 = ne vidno v 24 znakax) - eto i est'\n",
-           fe_dv, fe_vv);
-    printf("     nakoplennaja oshibka razryadnoj setki mantissy.\n");
-    printf("  4. Oshibka terjaetsja na DVOH shagah: (a) pri otbrosa 23/52 bitov mantissy\n");
-    printf("     (sekciya 3) i (b) pri peresypanii iz 80-bitnova registra v 32/64-bitnovoe\n");
-    printf("     slovo pamjati. Pervyj shag neizbezhon (chislo ne predstavimo), vtoroj\n");
-    printf("     zavisit ot razryadnosti xraneniya.\n");
-    printf("  5. Raschytnye bayty sovpali s pamyat'ju kompilyatora i s kontrol'noj\n");
-    printf("     zapis'ju progonov (verdit'y OK v sekicii 6a-6c): IEEE 754 v TCC\n");
-    printf("     real'no rabotaet tak,\n");
-    printf("     kak opisano v A7.txt, stroki 50-66 i 226-257.\n\n");
-    printf("        Tablica parametr formata (A7.txt, stroki 57-66):\n");
-    printf("        format  bitov  pole E  smeshchenie  pole M  tochn. cifr  neyavnyj bit\n");
-    printf("        KV (C)     32       8          127      23            6  opushchen\n");
-    printf("        DV (L)     64      11         1023      52           15  opushchen\n");
-    printf("        VV (T)     80      15        16383      64           19  izobrazhaetsja\n");
-    printf("        (C - korotkoe, L - dlinnoe, T - temporal'noe veshchestvennoe,\n");
-    printf("         A7.txt, stroki 52-55)\n\n");
-    printf("=== KONETS Lab7_5 (pod -DNOWAIT vyhod bez ozhidaniya klawishi) ===\n");
 #ifndef NOWAIT
     getch();   /* конвенция HOWTO §2: интерактивная задача ждёт клавишу */
 #endif

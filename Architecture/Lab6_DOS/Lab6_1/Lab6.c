@@ -3,24 +3,24 @@
 #include <conio.h>
 
 
-unsigned memA    = 0x1234;              
-unsigned memB    = 0x0007;              
-unsigned memSum  = 0;                   
-unsigned memProd = 0;                   
+unsigned memA    = 0x1234;
+unsigned memB    = 0x0007;
+unsigned memSum  = 0;
+unsigned memProd = 0;
 
 
-unsigned regIn1  = 0x00A5;              
-unsigned regIn2  = 0x001C;              
-unsigned regSum  = 0;                   
-unsigned gotAX   = 0, gotBX = 0;        
+unsigned regIn1  = 0x00A5;
+unsigned regIn2  = 0x001C;
+unsigned regSum  = 0;
+unsigned gotAX   = 0, gotBX = 0;
 
 
-int      hits        = 0;               
-unsigned flagsBefore = 0;               
-unsigned flagsAfter  = 0;               
-unsigned ivtOldOfs = 0, ivtOldSeg = 0;  
-unsigned ivtNewOfs = 0, ivtNewSeg = 0;  
-unsigned ivtResOfs = 0, ivtResSeg = 0;  
+int      hits        = 0;
+unsigned flagsBefore = 0;
+unsigned flagsAfter  = 0;
+unsigned ivtOldOfs = 0, ivtOldSeg = 0;
+unsigned ivtNewOfs = 0, ivtNewSeg = 0;
+unsigned ivtResOfs = 0, ivtResSeg = 0;
 
 void interrupt (*old_f0)();
 
@@ -50,14 +50,13 @@ static void wrw(unsigned seg, unsigned ofs, unsigned v)
 }
 
 
-/* Программа обработки прерывания (ПП). */
 void interrupt isr_f0(unsigned bp, unsigned di, unsigned si,
                       unsigned ds, unsigned es, unsigned dx,
                       unsigned cx, unsigned bx, unsigned ax)
 {
     hits++;
 
-    gotAX = ax; 
+    gotAX = ax;
     gotBX = bx;
 
     memSum  = memA + memB;
@@ -69,37 +68,30 @@ void interrupt isr_f0(unsigned bp, unsigned di, unsigned si,
 void main(void)
 {
     clrscr();
-    puts("=== Lab6 step 1: software interrupt INT 0xF0 as a subroutine call ===");
-    puts("");
 
-    /* 1. запомнить старый вектор прерывания*/
     old_f0    = getvect(0xF0);
     ivtOldOfs = rdw(0, 0xF0 * 4);
     ivtOldSeg = rdw(0, 0xF0 * 4 + 2);
 
-    /* 2 Установить новый вектор*/
     disable();
     setvect(0xF0, isr_f0);
     enable();
     ivtNewOfs = rdw(0, 0xF0 * 4);
     ivtNewSeg = rdw(0, 0xF0 * 4 + 2);
 
-    printf("IVT[0xF0] before install : %04X:%04X\n", ivtOldSeg, ivtOldOfs);
-    printf("IVT[0xF0] after  install : %04X:%04X\n", ivtNewSeg, ivtNewOfs);
-    puts("");
+    printf("IVT[0F0] before install : %04X:%04X\n", ivtOldSeg, ivtOldOfs);
+    printf("IVT[0F0] after  install : %04X:%04X\n", ivtNewSeg, ivtNewOfs);
 
-    /*3a Параметры в памяти, вызов через geninterrupt()*/
     asm pushf
     asm pop  ax
     asm mov  flagsBefore, ax
 
-    geninterrupt(0xF0);           /* программное прерывание*/
+    geninterrupt(0xF0);
 
     asm pushf
     asm pop  ax
     asm mov  flagsAfter, ax
 
-    /* 3b Параметры в регистрах: загрузка и INT подряд, чтобы компилятор ничего не перезаписал между ними*/
     asm push ax
     asm push bx
     asm mov  ax, regIn1
@@ -108,28 +100,29 @@ void main(void)
     asm pop  bx
     asm pop  ax
 
-
-
     disable();
     setvect(0xF0, old_f0);
     enable();
     ivtResOfs = rdw(0, 0xF0 * 4);
     ivtResSeg = rdw(0, 0xF0 * 4 + 2);
 
-
-
-    puts("--- results of the subroutine (PP) ---");
-    printf("entries into the handler   : %d\n", hits);
-    printf("(a) shared memory : A=%04X B=%04X -> SUM=%04X PROD=%04X\n",
+    puts("");
+    puts("--- 1) PP ---");
+    printf("entries into the handler : %d\n", hits);
+    printf("A=%04X B=%04X -> SUM=%04X PROD=%04X\n",
            memA, memB, memSum, memProd);
-    printf("(b) registers     : AX=%04X BX=%04X -> SUM=%04X\n",
+    printf("AX=%04X BX=%04X -> SUM=%04X\n",
            regIn1, regIn2, regSum);
-    printf("    handler really read : AX=%04X BX=%04X\n", gotAX, gotBX);
+    printf("read by handler  : AX=%04X BX=%04X\n", gotAX, gotBX);
+
     puts("");
+    puts("--- 2) FLAGS ---");
     printf("FLAGS before INT  = %04X\n", flagsBefore);
-    printf("FLAGS after return= %04X   (IF/TF restored by IRET)\n", flagsAfter);
+    printf("FLAGS after return= %04X\n", flagsAfter);
+
     puts("");
-    printf("IVT[0xF0] restored         : %04X:%04X\n", ivtResSeg, ivtResOfs);
+    puts("--- 3) RESTORE ---");
+    printf("IVT[0F0] restored : %04X:%04X\n", ivtResSeg, ivtResOfs);
 
     puts("");
     puts("Press any key...");

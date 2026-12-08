@@ -1,4 +1,5 @@
-MsgHead1.286 
+        .286 
+
 .MODEL TINY
 
 ShowS   MACRO msg
@@ -18,7 +19,6 @@ ORG 100h
 
 START:
 
-       ShowS MsgTitle
 
        xor  ax, ax
        mov  es, ax 
@@ -27,7 +27,6 @@ START:
        mov  ax, es:[0F0h*4]
        mov  OldOfs, ax
 
-       ShowS MsgIvtRange
        ShowS MsgIvtOld
        mov  ax, OldSeg
        call Phex16
@@ -56,12 +55,9 @@ START:
        mov  ax, NewOfs
        call Phex16
        ShowC
-       ShowS MsgInstalled
-       ShowC
 
 
 ; 2. Параметры ПП -> регистры и память, вызов пп через int
-       ShowS MsgHead1
 
        mov  SpBefore, sp        
 
@@ -86,6 +82,7 @@ AfterInt:
 
 ; 3. Анализ заполнения стека
 
+       call  WaitEnter
        ShowS MsgHead2
        ShowS MsgSpLbl
        mov  ax, SpBefore
@@ -141,7 +138,6 @@ L_CsShow:
        mov  ax, StkFL
        call Phex16
        ShowS MsgCpu
-       ShowS MsgOldFlags
        ShowC
 
        ShowS MsgBalanced
@@ -160,6 +156,7 @@ L_BalShow:
 
 ; 4. Результат обработки данных внутри ПП
 
+       call  WaitEnter
        ShowS MsgHead3
        ShowS MsgSumLbl
        mov  ax, ResSum
@@ -184,6 +181,7 @@ L_BalShow:
 
 ; 5. Флаги TF и IF: процессор сбрасывает их при входе в GG
 
+       call  WaitEnter
        ShowS MsgHead4
        ShowS MsgFlBefore
        mov  ax, FlBefore
@@ -194,12 +192,12 @@ L_BalShow:
        ShowS MsgFlAfter
        mov  ax, FlAfter
        call Pflags
-       ShowS MsgTfIfNote
        ShowC
 
 
 ; 6. Сравнение с вызовом подпрограммы (call near / call far)
 
+       call  WaitEnter
        ShowS MsgHead5
 
        mov  SpB1, sp
@@ -249,8 +247,6 @@ L_BalShow:
        call Phex16
        ShowC
 
-       ShowS MsgConclusion
-       ShowC
 
 
 ; 7. Восстановить старый вектор
@@ -478,7 +474,6 @@ Pflags PROC
        shr  ax, 9                
        and  ax, 1
        call Pdec16
-       ShowS MsgBrkC
        pop  cx
        pop  bx
        ret
@@ -486,6 +481,20 @@ Pflags ENDP
 
 
 
+
+;-----------------------------------------------------------------------------
+; WaitEnter: pauza mezhdu ekranami. V avtoprohone (/dNOWAIT) propuskaetsja,
+; poetomu soderzhimoe run.txt ne menjaetsja.
+;-----------------------------------------------------------------------------
+WaitEnter PROC
+IFNDEF NOWAIT
+       ShowS MsgPress
+       mov   ah, 00h              ; zhdem ljubuju klavishu
+       int   16h
+       ShowC
+ENDIF
+       ret
+WaitEnter ENDP
 
 .DATA
 Array       DW  1000h, 2000h, 0003h, 0004h
@@ -524,19 +533,19 @@ FarRetCS    DW  ?
 FarPtr      DD  ?
 DecBuf      DB  7 DUP(?)
 
+MsgPress    DB  13,10,'--- Press Enter to Continue --- $'
 MsgCr       DB  13,10,'$'
 MsgSep      DB  ':$'
 MsgComma    DB  ', BX=$'
 MsgArrow    DB  '  ->  $'
 MsgBytes    DB  '  = $'
 MsgWords    DB  '  = $'
-MsgWordsUnit DB ' words of stack$'
-MsgCpu      DB  '   <- pushed by THE PROCESSOR$'
-MsgEqRet    DB  '  = return address (ok)$'
-MsgNeRet    DB  '  <> return address (!)$'
-MsgEqSp     DB  '  = SP before INT: stack balanced$'
-MsgNotEq    DB  '  <> SP before INT: LEAK!$'
-MsgOldFlags DB  '   (old flags, saved before the interrupt)$'
+MsgWordsUnit DB ' words$'
+MsgCpu      DB  '   <- PROCESSOR$'
+MsgEqRet    DB  '  = return address$'
+MsgNeRet    DB  '  <> return address$'
+MsgEqSp     DB  '  = SP before INT$'
+MsgNotEq    DB  '  <> SP before INT$'
 MsgNCF      DB  '  CF=$'
 MsgNPF      DB  ' PF=$'
 MsgNAF      DB  ' AF=$'
@@ -544,16 +553,11 @@ MsgNZF      DB  ' ZF=$'
 MsgNSF      DB  ' SF=$'
 MsgNTF      DB  ' TF=$'
 MsgNIF      DB  ' IF=$'
-MsgBrkC     DB  '   (bits 0,2,4,6,7,8,9)$'
 
-MsgTitle    DB  13,10,'=== Lab6 step 2 (ASM): stack fill of a software interrupt ===',13,10,'$'
-MsgIvtRange DB  'IVT: 256 vectors x 4 bytes = 0000:0000..0000:03FF (first 1 KB)',13,10,'$'
 MsgIvtOld   DB  '  vector 0F0h, old = $'
 MsgIvtNew   DB  '  vector 0F0h, new = $'
-MsgInstalled DB '  new vector installed by direct IVT write under CLI/STI$'
 
-MsgHead1    DB  13,10,'--- 1) INT 0F0h as a subroutine call: params in AX,BX,CX,SI ---',13,10,'$'
-MsgHead2    DB  13,10,'--- 2) STACK FILL at the handler entry ---',13,10,'$'
+MsgHead2    DB  13,10,'--- 1) STACK FILL ---',13,10,'$'
 MsgSpLbl    DB  '  SP before INT = $'
 MsgTblHdr   DB  13,10,'  frame contents:',13,10,'$'
 MsgTblIP    DB  '    [SP+0] IP    = $'
@@ -561,29 +565,27 @@ MsgTblCS    DB  '    [SP+2] CS    = $'
 MsgTblFL    DB  '    [SP+4] FLAGS = $'
 MsgBalanced DB  13,10,'  SP after IRET  = $'
 
-MsgHead3    DB  13,10,'--- 3) data processed INSIDE the handler (PP) ---',13,10,'$'
+MsgHead3    DB  13,10,'--- 2) PP DATA ---',13,10,'$'
 MsgSumLbl   DB  '  SUM(array + AX + BX) = $'
 MsgCntLbl   DB  '  array elements       = $'
 MsgReadLbl  DB  '  handler really read: AX=$'
 MsgEntries  DB  '  entries into PP      = $'
 
-MsgHead4    DB  13,10,'--- 4) TF and IF are cleared by the CPU at the interrupt ---',13,10,'$'
+MsgHead4    DB  13,10,'--- 3) TF / IF ---',13,10,'$'
 MsgFlBefore DB  '  FLAGS before INT : $'
 MsgFlIsr    DB  13,10,'  FLAGS inside PP  : $'
 MsgFlAfter  DB  13,10,'  FLAGS after IRET : $'
-MsgTfIfNote DB  13,10,'  expected: TF=0 and IF=0 INSIDE the PP, restored after IRET$'
 
-MsgHead5    DB  13,10,'--- 5) CALL vs INT: words added to the stack ---',13,10,'$'
+MsgHead5    DB  13,10,'--- 4) CALL vs INT ---',13,10,'$'
 MsgRowNear  DB  '    CALL NEAR -> words = $'
 MsgRowNear2 DB  '   (IP only), saved return IP = $'
 MsgRowInt   DB  '    INT  0F0h -> words = $'
 MsgRowInt2  DB  '   (IP, CS, FLAGS) = $'
 MsgRowFar   DB  '    CALL FAR  -> words = $'
 MsgRowFar2  DB  '   (IP, CS; FLAGS NOT saved) = $'
-MsgConclusion DB '  Conclusion: an interrupt is an INDIRECT far transfer through a',13,10,'  IVT vector, and it saves FLAGS as well - therefore the handler returns',13,10,'  with IRET (3 words), not RET (1..2 words).',13,10,'$'
 
-MsgRestored DB  '  vector 0F0h restored = $'
-MsgVecHdr   DB  13,10,'--- 6) allowed / forbidden vectors ---',13,10,'$'
+MsgRestored DB  13,10,'  vector 0F0h restored = $'
+MsgVecHdr   DB  13,10,'--- 5) VECTORS ---',13,10,'$'
 MsgVecList  DB  '    00h..07h  CPU exceptions        - forbidden for an app',13,10
             DB  '    08h..0Fh  hardware IRQ (8259)   - reserved',13,10
             DB  '    10h..1Ah  BIOS                  - reserved',13,10

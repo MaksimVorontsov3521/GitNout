@@ -72,12 +72,7 @@ ORG 100h                            ; .COM: PSP занимает 0000h..00FFh
 
 START:
        finit                         ; привести FPU в известное состояние
-       lea  dx, MsgTitle
-       call Pstr
-       lea  dx, MsgTitle2
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
+
 
        ;==========================================================
        ; СЕКЦИЯ 1. Вектора как они есть: сохранить и напечатать.
@@ -117,12 +112,7 @@ START:
        call Phex16
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgVnote1
-       call Pstr
-       lea  dx, MsgVnote2
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
+
 
        ;==========================================================
        ; СЕКЦИЯ 2. CR0 машинным кодом:
@@ -152,16 +142,7 @@ START:
        call Pdec16
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgCR0n1
-       call Pstr
-       lea  dx, MsgCR0n2
-       call Pstr
-       lea  dx, MsgCR0n3
-       call Pstr
-       lea  dx, MsgCR0n4
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
+
 
        ;==========================================================
        ; СЕКЦИЯ 3. Установить СВОЙ обработчик на 75h (и 16h).
@@ -236,10 +217,7 @@ START:
        call Phex16
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgInstOk
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
+
 
        ;==========================================================
        ; СЕКЦИЯ 4. Снять маску ОДНОГО класса: Z - деление на нуль.
@@ -277,8 +255,7 @@ START:
        call Phex16
        lea  dx, MsgSp
        call Pstr
-       lea  dx, MsgOnlyZ
-       call Pstr
+
        lea  dx, MsgCr
        call Pstr
        mov  ax, word ptr CWunm
@@ -293,14 +270,7 @@ START:
        ; (замерено: DD 16.02 -> 6F 82 08 14 вместо F6 28 80 41),
        ; поэтому плавающие литералы в данных здесь неприменимы.
        ;==========================================================
-       lea  dx, MsgH5
-       call Pstr
-       lea  dx, MsgOp1
-       call Pstr
-       lea  dx, MsgOp2
-       call Pstr
-       lea  dx, MsgOp3
-       call Pstr
+
        fild word ptr OneI            ; ST(0) = 1.0
        fild word ptr ZeroI           ; ST(0) = 0.0, следовательно ST(1) = 1.0
        fdivp                         ; ST(1) := ST(1)/ST(0) = 1.0/0.0, всплытие
@@ -308,18 +278,6 @@ START:
                                      ; может быть прочитано до завершения
                                      ; операции (A7.txt 194-199, 218-224)
        fstsw SW1                     ; слово состояния ПОСЛЕ операции
-       lea  dx, MsgOp4
-       call Pstr
-       lea  dx, MsgOp5
-       call Pstr
-       lea  dx, MsgOp6
-       call Pstr
-       lea  dx, MsgOp7
-       call Pstr
-       lea  dx, MsgOp8
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
 
        ;==========================================================
        ; СЕКЦИЯ 6. Разбор слова состояния ПО БИТАМ (A7.txt 154-185)
@@ -375,14 +333,7 @@ START:
        call Pdec16
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgESn1
-       call Pstr
-       lea  dx, MsgESn2
-       call Pstr
-       lea  dx, MsgESn3
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
+
 
        ;==========================================================
        ; СЕКЦИЯ 7. Вход в обработчик: программный int 75h - тот самый
@@ -405,14 +356,7 @@ START:
        call Pdec16
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgHwn1
-       call Pstr
-       lea  dx, MsgHwn2
-       call Pstr
-       lea  dx, MsgHwn3
-       call Pstr
-       lea  dx, MsgHwn4
-       call Pstr
+
        int  75h                      ; наш вызов, а не доставка эмулятора
        lea  dx, MsgCr
        call Pstr
@@ -448,8 +392,7 @@ START:
        call Pdec16
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgHdeln
-       call Pstr
+
        lea  dx, MsgHSW
        call Pstr
        mov  ax, word ptr SW75v
@@ -482,8 +425,7 @@ START:
        call Pdec16
        lea  dx, MsgSp
        call Pstr
-       lea  dx, MsgHmsgidx2
-       call Pstr
+
        lea  dx, MsgCr
        call Pstr
        ; чем обработчик закончил: маска возвращена, флаги сброшены
@@ -524,29 +466,11 @@ L_hcl_ok:
        call Pstr
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgCln
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
-       lea  dx, MsgHcln1
-       call Pstr
-       lea  dx, MsgHcln2
-       call Pstr
-       lea  dx, MsgHcln3
-       call Pstr
-       lea  dx, MsgHcln4
-       call Pstr
-       lea  dx, MsgReal1
-       call Pstr
-       lea  dx, MsgReal2
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
+
        ; ответ FPU по умолчанию как значение: ST(0) после 1.0/0.0.
        ; FSAVE инициирует FPU и СБРАСЫВАЕТ слово управления, поэтому
        ; после FSAVE маска загружается повторно.
-       lea  dx, MsgSt0lbl
-       call Pstr
+
        fild word ptr OneI
        fild word ptr ZeroI
        fdivp
@@ -574,8 +498,7 @@ L_hcl_ok:
        call PstKind
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgSt0n1
-       call Pstr
+
        fclex                         ; флаги сбросить: пока взведён хоть один,
                                      ; следующая команда FPU считается особой
        lea  dx, MsgCr
@@ -608,16 +531,12 @@ L_hcl_ok:
        call Phex16
        lea  dx, MsgSp
        call Pstr
-       lea  dx, MsgOnlyI
-       call Pstr
+
        lea  dx, MsgCr
        call Pstr
        mov  ax, word ptr CW2unm
        call PcwMask
-       lea  dx, MsgN1
-       call Pstr
-       lea  dx, MsgN2
-       call Pstr
+
        fldz                          ; ST(0) = 0.0
        fldz                          ; ST(0) = 0.0, ST(1) = 0.0
        fdivp                         ; ST(1) := ST(1)/ST(0) = 0.0/0.0, всплытие
@@ -675,7 +594,7 @@ L_hcl_ok:
        call Pdec16
        lea  dx, MsgSp
        call Pstr
-       lea  dx, MsgHbef2b
+       lea  dx, MsgCr
        call Pstr
        int  75h                      ; тот же обработчик, тот же программный вход
        lea  dx, MsgHaft
@@ -732,14 +651,12 @@ L_hcl_ok:
        call PstKind
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgSt0n2
-       call Pstr
+
        fclex
        lea  dx, MsgCr
        call Pstr
        ; приоритет - это порядок ТАБЛИЦЫ, а не номер бита
-       lea  dx, MsgRank0
-       call Pstr
+
        lea  dx, MsgRank1
        call Pstr
        lea  dx, MsgRank2
@@ -756,16 +673,7 @@ L_hcl_ok:
        call Pstr
        lea  dx, MsgRank8
        call Pstr
-       lea  dx, MsgRankn1
-       call Pstr
-       lea  dx, MsgRankn2
-       call Pstr
-       lea  dx, MsgRankn3
-       call Pstr
-       lea  dx, MsgRankn4
-       call Pstr
-       lea  dx, MsgRankn5
-       call Pstr
+
        lea  dx, MsgCr
        call Pstr
 
@@ -853,38 +761,12 @@ L_r16_go:
        call Pstr
        lea  dx, MsgCr
        call Pstr
-       lea  dx, MsgRestn1
-       call Pstr
-       lea  dx, MsgRestn2
-       call Pstr
-       lea  dx, MsgRestn3
-       call Pstr
-       lea  dx, MsgCr
-       call Pstr
+
 
        ;==========================================================
        ; СЕКЦИЯ 11. ПОЧЕМУ ТАК
        ;==========================================================
-       lea  dx, MsgH11
-       call Pstr
-       lea  dx, MsgWhy1
-       call Pstr
-       lea  dx, MsgWhy2
-       call Pstr
-       lea  dx, MsgWhy3
-       call Pstr
-       lea  dx, MsgWhy4
-       call Pstr
-       lea  dx, MsgWhy5
-       call Pstr
-       lea  dx, MsgWhy6
-       call Pstr
-       lea  dx, MsgWhy7
-       call Pstr
-       lea  dx, MsgWhy8
-       call Pstr
-       lea  dx, MsgDone
-       call Pstr
+
 
 IFNDEF NOWAIT                        ; автопрогон передаёт /dNOWAIT
        lea  dx, MsgPause
@@ -1185,11 +1067,40 @@ L_sk_pr:
        ret
 PstKind ENDP
 
-Pstr PROC                            ; DX = адрес строки с '$'
+Pstr PROC                            ; DX = адрес строки с "$" (с учётом строк экрана)
        push ax
+       push bx
+       push cx
+       push si
+       push di
+       push ds
+       push cs
+       pop  ds
+       mov  si, dx
+       xor  bx, bx
+L74_ps_cnt:
+       lodsb
+       cmp  al, 24h
+       je   L74_ps_pr
+       cmp  al, 0Ah
+       jne  L74_ps_cnt
+       inc  bx
+       jmp  L74_ps_cnt
+L74_ps_pr:
        mov  ah, 09h
        int  21h
+       add  word ptr PageLines, bx
+       pop  ds
+       pop  di
+       pop  si
+       pop  cx
+       pop  bx
        pop  ax
+       cmp  word ptr PageLines, 21
+       jb   L74_ps_done
+       mov  word ptr PageLines, 0
+       call WaitKey
+L74_ps_done:
        ret
 Pstr ENDP
 
@@ -1245,6 +1156,29 @@ L_d1:
        pop  si dx cx bx
        ret
 Pdec16 ENDP
+
+;-----------------------------------------------------------------------------
+; WaitKey: pauza mezhdu ekranami (v avtoprohone /dNOWAIT propuskaetsja).
+;-----------------------------------------------------------------------------
+WaitKey PROC
+IFNDEF NOWAIT
+       push ax
+       push dx
+       lea  dx, MsgPress
+       mov  ah, 09h
+       int  21h
+       mov  ah, 00h
+       int  16h
+       mov  ax, 0E0Dh
+       int  10h
+       mov  ax, 0E0Ah
+       int  10h
+       pop  dx
+       pop  ax
+ENDIF
+       ret
+WaitKey ENDP
+
 
 ;==============================================================
 ;  ДАННЫЕ - ПОСЛЕ кода (обязательно для .MODEL TINY / .COM)
@@ -1307,127 +1241,85 @@ ClsResp   DW offset MsgR0I, offset MsgR1SF, offset MsgR2Z, offset MsgR3O
 ;==============================================================
 ;  Строки вывода - ТОЛЬКО ASCII, ровно один '$' на строку.
 ;==============================================================
+PageLines   DW  0
+MsgPress    DB  '--- Press Enter to Continue ---','$'
 MsgCr       DB  13,10,'$'
 MsgSp       DB  ' ','$'
 MsgSp2      DB  '  ','$'
 MsgEq       DB  '=','$'
 MsgColon    DB  ':','$'
-MsgOk       DB  'OK: it matches the value saved in section 1','$'
-MsgBad      DB  'MISMATCH with the value saved in section 1!','$'
+MsgOk       DB  'OK','$'
+MsgBad      DB  'MISMATCH','$'
 MsgPause    DB  '>>> Press any key to finish... ','$'
-MsgDone     DB  '  lab7_4 is over: both vectors restored, CW back to 037Fh, flags cleared.',13,10,'$'
 
-MsgTitle    DB  '=== Lab 7 step 4 (ASM): FPU special case - the handler reacts on the status word ===',13,10,'$'
-MsgTitle2   DB  '  task A7.txt 33-36: unmask one class, provoke it, decode SW, enter the handler.','$'
 
-MsgH1       DB  '--- 1) VECTORS AS FOUND BEFORE ANY CHANGE (int 21h/AH=35h gives ES:BX) ---',13,10,'$'
-MsgV75      DB  '  vector 75h (math coprocessor, IRQ13, the path used when NE=0) = ','$'
-MsgV16      DB  '  vector 16h (x87 exception,              path used when NE=1) = ','$'
-MsgVnote1   DB  '  both values are saved here and restored in section 10: a .COM program that',13,10,'$'
-MsgVnote2   DB  '  leaves its own address in the vector table breaks the next run of the box.','$'
+MsgH1       DB  '--- 1) VECTORS ---',13,10,'$'
+MsgV75      DB  '  vector 75h = ','$'
+MsgV16      DB  '  vector 16h = ','$'
 
-MsgH2       DB  '--- 2) CR0 BY MACHINE CODE (.286 cannot encode MOV EAX,CR0; .386 breaks tlink /t) ---',13,10,'$'
+MsgH2       DB  '--- 2) CR0 ---',13,10,'$'
 MsgCR0      DB  '  CR0 hi:lo = ','$'
-MsgNeLbl    DB  '  bit 16 of that value, called NE = ','$'
-MsgCR0n1    DB  '  the number above is printed as two 16-bit halves ONLY. It is not used to',13,10,'$'
-MsgCR0n2    DB  '  conclude anything about NE: this emulator returns an undefined CR0 for such',13,10,'$'
-MsgCR0n3    DB  '  a probe (measured twice: 0000:0000h), so the NE bit is not readable here.',13,10,'$'
-MsgCR0n4    DB  '  Per the documentation of a real PC the NE bit is normally 1 (the BIOS sets it).','$'
+MsgNeLbl    DB  '  NE = ','$'
 
-MsgH3       DB  '--- 3) INSTALL OUR OWN HANDLER (int 21h/AH=25h, DS:DX = handler address) ---',13,10,'$'
+MsgH3       DB  '--- 3) HANDLER INSTALLED ---',13,10,'$'
 MsgInst75   DB  '  set vector 75h -> DS:DX = ','$'
 MsgInst16   DB  '  set vector 16h -> DS:DX = ','$'
 MsgRead75   DB  '  read vector 75h back (AH=35h) = ','$'
 MsgRead16   DB  '  read vector 16h back (AH=35h) = ','$'
-MsgInstOk   DB  '  both vectors now point to our handler; each of them has its own counter.','$'
 
-MsgH4       DB  '--- 4) UNMASK EXACTLY ONE CLASS: Z = division by zero (clear CW bit 2) ---',13,10,'$'
+MsgH4       DB  '--- 4) UNMASK Z ---',13,10,'$'
 MsgCWbef    DB  '  control word BEFORE  CW = ','$'
 MsgCWaft    DB  '  control word AFTER   CW = ','$'
-MsgOnlyZ    DB  '  (only the Z mask bit became 0)','$'
-MsgOnlyI    DB  '  (only the I mask bit became 0)','$'
-MsgMaskLbl  DB  '  exception mask bits of CW (A7.txt lines 134-140):',13,10,'$'
-MsgMskd     DB  '  masked   -> the FPU handles it by itself, the program continues','$'
-MsgUnmsk    DB  '  UNMASKED -> this class has to be reported to a software handler','$'
+MsgMaskLbl  DB  '  exception masks:',13,10,'$'
+MsgMskd     DB  '  masked','$'
+MsgUnmsk    DB  '  UNMASKED','$'
 
-MsgH5       DB  '--- 5) PROVOKE THAT CLASS: 1.0 / 0.0, operands built FROM INTEGER constants ---',13,10,'$'
-MsgOp1      DB  '  FILD word ptr OneI  -> ST(0) = 1.0',13,10,'$'
-MsgOp2      DB  '  FILD word ptr ZeroI -> ST(0) = 0.0, therefore ST(1) = 1.0',13,10,'$'
-MsgOp3      DB  '  FDIVP               -> ST(1) := ST(1)/ST(0) = 1.0/0.0, then the stack pops',13,10,'$'
-MsgOp4      DB  '  FWAIT               -> synchronisation, so that SW is read afterwards',13,10,'$'
-MsgOp5      DB  '  FSTSW SW1           -> the status word of the finished operation',13,10,'$'
-MsgOp6      DB  '  no float literals in the data: TASM 4.1 encodes DD/DQ/DT with a decimal',13,10,'$'
-MsgOp7      DB  '  value using nibbles swapped inside every byte (measured), so only the',13,10,'$'
-MsgOp8      DB  '  integer constants above are safe (A7.txt 194-199 and 218-224 on WAIT).','$'
 
-MsgH6       DB  '--- 6) STATUS WORD DECODED BIT BY BIT (FSTSW, A7.txt lines 154-185) ---',13,10,'$'
+MsgH6       DB  '--- 5) STATUS WORD ---',13,10,'$'
 MsgSW0      DB  '  status word right after FINIT  SW = ','$'
 MsgSWval    DB  '  status word SW = ','$'
-MsgFlagsLbl DB  '  exception flags of bits 0..5 and the two summary bits 6 and 7:',13,10,'$'
-MsgTopLbl   DB  '  TOP (bits 13..11) = ','$'
+MsgFlagsLbl DB  '  flags:',13,10,'$'
+MsgTopLbl   DB  '  TOP = ','$'
 MsgC0lbl    DB  'C0(8) = ','$'
 MsgC1lbl    DB  'C1(9) = ','$'
 MsgC2lbl    DB  'C2(10) = ','$'
 MsgC3lbl    DB  'C3(14) = ','$'
 MsgBusyLbl  DB  'BUSY(15) = ','$'
-MsgPrioChain DB '  priority chain (A7.txt 84-99; a stack fault is a part of invalid, lines 70, 86):',13,10,'$'
+MsgPrioChain DB '  priority chain:',13,10,'$'
 MsgPrioChain2 DB '    I(bit0) > SF(bit6) > Z(bit2) > O(bit3) > U(bit4) > P(bit5) > D(bit1) > none',13,10,'$'
 MsgVerdict  DB  '  first class by priority = ','$'
 MsgRespLbl  DB  '  default FPU response    = ','$'
-MsgESobs    DB  '  ES (bit 7, error summary) = ','$'
-MsgESn1     DB  '  measured, not assumed: the UNMASKED Z flag is set (bit 2 = 1) while the',13,10,'$'
-MsgESn2     DB  '  summary bit ES (bit 7) stays 0. A test that looks only at ES would report',13,10,'$'
-MsgESn3     DB  '  that nothing happened. The per-class flag in SW is the reliable evidence.','$'
+MsgESobs    DB  '  ES (bit 7) = ','$'
 
-MsgH7       DB  '--- 7) ENTER THE HANDLER: a SOFTWARE int 75h, the very vector used when NE=0 ---',13,10,'$'
+MsgH7       DB  '--- 6) INT 75H CALL ---',13,10,'$'
 MsgHbef     DB  '  handler entries BEFORE our int 75h:  75h = ','$'
 MsgH16lbl   DB  '   16h = ','$'
 MsgHbef2    DB  '  handler entries BEFORE the second int 75h: 75h = ','$'
-MsgHbef2b   DB  '  (the one entry there is our own call of section 7)',13,10,'$'
-MsgHwn1     DB  '  both counters read 0 at this moment: the case is FLAGGED in SW but it is',13,10,'$'
-MsgHwn2     DB  '  NOT VECTORED by DOSBox 0.74-3 (measured). On real 8087/387 hardware the',13,10,'$'
-MsgHwn3     DB  '  counters would already be 1 here - the CPU would stop the program and route',13,10,'$'
-MsgHwn4     DB  '  control to the handler by itself. The int 75h below is OUR OWN call.',13,10,'$'
 
-MsgH8       DB  '--- 8) WHAT THE HANDLER RECORDED (main prints it; a handler must not print) ---',13,10,'$'
+MsgH8       DB  '--- 7) HANDLER REPORT ---',13,10,'$'
 MsgHaft     DB  '  handler entries AFTER  our int 75h:  75h = ','$'
 MsgHdel     DB  '  entries made by our software int 75h: 75h = ','$'
 MsgHdel16   DB  '   16h = ','$'
-MsgHdeln    DB  '  the hardware path added nothing: before our call both counters were 0.',13,10,'$'
-MsgHSW      DB  '  SW found inside the handler (its own FSTSW) = ','$'
-MsgHflags   DB  '  the handler decoded that status word and got:',13,10,'$'
+MsgHSW      DB  '  SW inside handler = ','$'
+MsgHflags   DB  '  flags:',13,10,'$'
 MsgHcls     DB  '  class decoded by the handler = ','$'
 MsgHresp    DB  '  default FPU response         = ','$'
-MsgHmsgidx  DB  '  message index stored in a global = ','$'
-MsgHmsgidx2 DB  '  (the class code; main uses it to pick the printed text)','$'
-MsgHcw      DB  '  CW after the handler (it did FLDCW of the saved mask) = ','$'
-MsgHsw2     DB  '  SW after the handler (it did FCLEX)                   = ','$'
-MsgAllMsk   DB  '  (all six classes masked again)','$'
-MsgNotMsk   DB  '  (mask NOT fully restored!)','$'
-MsgCleared  DB  '  (all exception flags cleared)','$'
-MsgNotCleared DB '  (some exception flags are still set!)','$'
-MsgCln      DB  '  FCLEX clears the six exception flags; C0..C3 are condition codes, not flags.','$'
-MsgHcln1    DB  '  FCLEX is mandatory: while a flag stays set the NEXT FPU instruction would be',13,10,'$'
-MsgHcln2    DB  '  counted as a special case again. The FLDCW done first stops a re-entry:',13,10,'$'
-MsgHcln3    DB  '  FSTSW is a WAIT-form command (A7.txt 194-199) and with an unmasked flag it',13,10,'$'
-MsgHcln4    DB  '  would be a second delivery point for the very same condition.',13,10,'$'
-MsgReal1    DB  '  EOI (mov al,20h / out 20h,al) matters only for a real IRQ13 arrival.',13,10,'$'
-MsgReal2    DB  '  Real hardware, A7.txt 105-110: NE=1 -> the CPU enters vector 16h itself;','$'
-MsgSt0lbl   DB  '  NE=0 -> INT 75h / IRQ13. In this box only our own call reached vector 75h.',13,10,'$'
+MsgHmsgidx  DB  '  message index = ','$'
+MsgHcw      DB  '  CW after handler = ','$'
+MsgHsw2     DB  '  SW after handler = ','$'
+MsgAllMsk   DB  '  all masked','$'
+MsgNotMsk   DB  '  mask NOT restored!','$'
+MsgCleared  DB  '  all flags cleared','$'
+MsgNotCleared DB '  flags still set!','$'
 MsgSt0e     DB  '  ST(0) exponent:sign = ','$'
 MsgSt0m     DB  '  mantissa hi..lo     = ','$'
 MsgSt0k     DB  '  encoding = ','$'
-MsgSt0n1    DB  '  Compare with A7.txt line 88: the answer of the FPU to division by zero is Inf.',13,10,'$'
-MsgSt0n2    DB  '  Compare with A7.txt lines 86-87: the answer to an invalid operation is a NaN.',13,10,'$'
-MsgIsInf    DB  'INFINITY (exponent all ones, mantissa exactly 1.0; A7.txt lines 235 and 247)','$'
-MsgIsQNaN   DB  'QNaN (exponent all ones, mantissa MSB set; A7.txt lines 231-232)','$'
-MsgIsSNaN   DB  'SNaN (exponent all ones, mantissa MSB clear; A7.txt lines 233-234)','$'
-MsgIsFin    DB  'a finite value (the exponent is not all ones)','$'
+MsgIsInf    DB  'INFINITY','$'
+MsgIsQNaN   DB  'QNaN','$'
+MsgIsSNaN   DB  'SNaN','$'
+MsgIsFin    DB  'a finite value','$'
 
-MsgH9       DB  '--- 9) SECOND CLASS: unmask I (CW bit 0), take 0.0 / 0.0, decode, call again ---',13,10,'$'
-MsgN1       DB  '  FLDZ / FLDZ -> ST(0) = 0.0 and ST(1) = 0.0; FDIVP -> ST(1) := 0.0/0.0, pop;',13,10,'$'
-MsgN2       DB  '  FWAIT; both operands are zero, so the class here is I - invalid operation.',13,10,'$'
-MsgRank0    DB  '  priority is the TABLE order (A7.txt 84-99), NOT the order of bits (168-174):',13,10,'$'
+MsgH9       DB  '--- 8) UNMASK I ---',13,10,'$'
 MsgRank1    DB  '    class            SW bit    priority rank    provoked in this run',13,10,'$'
 MsgRank2    DB  '    I  invalid         0            1            yes - second experience',13,10,'$'
 MsgRank3    DB  '    SF stack fault     6            2            no (a part of invalid)',13,10,'$'
@@ -1436,45 +1328,28 @@ MsgRank5    DB  '    O  overflow        3            4            no',13,10,'$'
 MsgRank6    DB  '    U  underflow       4            5            no',13,10,'$'
 MsgRank7    DB  '    P  precision       5            6            no',13,10,'$'
 MsgRank8    DB  '    D  denormal        1            7            no',13,10,'$'
-MsgRankn1   DB  '  the two orders differ: D is bit 1 but ranks LAST, P is bit 5 yet outranks D,',13,10,'$'
-MsgRankn2   DB  '  SF is bit 6 but ranks second. Scanning bits upward would pick D before P,',13,10,'$'
-MsgRankn3   DB  '  which is wrong. Each of the two experiences above set exactly ONE exception',13,10,'$'
-MsgRankn4   DB  '  flag - it is visible in the printed bit decode - so the chain order changes',13,10,'$'
-MsgRankn5   DB  '  nothing here; it is what makes the verdict right when flags come in a set.','$'
 
-MsgH10      DB  '--- 10) RESTORE BOTH VECTORS (int 21h/AH=25h) AND READ THEM BACK ---',13,10,'$'
+MsgH10      DB  '--- 9) VECTORS RESTORED ---',13,10,'$'
 MsgRest75   DB  '  restored vector 75h = ','$'
 MsgRest16   DB  '  restored vector 16h = ','$'
-MsgRestn1   DB  '  AH=25h takes the new vector from DS:DX, so DS is briefly the segment of the',13,10,'$'
-MsgRestn2   DB  '  saved vector (0000h for 75h in this box); DOS only copies DS:DX into the',13,10,'$'
-MsgRestn3   DB  '  table. CW is loaded back to 037Fh and FCLEX clears the flags afterwards.','$'
 
-MsgH11      DB  '--- 11) WHY IT WORKS THIS WAY ---',13,10,'$'
-MsgWhy1     DB  '  1. On a real 8087/387 an UNMASKED special case stops the program: the FPU',13,10,'$'
-MsgWhy2     DB  '     raises its flag, the CPU vectors to INT 16h when NE=1 or to INT 75h /',13,10,'$'
-MsgWhy3     DB  '     IRQ13 when NE=0, and the handler finds the CAUSE from the status word.',13,10,'$'
-MsgWhy4     DB  '  2. In DOSBox 0.74-3 the flags accumulate but the interrupt is NOT generated',13,10,'$'
-MsgWhy5     DB  '     (measured: entry counters 0, ES = 0, old vector 75h = 0000:0000h)',13,10,'$'
-MsgWhy6     DB  '     so the reaction here is a flag analysis of SW plus a SOFTWARE int 75h',13,10,'$'
-MsgWhy7     DB  '     into the same handler code, and the program prints that arrival as OURS.',13,10,'$'
-MsgWhy8     DB  '  3. EOI is needed only on a real hardware arrival; FCLEX is needed always.',13,10,'$'
 
-MsgC0I      DB  'I  - invalid operation (A7.txt lines 70, 86-87)','$'
-MsgC1SF     DB  'SF - stack fault, a part of invalid (A7.txt lines 70, 86, 167)','$'
-MsgC2Z      DB  'Z  - division by zero (A7.txt lines 72, 88)','$'
-MsgC3O      DB  'O  - numeric overflow (A7.txt lines 74, 91-92)','$'
-MsgC4U      DB  'U  - numeric underflow (A7.txt lines 75, 93-94)','$'
-MsgC5P      DB  'P  - precision, an inexact result (A7.txt lines 76, 95-96)','$'
-MsgC6D      DB  'D  - denormalized operand (A7.txt lines 73, 89-90)','$'
-MsgC7None   DB  'none - no exception flag is set in this status word','$'
+MsgC0I      DB  'I  - invalid operation','$'
+MsgC1SF     DB  'SF - stack fault','$'
+MsgC2Z      DB  'Z  - division by zero','$'
+MsgC3O      DB  'O  - numeric overflow','$'
+MsgC4U      DB  'U  - numeric underflow','$'
+MsgC5P      DB  'P  - precision','$'
+MsgC6D      DB  'D  - denormalized operand','$'
+MsgC7None   DB  'none','$'
 
-MsgR0I      DB  'QNaN for a stack fault, invalid for an SNaN operand (A7.txt 86-87)','$'
-MsgR1SF     DB  'QNaN, the stack pointer is left as it is (A7.txt line 86)','$'
-MsgR2Z      DB  '+infinity or -infinity (A7.txt line 88)','$'
-MsgR3O      DB  '+Inf, -Inf, Nmax or Nmin depending on the rounding mode (A7.txt 91-92)','$'
-MsgR4U      DB  'a denormalized operand or 0 (A7.txt lines 93-94)','$'
-MsgR5P      DB  'the rounded result (A7.txt lines 95-96)','$'
-MsgR6D      DB  'the denormalized operand, the rules tend to normalize it (A7.txt 89-90)','$'
-MsgR7None   DB  'nothing to report: no unmasked condition in this status word','$'
+MsgR0I      DB  'QNaN for a stack fault','$'
+MsgR1SF     DB  'QNaN','$'
+MsgR2Z      DB  '+infinity or -infinity','$'
+MsgR3O      DB  '+Inf, -Inf, Nmax or Nmin','$'
+MsgR4U      DB  'a denormalized operand or 0','$'
+MsgR5P      DB  'the rounded result','$'
+MsgR6D      DB  'the denormalized operand','$'
+MsgR7None   DB  'nothing to report','$'
 
 END START

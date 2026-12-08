@@ -48,6 +48,44 @@
 #ifndef NOWAIT
 #include <conio.h>
 #endif
+#include <stdarg.h>
+
+/*--------------------------------------------------------------
+  ПОСТРАНИЧНЫЙ ВЫВОД: экран 80x25, поэтому каждые 21 строку печатается
+  "--- Press Enter to Continue ---" и программа ждёт клавишу. В автопрогоне
+  (-DNOWAIT) пауза не печатается и не ждёт, поэтому build\run.txt не меняется.
+  Строки считаются по переводам "\n" в строке формата: %c в этой программе не
+  используется, а все %s-аргументы - без переводов строки.
+--------------------------------------------------------------*/
+static int LinesOut = 0;
+
+static void Pause(void)
+{
+#ifndef NOWAIT
+    printf("\n--- Press Enter to Continue ---");
+    getch();
+    printf("\r\n");
+#endif
+}
+
+static int PagedPrintf(const char *fmt, ...)
+{
+    va_list ap;
+    int n, k;
+    va_start(ap, fmt);
+    n = vprintf(fmt, ap);
+    va_end(ap);
+    for (k = 0; fmt[k] != 0; k++)
+        if (fmt[k] == '\n')
+            LinesOut++;
+    if (LinesOut >= 21) {
+        LinesOut = 0;
+        Pause();
+    }
+    return n;
+}
+#define printf PagedPrintf
+
 
 /* --------------------------------------------------------------- печать */
 static void pbytes(const char *lbl, const void *p, int n)
@@ -90,18 +128,18 @@ static void dec_ext(const char *lbl, const void *p)
     rest = (jbit == 0) || (qbit != 0) || ((mh | ml) != 0UL);
     printf("%s", lbl);
     printf("      sign=%d  exp=%04Xh (%d)  J=%d  Q=%d\n", sign, exp, exp, jbit, qbit);
-    printf("      mantissa, 64 bit (bytes b7..b0): ");
+    printf("      mantissa 64 bit: ");
     { int i; for (i = 7; i >= 0; i--) printf("%02X", b[i]); printf("\n"); }
     (void) mh; (void) ml;
     if (exp == 0x7FFF) {
-        if (!rest)                   printf("      ->  INFINITY (exp all ones, mantissa = J only)\n");
-        else if (qbit)               printf("      ->  QNaN (quiet: propagates silently, carries a payload)\n");
-        else                         printf("      ->  SNaN (signalling: must raise Invalid Operation I)\n");
+        if (!rest)                   printf("      ->  INFINITY\n");
+        else if (qbit)               printf("      ->  QNaN\n");
+        else                         printf("      ->  SNaN\n");
     } else if (exp == 0) {
-        if (!(mh | ml))              printf("      ->  ZERO (only the sign bit differs: +0.0 vs -0.0)\n");
-        else                         printf("      ->  DENORMALIZED (exp=0, no implicit leading 1)\n");
+        if (!(mh | ml))              printf("      ->  ZERO\n");
+        else                         printf("      ->  DENORMALIZED\n");
     } else {
-        printf("      ->  NORMAL = 1.mant * 2^(%d - 16383)\n", exp);
+        printf("      ->  NORMAL\n");
     }
 }
 
@@ -123,7 +161,7 @@ static void dec_sgl(const char *lbl, const void *p)
     } else if (exp == 0) {
         if (!mant)                   printf("ZERO\n");
         else                         printf("DENORMALIZED\n");
-    } else                           printf("NORMAL = 1.mant * 2^%d\n", (int) exp - 127);
+    } else                           printf("NORMAL\n");
 }
 
 static void dec_dbl(const char *lbl, const void *p)
@@ -146,7 +184,7 @@ static void dec_dbl(const char *lbl, const void *p)
     } else if (exp == 0) {
         if (!(hi20 | lo32))           printf("ZERO\n");
         else                          printf("DENORMALIZED\n");
-    } else                            printf("NORMAL = 1.mant * 2^%d\n", (int) exp - 1023);
+    } else                            printf("NORMAL\n");
 }
 
 static void show_case(const char *lbl, const void *pf, const void *pd, const void *pr)
@@ -169,22 +207,12 @@ int main(void)
     volatile long double zl = 0.0L, ql, il, rl;
     int e0;
 
-    printf("=== Lab7 step 2 (C): obtaining NaN in the FPU and reading its bit image ===\n");
 
-    printf("--- 1) WHAT NaN IS, IN BITS (A7.txt lines 226-258) ---\n");
-    printf("  A NaN is a value with the EXPONENT FIELD ALL ONES and a NON-ZERO\n");
-    printf("  MANTISSA. Two kinds: the quiet bit (MSB of the mantissa) set -> QNaN,\n");
-    printf("  cleared -> SNaN. QNaN travels through operations silently; an SNaN used\n");
-    printf("  as an operand is a signalling case: it raises Invalid Operation (I) and\n");
-    printf("  gets QUIETED (the quiet bit is set) on the way out. The sign bit of a NaN\n");
-    printf("  carries no meaning but is preserved, and the rest of the mantissa is a\n");
-    printf("  payload - the FPU does not define it, the producer may.\n");
-    printf("  Widths in this compiler (measured): sizeof float=%u  double=%u  long double=%u\n",
+    printf("--- 1) SIZES ---\n");
+    printf("  sizeof float=%u  double=%u  long double=%u\n",
            (unsigned) sizeof(float), (unsigned) sizeof(double), (unsigned) sizeof(long double));
-    printf("  float.h of this toolkit: FLT_MANT_DIG=24, DBL_MANT_DIG=53, LDBL_MANT_DIG=64,\n");
-    printf("  so KV=32 bit with 8-bit exponent, DV=64 bit with 11-bit, VV=80 bit with 15.\n");
 
-    printf("--- 2) SIX WAYS TO GET NaN, EACH SHOWN IN ALL THREE FORMATS ---\n");
+    printf("--- 2) SIX WAYS TO GET NaN ---\n");
     /* (a) 0.0 / 0.0 - классический Инвалид Оперейшн */
     qf = zf / zf;
     qd = zd / zd;
@@ -197,13 +225,13 @@ int main(void)
     rl = (long double) t1;
     qf = (float) t1;
     show_case("(b) sqrt(-1.0)", &qf, &t1, &rl);
-    printf("      errno after sqrt(-1.0) = %d  (EDOM in math.h = %d)\n", e0, EDOM);
+    printf("      errno after sqrt(-1.0) = %d\n", e0);
     /* (c) Inf - Inf */
     inf = one / zd;
     t2 = inf - inf;
     rl = (long double) t2;
     qf = (float) t2;
-    show_case("(c) Inf - Inf   (Inf = 1.0/0.0)", &qf, &t2, &rl);
+    show_case("(c) Inf - Inf", &qf, &t2, &rl);
     /* (d) 0 * Inf */
     t3 = zd * inf;
     rl = (long double) t3;
@@ -220,25 +248,22 @@ int main(void)
         rs = sn + one;                        /* FADD: SNaN тихо становится QNaN */
         re = (long double) rs;
         qf = rs;
-        printf("(e) hand-built SNaN 7F800001h used in FADD (SNaN + 1.0)\n");
+        printf("  (e) SNaN 7F800001h + 1.0\n");
         pbytes("      operand SNaN, KV bytes: ", pat, 4);
         dec_sgl("      operand decode      :", pat);
         pbytes("      result KV             : ", &rs, 4);
         dec_sgl("      result decode         :", &rs);
         pbytes("      result VV (ST(0))     : ", &re, 10);
         dec_ext("      result decode         :", &re);
-        printf("      note: the quiet bit of the RESULT is set - the FPU quieted the\n");
-        printf("      SNaN instead of signalling. On real hardware with the I-mask\n");
-        printf("      cleared this is exactly the case that raises the interrupt.\n");
         (void) sd; (void) rd; (void) sd;
     }
     /* (f) 0.0L / 0.0L straight in 80-bit */
     rl = zl / zl;
     qd = (double) rl;
     qf = (float) rl;
-    show_case("(f) 0.0L / 0.0L (80-bit arithmetic)", &qf, &qd, &rl);
+    show_case("(f) 0.0L / 0.0L", &qf, &qd, &rl);
 
-    printf("--- 3) ALL SPECIAL PATTERNS, BUILT AND DECODED BY HAND ---\n");
+    printf("\n--- 3) SPECIAL PATTERNS ---\n");
     {
         struct { const char *name; unsigned long hi, lo; } sg[] = {
             { "+QNaN single", 0x7FC00000ul, 0 },
@@ -254,7 +279,7 @@ int main(void)
             { "max finite",   0x7F7FFFFFul, 0 }
         };
         int i;
-        printf("  Single (KV), 32 bit = 1 sign + 8 exponent + 23 mantissa bits:\n");
+        printf("  KV (single, 32 bit):\n");
         for (i = 0; i < (int) (sizeof(sg)/sizeof(sg[0])); i++) {
             unsigned char b[4];
             unsigned long v = sg[i].hi;
@@ -266,7 +291,7 @@ int main(void)
             { int k; for (k = 0; k < 4; k++) printf(" %02X", b[k]); }
             dec_sgl("", b);
         }
-        printf("\n  Double (DV), 64 bit = 1 sign + 11 exponent + 52 mantissa bits:\n");
+        printf("\n  DV (double, 64 bit):\n");
         {
             const char *dn[9];
             unsigned char dp[9][8];
@@ -307,8 +332,7 @@ int main(void)
                 dec_dbl("", dp[i2]);
             }
         }
-        printf("\n  Extended (VV), 80 bit = 1 sign + 15 exponent + 64 mantissa bits,\n");
-        printf("  the leading mantissa bit is EXPLICIT here (in KV and DV it is implied):\n");
+        printf("\n  VV (extended, 80 bit):\n");
         {
             unsigned char e1[10], e2[10];
             memset(e1, 0, sizeof(e1));
@@ -319,81 +343,19 @@ int main(void)
             e2[7] = 0x80; e2[8] = 0xFF; e2[9] = 0x7F;   /* +Inf:  J=1, mantissa only J */
             pbytes("  +Inf extended     bytes:", e2, 10);
             dec_ext("", e2);
-            printf("  Compare: both have exp=7FFFh and J=1; they differ ONLY in Q.\n");
         }
     }
 
-    printf("--- 4) HOW THIS COMPILER COMPARES NaN (MEASURED, not assumed) ---\n");
+    printf("--- 4) NAN COMPARE ---\n");
     {
         volatile double n = zd / zd;
         volatile double big = 1.0e300;
-        printf("  n = 0.0/0.0 (a NaN). Results produced by Turbo C 2.01 on DOSBox:\n");
         printf("      n != n  -> %d      n == n  -> %d\n", (int)(n != n), (int)(n == n));
         printf("      n <  1.0-> %d      n >  1.0-> %d\n", (int)(n < 1.0), (int)(n > 1.0));
         printf("      !(n<1.0)-> %d      inf > 1e300 -> %d\n", (int)(!(n < 1.0)), (int)(inf > big));
-        printf("      printf %%f of n renders as: ");
-        printf("%f", n);
-        printf("   <- that is the CRT text, NOT the FPU answer\n");
-        printf("  WHY: the emitted assembly of a float comparison (measured, build\n");
-        printf("  of a probe) is exactly this:\n");
-        printf("      FLD   qword ptr <right>\n");
-        printf("      FLD   qword ptr <left>\n");
-        printf("      FCOMPP                 ; compare ST(0) with ST(1), pop both\n");
-        printf("      FSTSW word ptr FLAGS8087@   ; status word to memory\n");
-        printf("      FWAIT\n");
-        printf("      mov   ah, byte ptr FLAGS8087@+1  ; HIGH byte of the status word\n");
-        printf("      sahf                        ; AH -> CF,PF,AF,ZF,SF\n");
-        printf("      jbe   <label>               ; the test actually used\n");
-        printf("  AH is bits 15..8 of the status word and SAHF copies AH into SF,ZF,_,AF,\n");
-        printf("  _,_,PF,_,CF - so the x87 codes land as C0 (bit 8) -> CF, C2 (bit 10) ->\n");
-        printf("  PF, C3 (bit 14) -> ZF, while bits 11..13 (the TOP pointer!) end up in AF\n");
-        printf("  and bit 15 (busy) in SF. The mapping is measured, not guessed: the status\n");
-        printf("  word 2900h printed by Lab7_1 has TOP=5 in bits 13..11, so C3 cannot be\n");
-        printf("  bit 3 and C2 cannot be bit 2. The branches TCC emits use CF and ZF, that\n");
-        printf("  is C0 and C3; C1 goes nowhere (bit 9 is not an SAHF flag bit).\n");
-        printf("  For an UNORDERED pair the FPU sets C0=C1=C2=C3=1, hence CF=1 and ZF=1,\n");
-        printf("  so the below-or-equal branch is taken: this C code reports NaN as EQUAL\n");
-        printf("  to itself and as LESS than 1.0 - both measurements above. That is a\n");
-        printf("  property of the compiler's flag mapping, NOT of the FPU: the real flags\n");
-        printf("  live in the status word, and only Lab7_3 (assembly, FSTSW) reads them.\n");
+        printf("      printf %%f: %f\n", n);
     }
 
-    printf("--- 5) WHERE TO LOOK AT THE NaN IN TURBO DEBUGGER (manual, for defence) ---\n");
-    printf("  TD is interactive, so this part cannot be captured by the autotest; the\n");
-    printf("  autotest proves the NUMBERS, TD proves the FPU STATE. Procedure:\n");
-    printf("    1. Build with debugging info. MEASURED on this toolkit: tcc -g adds NO\n");
-    printf("       debug information (the EXE is byte-for-byte the same size as without\n");
-    printf("       the switch), while tcc -v does (the source file name appears inside the\n");
-    printf("       EXE: 6444 bytes vs 9295 bytes). The Compile and Debug task therefore\n");
-    printf("       uses: tcc -B -ms -v -nd:\\build d:\\lab7_2.c  then  td lab7_2.\n");
-    printf("    2. In TD: Alt+F9 to run to the breakpoint, F2 on the line after the\n");
-       printf("       statement that produced the NaN.\n");
-    printf("    3. View -> Floating Point (or CPU window, FPU pane). You see ST(0)..ST(7)\n");
-    printf("       as 10-byte values - exactly the KV/DV/VV bytes this program printed,\n");
-    printf("       plus the tag word: the NaN slot is marked SPECIAL (binary 10), which\n");
-    printf("       is how the FPU distinguishes NaN/Inf from ordinary numbers.\n");
-    printf("    4. View -> Registers -> FPU (Control and Status words). After 0.0/0.0 the\n");
-    printf("       status word has IE (bit 0) set and C0..C3 = 1000b for INVALID; after\n");
-    printf("       Inf-Inf and 0*Inf also IE; a QNaN produced silently leaves only IE.\n");
-    printf("    5. Watch the stack: FLD pushes (TOP decreases), FSTP/FADDP/FDIVP pop.\n");
-    printf("       With 8 slots filled, the 9th FLD raises Stack Fault (SF, bit 6) -\n");
-    printf("       try it in the TD command line (Ctrl+F4) with fld st(0) repeated.\n");
-
-    printf("--- 6) ANSWERS ---\n");
-    printf("  1. NaN appears whenever an operation has no meaningful numeric result:\n");
-    printf("     0/0, Inf-Inf, 0*Inf, sqrt of a negative number, an SNaN operand, and\n");
-    printf("     stack over/underflow. Its bits: exponent all ones, mantissa non-zero.\n");
-    printf("  2. QNaN (quiet bit set) propagates silently and carries a payload; SNaN\n");
-    printf("     signals Invalid Operation and is quieted on the way out - measured here\n");
-    printf("     on the hand-built 7F800001h pattern.\n");
-    printf("  3. The sign of a NaN is preserved but meaningless. The bit images above\n");
-    printf("     agree with the patterns published in A7.txt (lines 226-258); they were\n");
-    printf("     NOT compared with real 8087 hardware - only this emulator was measured.\n");
-    printf("  4. In this toolkit the FPU flags are reachable from C only through the\n");
-    printf("     compiler flag mapping, which loses C2 - so unordered comparisons lie.\n");
-    printf("     Reading the status word directly (Lab7_3) is the only honest way.\n");
-    printf("  5. DOSBox 0.74-3 does NOT deliver unmasked x87 exceptions (measured in\n");
-    printf("     Lab7_4): the flags accumulate in the status word, no interrupt arrives.\n");
 
 #ifndef NOWAIT
     printf("\nPress any key to exit...");

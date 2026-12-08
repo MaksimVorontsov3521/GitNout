@@ -7,7 +7,6 @@ int mem_op2 = 200;
 int mem_result = 0;
 
 
-/* Передача параметров через регистры */
 
 int add_via_registers(int a, int b) {
     int res;
@@ -18,7 +17,6 @@ int add_via_registers(int a, int b) {
     return res; 
 }
 
-/* Передача параметров через память */
 
 void add_via_memory(void) {
     asm mov ax, mem_op1
@@ -31,10 +29,10 @@ void main(void) {
 
     clrscr();
 
-    printf("1. Transfer registers (AX, BX):\n");
+    printf("1. Transfer via registers (AX, BX):\n");
     printf("   Input data: 500 & 250\n");
     
-    reg_res = add_via_registers(500, 250);
+    reg_res = add_via_registers(mem_op1, mem_op2);
     
     printf("   Result: %d\n\n", reg_res);
 
