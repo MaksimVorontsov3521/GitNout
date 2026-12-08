@@ -1,6 +1,6 @@
 
 3 tasks with static priorities 3:2:1 (timer, weighted schedule)
-111223123
+112231123
 tasks stopped
 switches=000C
 slices T1=0006 slices T2=0004 slices T3=0002 

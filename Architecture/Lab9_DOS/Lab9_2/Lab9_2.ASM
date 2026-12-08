@@ -1,18 +1,3 @@
-;=============================================================================
-; Lab9_2.ASM  -  Laboratornaya rabota N9, punkt 3.2
-; Analog programmy keyview.com: model bufera klaviatury.
-;
-; Pokazyvaet: ukazateli golovy i hvosta, adres ocherednoj zapisi v bufere,
-; skan-kod i ASCII-kod, zapisannye obrabotchikom BIOS int 09h.
-;
-; Adresa (vsegda vnutri 0040:001Eh..003Eh):
-;   0:041Ah - golova (kuda pishet BIOS), 0:041Ch - hvost (chto schitat),
-;   sam bufer - 0:041Eh..0:043Dh, zapis - slovo: AL=ASCII, AH=skan-kod.
-; Pustoj bufer: golova == hvost. Chtenie: vzjat slovo po hvostu i sdvinut
-; hvost na 2 (tak delaet i BIOS posle vyzova svoego obrabotchika).
-;
-; Sborka: tasm /zi /dNOWAIT Lab9_2.ASM ; tlink /v /t Lab9_2
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -23,9 +8,6 @@ Start:
         pop  es
         mov  dx,offset MsgHead
         call PrintStr
-        ; V etom DOSBox BDA ne inicializirovana POST: head=tail=0.
-        ; Stavim ukazateli na nachalo bufera 1Eh - tak delaet BIOS POST,
-        ; inache zapis popala by v 0040:0000 (polja COM-portov).
         cmp  word ptr es:[41Ah],0
         jne  .InitDone
         cmp  word ptr es:[41Ch],0
@@ -40,7 +22,6 @@ Start:
         call ShowPtrs
 
 IFDEF NOWAIT
-        ; Samoproverka bez klaviatury: treh zapisej budto by vveli "A", "b", Enter
         mov  ax,1E41h              ; AH=1Eh (A), AL=41h ("A")
         call Inject
         mov  ax,3062h              ; AH=30h (b), AL=62h ("b")
@@ -100,6 +81,7 @@ Empty:
         mov  dx,offset MsgAfter
         call PrintStr
         call ShowPtrs
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
@@ -139,6 +121,24 @@ ShowPtrs:                          ; "head=xxxx tail=xxxx"
         pop  dx
         pop  ax
         ret
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
+
 PrintStr:
         push ax
         mov  ah,09h
@@ -212,4 +212,5 @@ MsgTailNow DB "  -> tail moved:$"
 MsgEmpty  DB 13,10,"buffer EMPTY (head == tail)",13,10,"$"
 MsgAfter  DB "end:   $"
 MsgEol    DB 13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 END Start

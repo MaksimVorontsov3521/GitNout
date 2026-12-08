@@ -4,10 +4,10 @@
 --- 2) CR0 ---
   CR0 hi:lo = 0000:0000   NE = 0
 --- 3) HANDLER INSTALLED ---
-  set vector 75h -> DS:DX = 0193:07B2
-  set vector 16h -> DS:DX = 0193:07E1
-  read vector 75h back (AH=35h) = 0193:07B2
-  read vector 16h back (AH=35h) = 0193:07E1
+  set vector 75h -> DS:DX = 0193:07CA
+  set vector 16h -> DS:DX = 0193:07F9
+  read vector 75h back (AH=35h) = 0193:07CA
+  read vector 16h back (AH=35h) = 0193:07F9
 --- 4) UNMASK Z ---
   control word BEFORE  CW = 037F
   status word right after FINIT  SW = 0000

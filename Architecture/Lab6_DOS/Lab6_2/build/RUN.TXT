@@ -23,9 +23,9 @@
   FLAGS after IRET : 7293  CF=1 PF=0 AF=1 ZF=0 SF=1 TF=0 IF=1
 
 --- 4) CALL vs INT ---
-    CALL NEAR -> words = 1   (IP only), saved return IP = 0367
+    CALL NEAR -> words = 1   (IP only), saved return IP = 0364
     INT  0F0h -> words = 3   (IP, CS, FLAGS) = 0187:0193:7293
-    CALL FAR  -> words = 2   (IP, CS; FLAGS NOT saved) = 0379:0193
+    CALL FAR  -> words = 2   (IP, CS; FLAGS NOT saved) = 0376:0193
 
   vector 0F0h restored = 0000:0000
 

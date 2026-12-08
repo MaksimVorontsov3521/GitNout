@@ -53,7 +53,6 @@ START:
        call Phex16
        ShowC
 
-       call  WaitKey
 ; 2. Возбудить особый случай: деление на нуль
        ShowS MsgHead1
        ShowS MsgOper
@@ -97,6 +96,7 @@ START:
        ShowC
 
 ; 4. Анализ заполнения стека
+       call  PauseEnter
        ShowS MsgHead2
        ShowS MsgSpMain
        mov  ax, SpMain
@@ -151,7 +151,7 @@ L_whoDone:
        jnz  L_dump
 
 
-       call  WaitKey
+       call  PauseEnter
 ; 5. Адрес возврата: до и после add [bp+18], 2
        ShowS MsgHead3
        ShowS MsgIpBefore
@@ -180,8 +180,8 @@ L_whoDone:
        call Pflags
        ShowC
 
-       call  WaitKey
 ; 6. Результат, выданный ПП через кадр
+       call  PauseEnter
        ShowS MsgHead4
        ShowS MsgRes
        mov  ax, Quotient
@@ -202,7 +202,6 @@ L_whoDone:
        call Pdec16
        ShowC
 
-       call  WaitKey
        ShowS MsgPause
 IFNDEF NOWAIT
        mov  ah, 00h
@@ -380,15 +379,23 @@ Pflags PROC
 Pflags ENDP
 
 
-WaitKey PROC
+PauseEnter PROC
 IFNDEF NOWAIT
-       ShowS MsgPress
-       mov   ah, 00h
+       push ax
+       push dx
+       mov  dx, offset MsgPress
+       mov  ah, 09h
+       int  21h
+L_pe_wait:
+       xor  ax, ax
        int   16h
-       ShowC
+       cmp  al, 0Dh
+       jne  L_pe_wait
+       pop  dx
+       pop  ax
 ENDIF
        ret
-WaitKey ENDP
+PauseEnter ENDP
 
 .DATA
 Dividend    DW  24680
@@ -480,7 +487,7 @@ MsgResRem    DB  ',  remainder = $'
 MsgSlots     DB  '  frame slots written by PP: [bp+16] AX = $'
 MsgEntries   DB  '  entries into PP = $'
 
-MsgPress     DB  13,10,'--- Press Enter to Continue --- $'
+MsgPress     DB  13,10,'--- Press Enter to Continue ---',13,10,'$'
 MsgPause     DB  13,10,'>>> Press any key to finish... $'
 
 END START

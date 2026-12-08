@@ -17,3 +17,4 @@
   vector 09h before=0070:xxxx
   IRQ1: scan=1E flags=00 / scan=1E flags=02 / ...
   vector 09h after =0070:xxxx (тот же, что before)
+В интерактивном режиме после последней строки вывода печатается «--- Press Enter to Continue ---» и программа ждёт Enter; в автотесте (/dNOWAIT) пауза не печатается.

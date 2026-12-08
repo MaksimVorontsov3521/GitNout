@@ -24,3 +24,4 @@ DOS или BIOS:
   ADDR=0024 SCAN=1E ASCII=00 FLAGS=08 ALT (Alt+A: ASCII=0)
   MODIFIER: flags=02 LSHIFT (нажат только Shift)
   MODIFIER: flags=00 (Shift отпущен)
+В интерактивном режиме после последней строки вывода печатается «--- Press Enter to Continue ---» и программа ждёт Enter; в автотесте (/dNOWAIT) пауза не печатается.

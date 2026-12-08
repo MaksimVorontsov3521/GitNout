@@ -1,21 +1,3 @@
-;=============================================================================
-; Lab8_1.ASM  -  Laboratornaya rabota N8, punkty 1-3
-; Postepennyj otladchik na baze T-razryada (TF) i vektora 01h.
-;
-; Sostav (dva fragmenta, svjazannye tolko cherez TF):
-;   1) otladchik Stepper - obrabotchik int 01h: pechataet nomer shaga,
-;      IP i AX, zhdet nazhatija klavishi;
-;   2) otlazhivaemaya programma Debuggee - 5 komand;
-;   3) vyhod iz rezhima otladki - snyatie TF v kadre preryvanija.
-;
-; Kak rabotaet: iret zagruzaet CS:IP i FLAGS s TF=1, poetomu POSLE kazhdoj
-; komandy Debuggee processornyj T-razrjad sam vyzyvaet int 01h i upravlenie
-; popadaet v Stepper. V obrabotchike TF uzhe 0 (apparatno), poetomu sam
-; obrabotchik poshagovo ne otlazhivaetsja.
-;
-; Sborka:  tasm /zi /dNOWAIT Lab8_1.ASM
-;          tlink /v /t Lab8_1
-;=============================================================================
         .286
         .MODEL TINY
 .CODE
@@ -84,16 +66,10 @@ Exit:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
+        jmp  PauseExit             ; pauza i vyhod v DOS (PauseExit - posle Debuggee)
+        nop                        ; vyravnivanie: 3+2 = 5 bajt, kak u mov ax,4C00h/int 21h
+        nop
 
-        mov  ax,4C00h
-        int  21h
-
-;-----------------------------------------------------------------------------
-; Stepper - obrabotchik int 01h (sam otladchik)
-; Kadr preryvaniya posle 7 push i push ds:
-;   [bp+0]=BP [bp+2]=DI [bp+4]=SI [bp+6]=DX [bp+8]=CX [bp+10]=BX [bp+12]=AX
-;   [bp+14]=IP [bp+16]=CS [bp+18]=FLAGS
-;-----------------------------------------------------------------------------
 Stepper:
         push ax
         push bx
@@ -159,6 +135,29 @@ Debuggee:
         mov  cx,ax
         ret                        ; -> Exit, dalee popf snimaet TF
 
+PauseExit:
+        call PauseEnter
+        mov  ax,4C00h
+        int  21h
+
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
+
 ;-----------------------------------------------------------------------------
 ; Pomoshchniki
 ;-----------------------------------------------------------------------------
@@ -216,5 +215,6 @@ MsgBxIs  DB "  BX=$"
 MsgCxIs  DB "  CX=$"
 MsgCheck DB 13,10,"Check: 1+2=3, 3+3=6 => AX=0006 BX=0003 CX=0006",13,10,"$"
 MsgDone  DB "DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
         END Start

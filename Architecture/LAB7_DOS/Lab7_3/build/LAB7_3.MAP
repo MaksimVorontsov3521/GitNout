@@ -1,7 +1,7 @@
 
  Start  Stop   Length Name               Class
 
- 00000H 00A4EH 00A4FH _TEXT              CODE
- 00A50H 0143EH 009EFH _DATA              DATA
+ 00000H 00A42H 00A43H _TEXT              CODE
+ 00A44H 01433H 009F0H _DATA              DATA
 
 

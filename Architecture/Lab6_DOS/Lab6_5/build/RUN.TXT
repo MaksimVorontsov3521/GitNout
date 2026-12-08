@@ -1,5 +1,5 @@
   old vector 00h = F000:1060
-  new vector 00h = 0193:03A5
+  new vector 00h = 0193:03A2
 
 --- 1) EXCEPTION ---
   Dividend = 6068,  Divisor = 0000
@@ -18,13 +18,13 @@
   [bp+12] CX    = 00FF   <- prologue
   [bp+14] BX    = 0000   <- prologue
   [bp+16] AX    = 6068   <- prologue
-  [bp+18] IP    = 01A8   <- PROCESSOR
+  [bp+18] IP    = 01A5   <- PROCESSOR
   [bp+20] CS    = 0193   <- PROCESSOR
   [bp+22] FLAGS = 7246   <- PROCESSOR
 
 --- 3) RETURN ADDRESS ---
-  IP in frame before add = 01A8   <- AT the DIV
-  IP in frame after  add = 01AA   <- AFTER the DIV
+  IP in frame before add = 01A5   <- AT the DIV
+  IP in frame after  add = 01A7   <- AFTER the DIV
   IP advanced by 2 bytes
   CS in frame            = 0193
   FLAGS in frame (old)   = 7246  CF=0 PF=1 AF=0 ZF=1 SF=0 TF=0 IF=1

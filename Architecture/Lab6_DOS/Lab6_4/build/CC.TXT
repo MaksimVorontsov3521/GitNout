@@ -19,4 +19,4 @@ Remaining memory:  269k
 
 Turbo Link  Version 2.0  Copyright (c) 1987, 1988 Borland International
 
-	Available memory 413284
+	Available memory 413292

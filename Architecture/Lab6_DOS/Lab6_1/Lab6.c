@@ -65,6 +65,18 @@ void interrupt isr_f0(unsigned bp, unsigned di, unsigned si,
     regSum  = ax + bx;
 }
 
+static void wait_enter(void)
+{
+#ifdef NOWAIT
+    return;
+#else
+    int c;
+    printf("\n--- Press Enter to Continue ---");
+    do { c = getch(); } while (c != 13);
+    printf("\n");
+#endif
+}
+
 void main(void)
 {
     clrscr();
@@ -115,11 +127,13 @@ void main(void)
            regIn1, regIn2, regSum);
     printf("read by handler  : AX=%04X BX=%04X\n", gotAX, gotBX);
 
+    wait_enter();
     puts("");
     puts("--- 2) FLAGS ---");
     printf("FLAGS before INT  = %04X\n", flagsBefore);
     printf("FLAGS after return= %04X\n", flagsAfter);
 
+    wait_enter();
     puts("");
     puts("--- 3) RESTORE ---");
     printf("IVT[0F0] restored : %04X:%04X\n", ivtResSeg, ivtResOfs);

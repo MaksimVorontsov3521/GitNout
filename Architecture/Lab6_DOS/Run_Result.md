@@ -39,8 +39,8 @@ entries into the handler   : 2
 (b) registers     : AX=00A5 BX=001C -> SUM=00C1
     handler really read : AX=00A5 BX=001C
 
-FLAGS before INT  = 7246
-FLAGS after return= 7246   (IF/TF restored by IRET)
+FLAGS before INT  = 7282
+FLAGS after return= 7282   (IF/TF restored by IRET)
 
 IVT[0xF0] restored         : 0000:0000
 
@@ -56,7 +56,7 @@ Press any key...
 === Lab6 step 2 (ASM): stack fill of a software interrupt ===
 IVT: 256 vectors x 4 bytes = 0000:0000..0000:03FF (first 1 KB)
   vector 0F0h, old = 0000:0000
-  vector 0F0h, new = 0193:04A4
+  vector 0F0h, new = 0193:0471
   new vector installed by direct IVT write under CLI/STI
 
 --- 1) INT 0F0h as a subroutine call: params in AX,BX,CX,SI ---
@@ -65,7 +65,7 @@ IVT: 256 vectors x 4 bytes = 0000:0000..0000:03FF (first 1 KB)
   SP before INT = FFFE  ->  FFF8  = 6  = 3 words of stack
 
   frame contents:
-    [SP+0] IP    = 01AA   <- pushed by THE PROCESSOR  = return address (ok)
+    [SP+0] IP    = 0187   <- pushed by THE PROCESSOR  = return address (ok)
     [SP+2] CS    = 0193   <- pushed by THE PROCESSOR  = return address (ok)
     [SP+4] FLAGS = 7293   <- pushed by THE PROCESSOR   (old flags, saved before the interrupt)
 
@@ -84,9 +84,9 @@ IVT: 256 vectors x 4 bytes = 0000:0000..0000:03FF (first 1 KB)
   expected: TF=0 and IF=0 INSIDE the PP, restored after IRET
 
 --- 5) CALL vs INT: words added to the stack ---
-    CALL NEAR -> words = 1   (IP only), saved return IP = 038C
-    INT  0F0h -> words = 3   (IP, CS, FLAGS) = 01AA:0193:7293
-    CALL FAR  -> words = 2   (IP, CS; FLAGS NOT saved) = 039E:0193
+    CALL NEAR -> words = 1   (IP only), saved return IP = 0364
+    INT  0F0h -> words = 3   (IP, CS, FLAGS) = 0187:0193:7293
+    CALL FAR  -> words = 2   (IP, CS; FLAGS NOT saved) = 0376:0193
   Conclusion: an interrupt is an INDIRECT far transfer through a
   IVT vector, and it saves FLAGS as well - therefore the handler returns
   with IRET (3 words), not RET (1..2 words).
@@ -144,20 +144,20 @@ Press any key...
 Dividend = 24680 (0x6068), Divisor = 0 -> DIV BX raises int 00h
 
 --- 1) STACK FILL (snapshot taken inside the handler) ---
-SS = 038E   BP(frame) = FFDE   SP inside PP = FFDE
+SS = 0386   BP(frame) = FFDE   SP inside PP = FFDE
 SP before INT = FFF6  ->  stack grew by 24 bytes = 12 words
 
 SLOT           VALUE    WHO PUSHED IT
 [bp+0 ] BP     0000h     prologue
-[bp+2 ] DI     0A66h     prologue
-[bp+4 ] SI     0A5Ah     prologue
-[bp+6 ] DS     038Eh     prologue
+[bp+2 ] DI     0646h     prologue
+[bp+4 ] SI     063Ah     prologue
+[bp+6 ] DS     0386h     prologue
 [bp+8 ] ES     01A3h     prologue
 [bp+10] DX     0000h     prologue
 [bp+12] CX     0000h     prologue
 [bp+14] BX     0000h     prologue
 [bp+16] AX     6068h     prologue
-[bp+18] IP     0430h     PROCESSOR
+[bp+18] IP     041Bh     PROCESSOR
 [bp+20] CS     01A3h     PROCESSOR
 [bp+22] FLAGS  7286h     PROCESSOR
 
@@ -167,8 +167,8 @@ SLOT           VALUE    WHO PUSHED IT
    the assignment says:  add [bp+18], 2
 
 --- 2) RETURN ADDRESS AND FLAGS ---
-IP in frame before 'add' : 0430  (points AT the DIV instruction)
-IP in frame after  'add' : 0432  (points AFTER it, DIV +2 bytes)
+IP in frame before 'add' : 041B  (points AT the DIV instruction)
+IP in frame after  'add' : 041D  (points AFTER it, DIV +2 bytes)
 CS in frame              : 01A3
 FLAGS=7286  CF=0 PF=1 AF=0 ZF=0 SF=1 TF=0 IF=1
 
@@ -202,7 +202,7 @@ IVT[00h] is the Divide Error vector (one of the first ten):
   05h BOUND, 06h INVALID OPCODE, 07h DEVICE NOT AVAILABLE,
   08h DOUBLE FAULT, 09h COPROCESSOR SEGMENT OVERRUN
 
-  new vector 00h = 0193:03E6
+  new vector 00h = 0193:03A2
 
 --- 1) raise the exception: DIV with a zero divisor ---
   Dividend = 6068,  Divisor = 0000
@@ -220,7 +220,7 @@ IVT[00h] is the Divide Error vector (one of the first ten):
   [bp+12] CX    = 00FF   <- compiler prologue (push ax..bp)
   [bp+14] BX    = 0000   <- compiler prologue (push ax..bp)
   [bp+16] AX    = 6068   <- compiler prologue (push ax..bp)
-  [bp+18] IP    = 01C1   <- PROCESSOR (INT / exception)
+  [bp+18] IP    = 01A5   <- PROCESSOR (INT / exception)
   [bp+20] CS    = 0193   <- PROCESSOR (INT / exception)
   [bp+22] FLAGS = 7246   <- PROCESSOR (INT / exception)
   9 prologue words = 18 bytes, so the processor-pushed IP sits at bp+18.
@@ -228,8 +228,8 @@ IVT[00h] is the Divide Error vector (one of the first ten):
 
 
 --- 3) return address before / after "add word ptr [bp+18], 2" ---
-  IP in frame before add = 01C1   <- points AT the DIV opcode (F7 F3)
-  IP in frame after  add = 01C3   <- points AFTER the DIV: the faulting command is SKIPPED
+  IP in frame before add = 01A5   <- points AT the DIV opcode (F7 F3)
+  IP in frame after  add = 01A7   <- points AFTER the DIV: the faulting command is SKIPPED
   IP advanced by 2 bytes  (= length of DIV BX: F7 F3)
   CS in frame            = 0193
   FLAGS in frame (old)   = 7246  CF=0 PF=1 AF=0 ZF=1 SF=0 TF=0 IF=1   (bits 0,2,4,6,7,8,9)
@@ -258,25 +258,27 @@ IVT[00h] is the Divide Error vector (one of the first ten):
 
 | Шаг | Ожидалось по ЗАДАНИЕ.txt | Получено в DOSBox | Совпадение |
 |---|---|---|---|
-| 1 | сумма 1234h+0007h=123Bh, произведение 7F6Ch, регистры AX=00A5 BX=001C → 00C1h, вектор восстановлен 0000:0000 | SUM=123B PROD=7F6C; AX=00A5 BX=001C → SUM=00C1; IVT restored 0000:0000; FLAGS 7246 → 7246 | да |
+| 1 | сумма 1234h+0007h=123Bh, произведение 7F6Ch, регистры AX=00A5 BX=001C → 00C1h, вектор восстановлен 0000:0000 | SUM=123B PROD=7F6C; AX=00A5 BX=001C → SUM=00C1; IVT restored 0000:0000; FLAGS 7282 → 7282 | да |
 | 2 | INT = 3 слова (IP, CS, FLAGS); CALL NEAR = 1; CALL FAR = 2; IF=0 внутри ПП | 6 байт = 3 слова; NEAR 1; FAR 2; FLAGS 7293 → 7093 (IF=0) → 7293; сумма 42B3h = 1234h+0078h+3007h | да |
 | 3 | DIV исполняется повторно: 24680 / 1 = 24680, остаток 0, входов 1 | RESULT 24680 / 0 (fixed to 1) = 24680 remainder 0; entries 1 | да |
-| 4 | кадр 12 слов (24 байта); IP 0430h → 0432h; 24680 / 7 = 3525 остаток 5; входов 1 | 24 bytes = 12 words; IP 0430 → 0432; 3525 remainder 5; entries 1 | да |
-| 5 | то же без компилятора: кадр 12 слов, IP 01C1h → 01C3h, слоты 0DC5h:0005h | 6 bytes = 3 слова до пролога; IP 01C1 → 01C3; AX=0DC5 DX=0005 (3525:5); entries 1 | да |
+| 4 | кадр 12 слов (24 байта); IP 041Bh → 041Dh; 24680 / 7 = 3525 остаток 5; входов 1 | 24 bytes = 12 words; IP 041B → 041D; 3525 remainder 5; entries 1 | да |
+| 5 | то же без компилятора: кадр 12 слов, IP 01A5h → 01A7h, слоты 0DC5h:0005h | 6 bytes = 3 слова до пролога; IP 01A5 → 01A7; AX=0DC5 DX=0005 (3525:5); entries 1 | да |
 
 Все пять шагов: **ошибок сборки нет**, вывод соответствует заданию A6.txt.
 Неиспользуемые параметры кадра (`Warning: Parameter ... is never used`) ожидаемы: обработчик
 читает только часть кадровых слов, остальные присутствуют ради формы кадра.
 
-## Постраничный вывод в интерактивном режиме (правка после сдачи)
+## Паузы по тематическим разделам в интерактивном режиме (правка после сдачи)
 
-Вывод `Lab6_2` (41 строка), `Lab6_4` (39) и `Lab6_5` (45) не помещается в экран 80x25,
-поэтому в интерактивной задаче VS Code между экранами добавлена пауза
-`--- Press Enter to Continue ---` (ASM: `int 16h`, C: `getch()`).
-Паузы стоят под guard `NOWAIT`, поэтому автопрогон их не печатает, а `build\run.txt`
-остался прежним: 2274 / 1916 / 2652 B — числа в таблицах выше не изменились.
-Интерактивная сборка проверена отдельно: `tasm`/`tcc` без символа `NOWAIT` собираются без
-ошибок, а в `Lab6_4`\`build\LAB6.EXE` строка паузы присутствует в бинарнике.
+Постраничная пауза «каждые 21 строку» удалена. Вместо неё перед каждым тематическим
+разделом вывода, кроме первого, печатается ОДНА пауза `--- Press Enter to Continue ---`
+и ожидается Enter (0Dh): в ASM — `int 16h` и сравнение с 0Dh, в C — `getch()` в цикле.
+Паузы стоят под guard `NOWAIT` (`/dNOWAIT` в TASM, `-DNOWAIT` в TCC), поэтому автопрогон
+их не печатает и новых строк в `build\run.txt` не добавляет; актуальные размеры —
+368 / 1444 / 362 / 843 / 1167 байт. После правки адреса меток в `Lab6_2`, `Lab6_4`, `Lab6_5`
+сдвинулись (например, saved return IP 0367→0364 и 0379→0376 в `Lab6_2`), числа ниже
+актуализированы по текущим `build\run.txt`. Интерактивная сборка проверена отдельно:
+`tasm`/`tcc` без символа `NOWAIT` собираются без ошибок.
 ## Сокращение вывода (правка 08.12.2026)
 
 Из консольного вывода убраны тексты, объясняющие задание или что-либо комментирующие.

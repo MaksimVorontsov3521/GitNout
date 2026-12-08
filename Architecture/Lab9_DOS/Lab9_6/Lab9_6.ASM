@@ -1,22 +1,3 @@
-;=============================================================================
-; Lab9_6.ASM  -  Laboratornaya rabota N9, punkt 6
-;
-; Po nazhatiju vybrannyh klavish zazhigaem/gasim indikatory klaviatury.
-;   F1  - perekljuchit CapsLock   (bit 2 maski, 04h)
-;   F2  - perekljuchit NumLock    (bit 1 maski, 02h)
-;   F3  - perekljuchit ScrollLock (bit 0 maski, 01h)
-;   Esc - vyhod
-;
-; Komanda klaviature 0EDh + maski (vtoroj bajt):
-;   bit2 = CapsLock, bit1 = NumLock, bit0 = ScrollLock (1 = zazhech).
-; Posle kazhdogo bajta klaviatura otvechaet ACK = 0FAh cherez port 60h;
-; hotja by odin iz dvuh ACK ne prishel - pechataem "NO ACK".
-;
-; Na vremja obmena IRQ1 zapreshchen (cli), inache obrabotchik BIOS perehvatit
-; bajt-otvet i ACK poteryaetsja.
-;
-; Sborka: tasm /zi /dNOWAIT Lab9_6.ASM ; tlink /v /t Lab9_6
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -74,12 +55,10 @@ CheckEsc:
 Finish:
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; SetLeds: AL = maska indikatorov (04h Caps, 02h Num, 01h Scroll)
-;-----------------------------------------------------------------------------
 SetLeds:
         push ax
         push cx
@@ -156,6 +135,25 @@ MsgAck     DB "  ACK=$"
 MsgAckOk   DB "0FAh (ok)",13,10,"$"
 MsgAckNo   DB "no answer (emulator did not accept command)",13,10,"$"
 MsgDone    DB 13,10,"DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
+
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
 
 PrintStr:
         push ax

@@ -33,3 +33,4 @@
   int3 hit #0003 ... -> static int3: no restore, no IP-- (continue)
   after run: Bp1=90  Bp2=90
   --- summary ---  Hits = 0003  AX=1111
+В интерактивном режиме после последней строки вывода печатается «--- Press Enter to Continue ---» и программа ждёт Enter; в автотесте (/dNOWAIT) пауза не печатается.

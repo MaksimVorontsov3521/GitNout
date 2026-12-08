@@ -1,18 +1,3 @@
-;=============================================================================
-; Lab8_3.ASM  -  Laboratornaya rabota N8, punkt 4: tochki ostanova (int3)
-;
-; Chto demonstriruetsja:
-;   1) kod komandy int3 - 0CCh (1 bajt); programma pechataet realnyj bajt
-;      svoego koda, to ze samoe pokazyvaet TD v okne dannyh;
-;   2) ustanovka otladchika na 3-j vector (int 3 = vektor 03h);
-;   3) polnyj mehanizm tochek ostanova: zapomnit zatertyj bajt, zapisat CCh,
-;      pri popadanii - vosstanovit bajt, umenshit IP na 1 i prodolzhit;
-;   4) po IP-1 opoznaetsja, kakaja tochka ostanova srabotala;
-;   5) staticheskaja int 3 v programme ne vosstanavlivaetsja i ne sdvigaet IP.
-;
-; Sborka:  tasm /zi /dNOWAIT Lab8_3.ASM
-;          tlink /v /t Lab8_3
-;=============================================================================
         .286
         .MODEL TINY
 .CODE
@@ -47,7 +32,6 @@ Start:
         mov  dx,offset MsgVec
         call PrintStr
 
-;--- 3) zapominaem zatertye bajty i stavim CCh (mehanizm 1-2) ---------------
         mov  bx,offset Bp1
         mov  al,cs:[bx]
         mov  OrigBp1,al
@@ -117,14 +101,10 @@ Start:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
+        jmp  ExitDos               ; pauza i vyhod v DOS (ExitDos - posle Debuggee)
+        nop                        ; vyravnivanie: 3+2 = 5 bajt, adresa Bp1 ne sdyigaetsja
+        nop
 
-        mov  ax,4C00h
-        int  21h
-
-;-----------------------------------------------------------------------------
-; BrkHandler - obrabotchik int 3 (vektor 03h) = otladchik tochek ostanova
-; Kadr: [bp+12]=AX [bp+14]=IP [bp+16]=CS [bp+18]=FLAGS
-;-----------------------------------------------------------------------------
 BrkHandler:
         push ax
         push bx
@@ -206,8 +186,9 @@ BrkHandler:
         iret
 
 Terminate:
-        mov  ax,4C00h
-        int  21h
+        jmp  ExitDos               ; obshchij vyhod: pauza + vyhod v DOS
+        nop                        ; vyravnivanie do 5 bajt
+        nop
 
 ;-----------------------------------------------------------------------------
 ; Otlazhivaemaja programma s Tochkami Ostanova (ToO)
@@ -224,6 +205,29 @@ Int3Site:
         int  3                     ; staticheskaja ToO (kod 0CCh)
         add  ax,1000h
         ret
+
+ExitDos:
+        call PauseEnter
+        mov  ax,4C00h
+        int  21h
+
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
 
 PrintStr:
         push ax
@@ -314,5 +318,6 @@ MsgSum    DB 13,10,"--- summary ---",13,10,"Hits  = $"
 MsgAxIs   DB "  AX=$"
 MsgCheck  DB 13,10,"Check: 3 hits (2 patched + 1 static), AX=0001+0010+0100+1000=1111",13,10,"$"
 MsgDone   DB "DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
         END Start

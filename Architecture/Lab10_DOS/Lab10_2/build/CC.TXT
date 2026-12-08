@@ -4,6 +4,6 @@ Assembling file:   ..\Lab10_2.ASM  to  Lab10_2.OBJ
 Error messages:    None
 Warning messages:  None
 Passes:            1
-Remaining memory:  457k
+Remaining memory:  456k
 
 Turbo Link  Version 2.0  Copyright (c) 1987, 1988 Borland International

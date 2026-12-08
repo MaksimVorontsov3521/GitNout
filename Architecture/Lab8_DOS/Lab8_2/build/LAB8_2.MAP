@@ -1,7 +1,7 @@
 
  Start  Stop   Length Name               Class
 
- 00000H 00286H 00287H _TEXT              CODE
- 00288H 00288H 00000H _DATA              DATA
+ 00000H 002AEH 002AFH _TEXT              CODE
+ 002B0H 002B0H 00000H _DATA              DATA
 
 

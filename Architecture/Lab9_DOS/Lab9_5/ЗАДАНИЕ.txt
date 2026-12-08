@@ -18,3 +18,4 @@
   PIC mask before=F8 (бит1 = 0), during=FA (бит1 = 1), after=F8 (как before)
   seconds elapsed by DOS clock=01  (clock advanced => IRQ0 not blocked)
   keyboard IRQ1 enabled again, DONE
+В интерактивном режиме после последней строки вывода печатается «--- Press Enter to Continue ---» и программа ждёт Enter; в автотесте (/dNOWAIT) пауза не печатается.

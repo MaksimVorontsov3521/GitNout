@@ -4,6 +4,6 @@ Assembling file:   ..\lab7_1.asm  to  lab7_1.OBJ
 Error messages:    None
 Warning messages:  None
 Passes:            1
-Remaining memory:  436k
+Remaining memory:  437k
 
 Turbo Link  Version 2.0  Copyright (c) 1987, 1988 Borland International

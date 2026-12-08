@@ -1,19 +1,3 @@
-;=============================================================================
-; Lab9_4.ASM  -  Laboratornaya rabota N9, punkt 4 ("dlja shustryh")
-;
-; To ze, chto p.3.3, no ne chteniem bufera, a PO PRERYVANIJU ot klaviatury:
-; programma perehvatyvaet vektor 09h, v obrabotchike chitaet port 60h i
-; sochetaet ego s flagami 0:0417h, a pered zaversheniem vosstanavlivaet vektor.
-;
-; V ISR net pechati: on kladet paru (skan, flagi) v kolcevoj bufer, pechat
-; delaet osnovnaya programma - inache int 21h iz obrabotchika nebezopasen.
-; Posle chtenija 60h vyzyvaetsja staryj obrabotchik BIOS (cepochka), poetomu
-; obychnyj bufer klaviatury prodolzhaet rabotat.
-;
-; Vyhod: skan-kod Esc (01h) v obrabotchike.
-;
-; Sborka: tasm /zi /dNOWAIT Lab9_4.ASM ; tlink /v /t Lab9_4
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -98,6 +82,7 @@ Finish:
         call ShowVec
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
@@ -138,10 +123,6 @@ PutPair:                           ; AL=skan, AH=flagi -> bufer
         pop  bx
         ret
 
-;-----------------------------------------------------------------------------
-; KbdIsr - obrabotchik IRQ1: chitaem 60h, zapominaem skan i flagi,
-; zatem vyzyvaem staryj obrabotchik BIOS (cepochka).
-;-----------------------------------------------------------------------------
 KbdIsr:
         push ax
         push bx
@@ -192,6 +173,25 @@ MsgFlags      DB "  flags=$"
 MsgInject     DB 13,10,"[NOWAIT] synthetic IRQ1 events:",13,10,"$"
 MsgEol        DB 13,10,"$"
 MsgDone       DB 13,10,"vector 09h restored, DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
+
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
 
 PrintStr:
         push ax

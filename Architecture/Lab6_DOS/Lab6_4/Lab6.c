@@ -95,16 +95,15 @@ void PrintFlags(unsigned f)
            (f >> 7) & 1, (f >> 8) & 1, (f >> 9) & 1);
 }
 
-/* Пауза между экранами: в пакетном прогоне (-DNOWAIT) клавиатуры нет и
-   ожидание пропускается, поэтому вывод run.txt не меняется. */
-static void Pause(char *msg)
+static void wait_enter(void)
 {
 #ifdef NOWAIT
-    (void)msg;
+    return;
 #else
-    printf("\n%s", msg);
-    getch();
-    printf("\r\n");
+    int c;
+    printf("\n--- Press Enter to Continue ---");
+    do { c = getch(); } while (c != 13);
+    printf("\n");
 #endif
 }
 
@@ -147,7 +146,7 @@ void main(void)
     printf("%-14s %-8s %s\n", "SLOT", "VALUE", "WHO");
     for (i = 0; i < NWORDS; i++)
         printf("%-14s %04Xh     %s\n", Slot[i], Frame[i], Who[i]);
-    Pause("--- Press Enter to Continue ---");
+    wait_enter();
 
     puts("");
     puts("--- 2) RETURN ADDRESS ---");
@@ -155,7 +154,7 @@ void main(void)
     printf("IP after  add : %04X\n", IpAfter);
     printf("CS in frame   : %04X\n", CsIn);
     PrintFlags(FlIn);
-    Pause("--- Press Enter to Continue ---");
+    wait_enter();
 
     puts("");
     puts("--- 3) RESULT ---");

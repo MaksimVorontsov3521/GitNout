@@ -6,8 +6,8 @@ Assembling file:   D:\BUILD\lab7_5.ASM
 Error messages:    None
 Warning messages:  None
 Passes:            1
-Remaining memory:  202k
+Remaining memory:  197k
 
 Turbo Link  Version 2.0  Copyright (c) 1987, 1988 Borland International
 
-	Available memory 368056
+	Available memory 368702

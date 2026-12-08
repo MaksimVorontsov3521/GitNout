@@ -1,15 +1,3 @@
-;=============================================================================
-; Lab9_7.ASM  -  Laboratornaya rabota N9, punkt 7
-;
-; Zaprashivaem zaderzhku i chastotu avtopovtora i ustanavlivaem ih.
-; Komanda 0F3h, vtoroj bajt:
-;   bity 6-5 = kod zaderzhki (0:250ms, 1:500ms, 2:750ms, 3:1000ms),
-;   bity 4-0 = kod chastoty (0:30 znakov/s ... 31:2 znaka/s).
-; Pod /dNOWAIT vvod ne trebuetsja: berutsja kod zaderzhki 0 i chastoty 0
-; (250 ms, 30 znakov/s) - chtoby proverit sam protokol obmena.
-;
-; Sborka: tasm /zi /dNOWAIT Lab9_7.ASM ; tlink /v /t Lab9_7
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -64,12 +52,10 @@ ENDIF
 .prA:    call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; ReadNum: vvod chisla s klaviatury (cifry i Enter), rezultat v AL
-;-----------------------------------------------------------------------------
 ReadNum:
         mov  dx,offset InBuf
         mov  ah,0Ah
@@ -93,9 +79,6 @@ ReadNum:
         loop .next
 .done:  ret
 
-;-----------------------------------------------------------------------------
-; SetRate: AL = parametr avtopovtora, otpravljaem 0F3h + parametr
-;-----------------------------------------------------------------------------
 SetRate:
         push cx
         mov  [Param],al
@@ -157,6 +140,25 @@ MsgAckOk    DB "0FAh (ok)",13,10,"$"
 MsgAckNo    DB "no answer (emulator did not accept command)",13,10,"$"
 MsgEol      DB 13,10,"$"
 MsgDone     DB "DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
+
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
 
 PrintStr:
         push ax

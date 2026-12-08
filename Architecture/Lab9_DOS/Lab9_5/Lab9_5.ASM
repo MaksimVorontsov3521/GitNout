@@ -1,19 +1,3 @@
-;=============================================================================
-; Lab9_5.ASM  -  Laboratornaya rabota N9, punkt 5
-;
-; Zapreshchaem preryvanie ot klaviatury (IRQ1) na zadannoe vremja, NE trogaja
-; ostalnye preryvanija: maskiruetsja tolko bit 1 v registre masok kontrolera
-; preryvanij (port 21h). IRQ0 (sistemnye chasy) ostavlen razreshennym.
-;
-; Kak dokazat, chto chasy idut: vremja schitaem po chasam DOS (int 21h, AH=2Ch,
-; DH = sekundy), a oni obnovljajutsja obrabotchikom preryvanija IRQ0. Esli by
-; my zapretili vse preryvanija, sekundy by ne menjalis i cikl ne zavershilsja.
-; Dlitelnost: 10 s interaktivno, 1 s pod /dNOWAIT.
-;
-; Obratite vnimanie: maska PIC - aktivnyj uroven 1 = preryvanie ZAPRESHCHENO.
-;
-; Sborka: tasm /zi /dNOWAIT Lab9_5.ASM ; tlink /v /t Lab9_5
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -81,6 +65,7 @@ WaitLoop:
 
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
@@ -98,6 +83,25 @@ MsgElapsed    DB "seconds elapsed by DOS clock=$"
 MsgSec        DB "  (clock advanced => IRQ0 not blocked)",13,10,"$"
 MsgEol        DB 13,10,"$"
 MsgDone       DB "keyboard IRQ1 enabled again, DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
+
 PrintStr:
         push ax
         mov  ah,09h

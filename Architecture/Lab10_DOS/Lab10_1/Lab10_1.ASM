@@ -1,18 +1,3 @@
-;=============================================================================
-; Lab10_1.ASM  -  Laboratornaya rabota N10. Mulzadachnost.
-; Punkt 1: tri zadachi, staticheskie konteksty, perekljuchenie po klavishe
-;
-; Tri zadachi pechatajut 1, 2, 3. Konteksty lezhat v treh staticheskih slotah
-; massiva Ctx (po 32 bajta). Perekljuchaet obrabotchik IRQ1 (vektor 09h):
-; sosranjaet polnyj kontekst tekushchej zadachi, zagruzhaet kontekst sledujushchej
-; (krugovoe planirovanie) i delaet iret. Kazhdoe nazhatie klavishi - odno
-; perekljuchenie. Esc - vyhod: slot 3 vozvrashchaet upravlenie v AfterTasks.
-; Pod /dNOWAIT vektor 09h ne nuzhen: perekljuchenie imitiruetsja po tajmeru
-; (vektor 1Ch), posle 12 perekljuchenij programma zavershaetsja - chtoby progon
-; byl vosproizvodim bez klaviatury.
-;
-; SBORKA: tasm /zi /dNOWAIT Lab10_1.ASM ; tlink /v /t Lab10_1
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -99,11 +84,6 @@ ENDIF
         mov  ax,0
         jmp  LoadCtx
 
-;-----------------------------------------------------------------------------
-; Isr - obrabotchik preryvanija = perekljuchatel zadach.
-; Sohranjaet polnyj kontekst tekushchej zadachi v staticheskij slot,
-; zagruzhaet kontekst sledujushchej i uhodit iz preryvanija cherez iret.
-;-----------------------------------------------------------------------------
 Isr:
         cmp  byte ptr cs:[Started],0
         jne  .Run
@@ -192,9 +172,6 @@ IFNDEF NOWAIT
 ENDIF
         iret
 
-;-----------------------------------------------------------------------------
-; LoadCtx: AX = nomer slota konteksta (0..3); vyhod cherez iret v zadachu
-;-----------------------------------------------------------------------------
 LoadCtx:
         shl  ax,5
         add  ax,offset Ctx
@@ -297,6 +274,7 @@ AfterTasks:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
@@ -338,9 +316,24 @@ Task3:
         call Delay
         jmp  Task3
 
-;-----------------------------------------------------------------------------
-; Pomoshchnye procedury
-;-----------------------------------------------------------------------------
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
+
 PrintStr:
         push ax
         mov  ah,09h
@@ -406,4 +399,5 @@ MsgSlice   DB "slices T$"
 MsgEq      DB "=$"
 MsgEol     DB 13,10,"$"
 MsgDone    DB "multitasking ended, DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
         END Start

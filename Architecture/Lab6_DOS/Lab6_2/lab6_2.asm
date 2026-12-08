@@ -57,7 +57,6 @@ START:
        ShowC
 
 
-; 2. Параметры ПП -> регистры и память, вызов пп через int
 
        mov  SpBefore, sp        
 
@@ -82,7 +81,6 @@ AfterInt:
 
 ; 3. Анализ заполнения стека
 
-       call  WaitEnter
        ShowS MsgHead2
        ShowS MsgSpLbl
        mov  ax, SpBefore
@@ -156,7 +154,7 @@ L_BalShow:
 
 ; 4. Результат обработки данных внутри ПП
 
-       call  WaitEnter
+       call  PauseEnter
        ShowS MsgHead3
        ShowS MsgSumLbl
        mov  ax, ResSum
@@ -179,9 +177,8 @@ L_BalShow:
        ShowC
 
 
-; 5. Флаги TF и IF: процессор сбрасывает их при входе в GG
 
-       call  WaitEnter
+       call  PauseEnter
        ShowS MsgHead4
        ShowS MsgFlBefore
        mov  ax, FlBefore
@@ -197,7 +194,7 @@ L_BalShow:
 
 ; 6. Сравнение с вызовом подпрограммы (call near / call far)
 
-       call  WaitEnter
+       call  PauseEnter
        ShowS MsgHead5
 
        mov  SpB1, sp
@@ -276,6 +273,7 @@ L_BalShow:
 
 ; 8. Разрешённые и запрещённые вектора
 
+       call  PauseEnter
        ShowS MsgVecHdr
        ShowS MsgVecList
        ShowS MsgPause
@@ -320,7 +318,6 @@ ISR_F0 PROC FAR
 
        inc  Entries              
 
-       ; --- ОБРАБОТКА ДАННЫХ в ПП ---
        
        mov  ResCnt, cx
        xor  ax, ax
@@ -348,7 +345,6 @@ ISR_F0 PROC FAR
 ISR_F0 ENDP
 
 
-;  Подпрограммы для сравнения механизмов возврата
 
 NearSub PROC NEAR
        mov  SpInNear, sp         
@@ -482,19 +478,23 @@ Pflags ENDP
 
 
 
-;-----------------------------------------------------------------------------
-; WaitEnter: pauza mezhdu ekranami. V avtoprohone (/dNOWAIT) propuskaetsja,
-; poetomu soderzhimoe run.txt ne menjaetsja.
-;-----------------------------------------------------------------------------
-WaitEnter PROC
+PauseEnter PROC
 IFNDEF NOWAIT
-       ShowS MsgPress
-       mov   ah, 00h              ; zhdem ljubuju klavishu
+       push ax
+       push dx
+       mov  dx, offset MsgPress
+       mov  ah, 09h
+       int  21h
+L_pe_wait:
+       xor  ax, ax
        int   16h
-       ShowC
+       cmp  al, 0Dh
+       jne  L_pe_wait
+       pop  dx
+       pop  ax
 ENDIF
        ret
-WaitEnter ENDP
+PauseEnter ENDP
 
 .DATA
 Array       DW  1000h, 2000h, 0003h, 0004h
@@ -533,7 +533,7 @@ FarRetCS    DW  ?
 FarPtr      DD  ?
 DecBuf      DB  7 DUP(?)
 
-MsgPress    DB  13,10,'--- Press Enter to Continue --- $'
+MsgPress    DB  13,10,'--- Press Enter to Continue ---',13,10,'$'
 MsgCr       DB  13,10,'$'
 MsgSep      DB  ':$'
 MsgComma    DB  ', BX=$'

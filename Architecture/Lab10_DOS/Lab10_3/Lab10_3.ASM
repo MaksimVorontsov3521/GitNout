@@ -1,15 +1,3 @@
-;=============================================================================
-; Lab10_3.ASM  -  Laboratornaya rabota N10. Mulzadachnost.
-; Punkt 3: staticheskie prioritety zadach i perekljuchenie s prioritetami
-;
-; Zadachi poluchajut staticheskie prioritety 3:2:1. Planirshchik idet po
-; raspisaniju Sched = 0,0,0,1,1,2: na kazhdyj krug zadacha 1 poluchaet tri
-; kvanta, zadacha 2 - dva, zadacha 3 - odin. Vsego 12 kvantov pod /dNOWAIT,
-; poetomu ozhidaemye schetchiki: T1=06, T2=04, T3=02. Vektor 1Ch - perekljuchenie,
-; vektor 09h - cepochka tolko dlja vyhoda po Esc.
-;
-; SBORKA: tasm /zi /dNOWAIT Lab10_3.ASM ; tlink /v /t Lab10_3
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -105,11 +93,6 @@ ENDIF
         mov  ax,0
         jmp  LoadCtx
 
-;-----------------------------------------------------------------------------
-; Isr - obrabotchik preryvanija = perekljuchatel zadach.
-; Sohranjaet polnyj kontekst tekushchej zadachi v staticheskij slot,
-; zagruzhaet kontekst sledujushchej i uhodit iz preryvanija cherez iret.
-;-----------------------------------------------------------------------------
 Isr:
         cmp  byte ptr cs:[Started],0
         jne  .Run
@@ -187,9 +170,6 @@ IFNDEF NOWAIT
 ENDIF
         iret
 
-;-----------------------------------------------------------------------------
-; LoadCtx: AX = nomer slota konteksta (0..3); vyhod cherez iret v zadachu
-;-----------------------------------------------------------------------------
 LoadCtx:
         shl  ax,5
         add  ax,offset Ctx
@@ -253,9 +233,6 @@ ENDIF
         ret
 
 IFNDEF NOWAIT
-;-----------------------------------------------------------------------------
-; KbdIsr - cepochka na 09h: tolko vyhod po Esc, dalshe staryj obrabotchik
-;-----------------------------------------------------------------------------
 KbdIsr:
         push ds
         push cs
@@ -322,6 +299,7 @@ ENDIF
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
@@ -363,9 +341,24 @@ Task3:
         call Delay
         jmp  Task3
 
-;-----------------------------------------------------------------------------
-; Pomoshchnye procedury
-;-----------------------------------------------------------------------------
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
+
 PrintStr:
         push ax
         mov  ah,09h
@@ -431,4 +424,5 @@ MsgSlice   DB "slices T$"
 MsgEq      DB "=$"
 MsgEol     DB 13,10,"$"
 MsgDone    DB "multitasking ended, DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
         END Start

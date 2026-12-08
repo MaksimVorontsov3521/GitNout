@@ -1,26 +1,26 @@
 Dividend = 24680 (0x6068)   Divisor = 0
 
 --- 1) STACK FILL ---
-SS = 0387   BP = FFDE   SP = FFDE
+SS = 0386   BP = FFDE   SP = FFDE
 SP before INT = FFF6   grew by 24 bytes = 12 words
 
 SLOT           VALUE    WHO
 [bp+0 ] BP     0000h     prologue
-[bp+2 ] DI     0686h     prologue
-[bp+4 ] SI     067Ah     prologue
-[bp+6 ] DS     0387h     prologue
+[bp+2 ] DI     0646h     prologue
+[bp+4 ] SI     063Ah     prologue
+[bp+6 ] DS     0386h     prologue
 [bp+8 ] ES     01A3h     prologue
 [bp+10] DX     0000h     prologue
 [bp+12] CX     0000h     prologue
 [bp+14] BX     0000h     prologue
 [bp+16] AX     6068h     prologue
-[bp+18] IP     041Dh     PROCESSOR
+[bp+18] IP     041Bh     PROCESSOR
 [bp+20] CS     01A3h     PROCESSOR
 [bp+22] FLAGS  7286h     PROCESSOR
 
 --- 2) RETURN ADDRESS ---
-IP before add : 041D
-IP after  add : 041F
+IP before add : 041B
+IP after  add : 041D
 CS in frame   : 01A3
 FLAGS=7286  CF=0 PF=1 AF=0 ZF=0 SF=1 TF=0 IF=1
 

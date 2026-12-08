@@ -1,17 +1,3 @@
-;=============================================================================
-; Lab9_1.ASM  -  Laboratornaya rabota N9, punkt 3.1
-; Analog programmy scancode.com: vyvod skan-kodov nazhatij i otpuskanij.
-;
-; Skan-kod beretsya IZ PORTU 60h v svoem obrabotchike int 09h.
-; Cepochka BIOS ne vyzyvaetsya (nam nuzhny i kod otpuskanija, kotoryj BIOS
-; otbrasyvaet), poetiomu v ISR delayutsja: chtenie 60h i EOI v PIC (20h).
-; V ISR NICHEGO NE PECHATAETSYA: on tolko kladet bajt v kolcevoj bufer,
-; pechat delaet osnovnaya programma. Klavisha Esc (skan 01h) - vyhod.
-;
-; Sostoyanie bita 7: 0 = nazhatie (make), 1 = otpuskanie (break).
-;
-; Sborka: tasm /zi /dNOWAIT Lab9_1.ASM ; tlink /v /t Lab9_1
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -100,12 +86,10 @@ Finish:
         pop  ds
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; ScanIsr - obrabotchik IRQ1: chitaet port 60h, kladet kod v kolcevoj bufer
-;-----------------------------------------------------------------------------
 ScanIsr:
         push ax
         push bx
@@ -144,6 +128,24 @@ PutScan:                            ; AL -> kolcevoj bufer (dlja /dNOWAIT)
         and  byte ptr [RingHead],0Fh
         pop  bx
         ret
+
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
 
 PrintStr:                          ; DX -> stroka, zakonchennaja $
         push ax
@@ -220,4 +222,5 @@ MsgUp     DB "  RELEASE (bit7=1)$"
 MsgEol    DB 13,10,"$"
 MsgInject DB 13,10,"[NOWAIT] synthetic scan codes:",13,10,"$"
 MsgDone   DB 13,10,"vector 09h restored, DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 END Start

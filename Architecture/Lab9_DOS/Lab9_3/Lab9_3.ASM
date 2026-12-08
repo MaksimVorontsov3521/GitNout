@@ -1,25 +1,3 @@
-;=============================================================================
-; Lab9_3.ASM  -  Laboratornaya rabota N9, punkt 3.3
-;
-; Uslovie: NE ispolzuja funkcii DOS i BIOS, vyjasnit:
-;   a) kak uznat, chto klavisha nazhata;
-;   b) otkuda chitat skan-kod, ASCII-kod i adres v bufere;
-;   c) vyvesti eti znachenija.
-;
-; Reshenie (vse chtenie - naprjamuju iz BDA 0040h):
-;   a) zanjatost bufera: sravnit hvost (0:041Ch) i golovu (0:041Ah);
-;      sostojanie modifierov - bajt flagov (0:0417h);
-;   b) zapis v bufere - slovo po adresu hvosta: AL=ASCII, AH=skan-kod;
-;      adres zapisi = znachenie hvosta (1Eh..3Eh);
-;   c) pechat cherez int 21h/09h,02h (eto vyvod, a ne chtenie klaviatury).
-;
-; 4to pokazyvaet pro Shift/Ctrl/Alt: sami po sebe oni NE popadajut v bufer
-; (v bufere net simvola), a menjajut bayt flagov 0:0417h; programma vidit
-; izmenenie flagov i pechataet "MODIFIER". Zatem Shift+klavisha daet druguju
-; ASCII-paru: "a"=61h, "A"=41h (Shift), Ctrl+A=01h, Alt+A=00h (scan est, ASCII=0).
-;
-; Sborka: tasm /zi /dNOWAIT Lab9_3.ASM ; tlink /v /t Lab9_3
-;=============================================================================
         .286
         .MODEL TINY
         .CODE
@@ -30,8 +8,6 @@ Start:
         pop  es
         mov  dx,offset MsgHead
         call PrintStr
-        ; BDA v etom DOSBox ne inicializirovana: head=tail=0.
-        ; Stavim ih na 1Eh - nachalo bufera klaviatury (kak BIOS POST).
         cmp  word ptr es:[41Ah],0
         jne  .InitDone
         cmp  word ptr es:[41Ch],0
@@ -107,6 +83,7 @@ Finish:
         mov  es:[41Ch],ax
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
         mov  ax,4C00h
         int  21h
 
@@ -154,10 +131,6 @@ PrintFlagsDecode:
         ret
 
 IFDEF NOWAIT
-;-----------------------------------------------------------------------------
-; NextScenario: podstavljaet v BDA ocherednoj "virtualno nazhatyj" Variant.
-; Pishem v golovu (kak BIOS) i sdvigaem golovu; 0FFh = tolko flagi.
-;-----------------------------------------------------------------------------
 NextScenario:
         push ax
         push bx
@@ -189,6 +162,24 @@ NextScenario:
         pop  ax
         ret
 ENDIF
+
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
 
 PrintStr:
         push ax
@@ -272,4 +263,5 @@ NmCtrl      DB " CTRL$"
 NmAlt       DB " ALT$"
 NmCaps      DB " CAPS$"
 MsgDone     DB 13,10,"buffer cleared, DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 END Start

@@ -1,19 +1,3 @@
-;=============================================================================
-; Lab8_2.ASM  -  Laboratornaya rabota N8, punkt 3 (strukturnaja shema)
-;
-; Shema iz zadanija:
-;   1. Ustanovka obrabotchika preryvanija na 1-j vector.
-;   2. Otladchik = obrabotchik preryvanija: pechataet AX i zhdet nazhatija
-;      klavishi dlja vyhoda iz preryvanija.
-;   3. Otlazhivaemaja programma: add ax,1 / add ax,2.
-;
-; Ustanovka rezhima: v kadr preryvanija kladutsja FLAGS s TF=1, CS i IP,
-; zatem vypolnjaetsja iret (kak v risunke iz zadanija: push #fl / push #cs /
-; push #ip / iret).
-;
-; Sborka:  tasm /zi /dNOWAIT Lab8_2.ASM
-;          tlink /v /t Lab8_2
-;=============================================================================
         .286
         .MODEL TINY
 .CODE
@@ -69,14 +53,11 @@ Finish:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
+        call PauseEnter            ; pauza pered vyhodom v DOS
 
         mov  ax,4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; DbgHandler - otladchik: pechataet AX i zhdet klavishu
-; Kadr: [bp+12]=AX [bp+14]=IP [bp+16]=CS [bp+18]=FLAGS
-;-----------------------------------------------------------------------------
 DbgHandler:
         push ax
         push bx
@@ -131,6 +112,24 @@ Thread:
         add  ax,2
         ret                        ; -> Finish, dalee popf snimaet TF
 
+PauseEnter PROC
+IFNDEF NOWAIT
+        push ax
+        push dx
+        mov  dx,offset MsgPauseEnter
+        mov  ah,09h
+        int  21h
+@@wait_enter:
+        xor  ax,ax
+        int  16h
+        cmp  al,0Dh
+        jne  @@wait_enter
+        pop  dx
+        pop  ax
+ENDIF
+        ret
+PauseEnter ENDP
+
 PrintStr:
         push ax
         mov  ah,09h
@@ -176,5 +175,6 @@ MsgSum   DB 13,10,"--- summary ---",13,10,"Steps = $"
 MsgAxIs  DB "  AX=$"
 MsgCheck DB 13,10,"Check: add ax,1 -> AX=0001; add ax,2 -> AX=0003",13,10,"$"
 MsgDone  DB "DONE",13,10,"$"
+MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
         END Start

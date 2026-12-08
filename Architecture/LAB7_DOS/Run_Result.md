@@ -530,10 +530,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "LAB7_DOS\autotest.ps1" ^
   a probe (measured twice: 0000:0000h), so the NE bit is not readable here.
   Per the documentation of a real PC the NE bit is normally 1 (the BIOS sets it).
 --- 3) INSTALL OUR OWN HANDLER (int 21h/AH=25h, DS:DX = handler address) ---
-  set vector 75h -> DS:DX = 0193:0950
-  set vector 16h -> DS:DX = 0193:097F
-  read vector 75h back (AH=35h) = 0193:0950
-  read vector 16h back (AH=35h) = 0193:097F
+  set vector 75h -> DS:DX = 0193:07CA
+  set vector 16h -> DS:DX = 0193:07F9
+  read vector 75h back (AH=35h) = 0193:07CA
+  read vector 16h back (AH=35h) = 0193:07F9
   both vectors now point to our handler; each of them has its own counter.
 --- 4) UNMASK EXACTLY ONE CLASS: Z = division by zero (clear CW bit 2) ---
   control word BEFORE  CW = 037F
@@ -1029,19 +1029,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "LAB7_DOS\autotest.ps1" ^
 === KONETS Lab7_5 (pod -DNOWAIT vyhod bez ozhidaniya klawishi) ===
 ```
 
-## Постраничный вывод в интерактивном режиме (правка после сдачи)
+## Паузы перед тематическими разделами (правка 08.12.2026)
 
-Во всех пяти заданиях LAB7 вывод не помещается в экран 80x25 (44, 168, 170, 141 и 314
-непустых строк). Добавлена пауза `--- Press Enter to Continue ---` каждые 21 строку;
-пауза стоит под guard `NOWAIT`, поэтому автопрогон её не печатает:
+Постраничный счётчик (пауза каждые 21 строку) убран. Вместо него ровно одна пауза
+`--- Press Enter to Continue ---` печатается непосредственно перед заголовком каждого
+тематического раздела, кроме первого (4, 3, 8, 8 и 5 пауз), и ждёт Enter; после нажатия
+печатается CRLF, чтобы заголовок начинался с новой строки. Пауза стоит под guard `NOWAIT`,
+поэтому автопрогон её не печатает:
 
-| папка | строк вывода | как сделано | `run.txt` до/после |
+| папка | непустых строк | как сделано | `run.txt` |
 |---|---|---|---|
-| `Lab7_1` | 44 | `ShowStr PROC` — счётчик переводов строк; 99 мест `mov ah,09h/int 21h` заменены на `call ShowStr` | 2264 B, sha1 совпал |
-| `Lab7_2` | 168 | `PagedPrintf` + `#define printf PagedPrintf` (счётчик `\n` в формате), пауза `Pause()` | 11822 B, sha1 совпал |
-| `Lab7_3` | 170 | `ShowStr PROC`, 106 мест заменены на `call ShowStr` | 9066 B, sha1 совпал |
-| `Lab7_4` | 141 | пагинация внутри единственного принтера `Pstr PROC` | 10131 B, sha1 совпал |
-| `Lab7_5` | 314 | `PagedPrintf` + `#define printf PagedPrintf`, пауза `Pause()` | 18959 B, sha1 совпал |
+| `Lab7_1` | 38 | `ShowStr PROC` без счётчика строк, `call PauseEnter` перед заголовками 2–5 | 1469 B, sha1 совпал |
+| `Lab7_2` | 95 | `wait_enter()` перед заголовками 2–4; `PagedPrintf`/счётчик 21 строки удалены | 5757 B, sha1 совпал |
+| `Lab7_3` | 142 | `ShowStr PROC` без счётчика, `call PauseEnter` перед разделами 2–8 и 6b | 5477 B, sha1 совпал |
+| `Lab7_4` | 84 | `Pstr PROC` без счётчика, `call PauseEnter` перед разделами 2–9 | 3092 B, изменились только адреса векторов (`0193:07CA`/`0193:07F9`) |
+| `Lab7_5` | 188 | `wait_enter()` перед заголовками 2–6; `PagedPrintf`/счётчик удалены | 9906 B, sha1 совпал |
 
 Проверено: интерактивная сборка (без `NOWAIT`) для всех пяти собирается без ошибок, и в
 интерактивных бинарниках строка паузы присутствует. Полный `-Scan` LAB7_DOS: `zadach 5,
@@ -1067,6 +1069,6 @@ provaleno 0`. Замечание по инструменту: при серий�
 
 - `autotest.ps1 -Scan`: `zadach 5, provaleno 0`, у всех папок `STATUS=OK BUILD_ERRORS=0`;
 - вывод программ — чистый ASCII (не-ASCII байт в `build\run.txt`: 0), важно для CP866 в DOSBox;
-- интерактивная сборка (без `NOWAIT`) для всех пяти папок проходит без ошибок; механизм
-  постраничного вывода (`ShowStr`/`Pstr`/`PagedPrintf` + `Pause`) и guard `NOWAIT` не менялись;
+- интерактивная сборка (без `NOWAIT`) для всех пяти папок проходит без ошибок; паузы по
+  разделам (`ShowStr`/`Pstr`/`wait_enter`) и guard `NOWAIT` на `run.txt` не влияют;
 - расчётные значения совпали с прежними: `Lab7_5` контрольные байты (F6 28 80 41 / 85 EB 51 B8 1E 05 30 40 / F6 28 5C 8F C2 F5 28 80 03 40) и вердикты OK/OK; `Lab7_3` SW=3904/3901/3B28 и PC/RC-серии 3FFD AAAA; `Lab7_2` образы QNaN/SNaN во всех трёх форматах; `Lab7_1` CW=037F, ST-слова и байты 16.02; `Lab7_4` SW=3904/3901, классы исключений и восстановленные векторы.
