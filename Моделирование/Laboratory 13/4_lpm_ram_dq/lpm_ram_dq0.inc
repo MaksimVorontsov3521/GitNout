@@ -16,8 +16,9 @@
 FUNCTION lpm_ram_dq0 
 (
 	address[9..0],
-	we,
-	data[7..0]
+	clock,
+	data[7..0],
+	wren
 )
 
 RETURNS (
