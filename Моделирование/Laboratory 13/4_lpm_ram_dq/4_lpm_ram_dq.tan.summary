@@ -1,0 +1,56 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 4.187 ns
+From           : ADDRESS[9]
+To             : lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|ram_block1a1~porta_address_reg0
+From Clock     : 
+To Clock       : clock
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 9.364 ns
+From           : lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|ram_block1a0~porta_address_reg9
+To             : Q[6]
+From Clock     : clock
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 0.554 ns
+From           : ADDRESS[2]
+To             : lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|ram_block1a1~porta_address_reg7
+From Clock     : 
+To Clock       : clock
+Failed Paths   : 0
+
+Type           : Clock Setup: 'clock'
+Slack          : N/A
+Required Time  : None
+Actual Time    : Restricted to 260.01 MHz ( period = 3.846 ns )
+From           : lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|ram_block1a1~porta_datain_reg0
+To             : lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|ram_block1a1~porta_memory_reg0
+From Clock     : clock
+To Clock       : clock
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+

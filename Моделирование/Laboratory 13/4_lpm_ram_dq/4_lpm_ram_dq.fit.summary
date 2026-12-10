@@ -1,10 +1,15 @@
-Flow Status : Flow Failed - Wed Dec 21 14:15:03 2022
+Flow Status : Successful - Sat Dec 24 10:26:23 2022
 Quartus II Version : 5.0 Build 148 04/26/2005 SJ Full Version
 Revision Name : 4_lpm_ram_dq
 Top-level Entity Name : 4_lpm_ram_dq
-Family : MAX II
+Family : Cyclone II
 Met timing requirements : N/A
-Total logic elements : 15,307
-Total pins : 27
+Total logic elements : 0 / 4,608 ( 0 % )
+Total registers : 0
+Total pins : 28 / 89 ( 31 % )
 Total virtual pins : 0
-UFM blocks : 0
+Total memory bits : 8,192 / 119,808 ( 6 % )
+Embedded Multiplier 9-bit elements : 0 / 26 ( 0 % )
+Total PLLs : 0 / 2 ( 0 % )
+Device : EP2C5T144C6
+Timing Models : Preliminary

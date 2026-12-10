@@ -1,0 +1,286 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--D1_q_a[1] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[1] at M4K_X23_Y7
+--RAM Block Operation Mode: Single Port
+--Port A Depth: 1024, Port A Width: 4
+--Port A Logical Depth: 1024, Port A Logical Width: 8
+--Port A Input: Registered, Port A Output: Un-registered
+D1_q_a[1]_PORT_A_data_in = BUS(DATA[6], DATA[3], DATA[2], DATA[0]);
+D1_q_a[1]_PORT_A_data_in_reg = DFFE(D1_q_a[1]_PORT_A_data_in, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[1]_PORT_A_address_reg = DFFE(D1_q_a[1]_PORT_A_address, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_write_enable = WE;
+D1_q_a[1]_PORT_A_write_enable_reg = DFFE(D1_q_a[1]_PORT_A_write_enable, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_clock_0 = GLOBAL(A1L31);
+D1_q_a[1]_PORT_A_data_out = MEMORY(D1_q_a[1]_PORT_A_data_in_reg, , D1_q_a[1]_PORT_A_address_reg, , D1_q_a[1]_PORT_A_write_enable_reg, , , , D1_q_a[1]_clock_0, , , , , );
+D1_q_a[1] = D1_q_a[1]_PORT_A_data_out[0];
+
+--D1_q_a[7] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[7] at M4K_X23_Y7
+D1_q_a[1]_PORT_A_data_in = BUS(DATA[6], DATA[3], DATA[2], DATA[0]);
+D1_q_a[1]_PORT_A_data_in_reg = DFFE(D1_q_a[1]_PORT_A_data_in, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[1]_PORT_A_address_reg = DFFE(D1_q_a[1]_PORT_A_address, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_write_enable = WE;
+D1_q_a[1]_PORT_A_write_enable_reg = DFFE(D1_q_a[1]_PORT_A_write_enable, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_clock_0 = GLOBAL(A1L31);
+D1_q_a[1]_PORT_A_data_out = MEMORY(D1_q_a[1]_PORT_A_data_in_reg, , D1_q_a[1]_PORT_A_address_reg, , D1_q_a[1]_PORT_A_write_enable_reg, , , , D1_q_a[1]_clock_0, , , , , );
+D1_q_a[7] = D1_q_a[1]_PORT_A_data_out[3];
+
+--D1_q_a[5] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[5] at M4K_X23_Y7
+D1_q_a[1]_PORT_A_data_in = BUS(DATA[6], DATA[3], DATA[2], DATA[0]);
+D1_q_a[1]_PORT_A_data_in_reg = DFFE(D1_q_a[1]_PORT_A_data_in, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[1]_PORT_A_address_reg = DFFE(D1_q_a[1]_PORT_A_address, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_write_enable = WE;
+D1_q_a[1]_PORT_A_write_enable_reg = DFFE(D1_q_a[1]_PORT_A_write_enable, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_clock_0 = GLOBAL(A1L31);
+D1_q_a[1]_PORT_A_data_out = MEMORY(D1_q_a[1]_PORT_A_data_in_reg, , D1_q_a[1]_PORT_A_address_reg, , D1_q_a[1]_PORT_A_write_enable_reg, , , , D1_q_a[1]_clock_0, , , , , );
+D1_q_a[5] = D1_q_a[1]_PORT_A_data_out[2];
+
+--D1_q_a[4] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[4] at M4K_X23_Y7
+D1_q_a[1]_PORT_A_data_in = BUS(DATA[6], DATA[3], DATA[2], DATA[0]);
+D1_q_a[1]_PORT_A_data_in_reg = DFFE(D1_q_a[1]_PORT_A_data_in, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[1]_PORT_A_address_reg = DFFE(D1_q_a[1]_PORT_A_address, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_PORT_A_write_enable = WE;
+D1_q_a[1]_PORT_A_write_enable_reg = DFFE(D1_q_a[1]_PORT_A_write_enable, D1_q_a[1]_clock_0, , , );
+D1_q_a[1]_clock_0 = GLOBAL(A1L31);
+D1_q_a[1]_PORT_A_data_out = MEMORY(D1_q_a[1]_PORT_A_data_in_reg, , D1_q_a[1]_PORT_A_address_reg, , D1_q_a[1]_PORT_A_write_enable_reg, , , , D1_q_a[1]_clock_0, , , , , );
+D1_q_a[4] = D1_q_a[1]_PORT_A_data_out[1];
+
+
+--D1_q_a[0] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[0] at M4K_X23_Y8
+--RAM Block Operation Mode: Single Port
+--Port A Depth: 1024, Port A Width: 4
+--Port A Logical Depth: 1024, Port A Logical Width: 8
+--Port A Input: Registered, Port A Output: Un-registered
+D1_q_a[0]_PORT_A_data_in = BUS(DATA[7], DATA[5], DATA[4], DATA[1]);
+D1_q_a[0]_PORT_A_data_in_reg = DFFE(D1_q_a[0]_PORT_A_data_in, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[0]_PORT_A_address_reg = DFFE(D1_q_a[0]_PORT_A_address, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_write_enable = WE;
+D1_q_a[0]_PORT_A_write_enable_reg = DFFE(D1_q_a[0]_PORT_A_write_enable, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_clock_0 = GLOBAL(A1L31);
+D1_q_a[0]_PORT_A_data_out = MEMORY(D1_q_a[0]_PORT_A_data_in_reg, , D1_q_a[0]_PORT_A_address_reg, , D1_q_a[0]_PORT_A_write_enable_reg, , , , D1_q_a[0]_clock_0, , , , , );
+D1_q_a[0] = D1_q_a[0]_PORT_A_data_out[0];
+
+--D1_q_a[6] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[6] at M4K_X23_Y8
+D1_q_a[0]_PORT_A_data_in = BUS(DATA[7], DATA[5], DATA[4], DATA[1]);
+D1_q_a[0]_PORT_A_data_in_reg = DFFE(D1_q_a[0]_PORT_A_data_in, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[0]_PORT_A_address_reg = DFFE(D1_q_a[0]_PORT_A_address, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_write_enable = WE;
+D1_q_a[0]_PORT_A_write_enable_reg = DFFE(D1_q_a[0]_PORT_A_write_enable, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_clock_0 = GLOBAL(A1L31);
+D1_q_a[0]_PORT_A_data_out = MEMORY(D1_q_a[0]_PORT_A_data_in_reg, , D1_q_a[0]_PORT_A_address_reg, , D1_q_a[0]_PORT_A_write_enable_reg, , , , D1_q_a[0]_clock_0, , , , , );
+D1_q_a[6] = D1_q_a[0]_PORT_A_data_out[3];
+
+--D1_q_a[3] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[3] at M4K_X23_Y8
+D1_q_a[0]_PORT_A_data_in = BUS(DATA[7], DATA[5], DATA[4], DATA[1]);
+D1_q_a[0]_PORT_A_data_in_reg = DFFE(D1_q_a[0]_PORT_A_data_in, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[0]_PORT_A_address_reg = DFFE(D1_q_a[0]_PORT_A_address, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_write_enable = WE;
+D1_q_a[0]_PORT_A_write_enable_reg = DFFE(D1_q_a[0]_PORT_A_write_enable, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_clock_0 = GLOBAL(A1L31);
+D1_q_a[0]_PORT_A_data_out = MEMORY(D1_q_a[0]_PORT_A_data_in_reg, , D1_q_a[0]_PORT_A_address_reg, , D1_q_a[0]_PORT_A_write_enable_reg, , , , D1_q_a[0]_clock_0, , , , , );
+D1_q_a[3] = D1_q_a[0]_PORT_A_data_out[2];
+
+--D1_q_a[2] is lpm_ram_dq0:inst|altsyncram:altsyncram_component|altsyncram_np11:auto_generated|q_a[2] at M4K_X23_Y8
+D1_q_a[0]_PORT_A_data_in = BUS(DATA[7], DATA[5], DATA[4], DATA[1]);
+D1_q_a[0]_PORT_A_data_in_reg = DFFE(D1_q_a[0]_PORT_A_data_in, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_address = BUS(ADDRESS[9], ADDRESS[8], ADDRESS[7], ADDRESS[6], ADDRESS[5], ADDRESS[4], ADDRESS[3], ADDRESS[2], ADDRESS[1], ADDRESS[0]);
+D1_q_a[0]_PORT_A_address_reg = DFFE(D1_q_a[0]_PORT_A_address, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_PORT_A_write_enable = WE;
+D1_q_a[0]_PORT_A_write_enable_reg = DFFE(D1_q_a[0]_PORT_A_write_enable, D1_q_a[0]_clock_0, , , );
+D1_q_a[0]_clock_0 = GLOBAL(A1L31);
+D1_q_a[0]_PORT_A_data_out = MEMORY(D1_q_a[0]_PORT_A_data_in_reg, , D1_q_a[0]_PORT_A_address_reg, , D1_q_a[0]_PORT_A_write_enable_reg, , , , D1_q_a[0]_clock_0, , , , , );
+D1_q_a[2] = D1_q_a[0]_PORT_A_data_out[1];
+
+
+--WE is WE at PIN_94
+--operation mode is input
+
+WE = INPUT();
+
+
+--clock is clock at PIN_17
+--operation mode is input
+
+clock = INPUT();
+
+
+--DATA[0] is DATA[0] at PIN_67
+--operation mode is input
+
+DATA[0] = INPUT();
+
+
+--ADDRESS[9] is ADDRESS[9] at PIN_86
+--operation mode is input
+
+ADDRESS[9] = INPUT();
+
+
+--ADDRESS[8] is ADDRESS[8] at PIN_93
+--operation mode is input
+
+ADDRESS[8] = INPUT();
+
+
+--ADDRESS[7] is ADDRESS[7] at PIN_92
+--operation mode is input
+
+ADDRESS[7] = INPUT();
+
+
+--ADDRESS[6] is ADDRESS[6] at PIN_115
+--operation mode is input
+
+ADDRESS[6] = INPUT();
+
+
+--ADDRESS[5] is ADDRESS[5] at PIN_97
+--operation mode is input
+
+ADDRESS[5] = INPUT();
+
+
+--ADDRESS[4] is ADDRESS[4] at PIN_88
+--operation mode is input
+
+ADDRESS[4] = INPUT();
+
+
+--ADDRESS[3] is ADDRESS[3] at PIN_89
+--operation mode is input
+
+ADDRESS[3] = INPUT();
+
+
+--ADDRESS[2] is ADDRESS[2] at PIN_90
+--operation mode is input
+
+ADDRESS[2] = INPUT();
+
+
+--ADDRESS[1] is ADDRESS[1] at PIN_91
+--operation mode is input
+
+ADDRESS[1] = INPUT();
+
+
+--ADDRESS[0] is ADDRESS[0] at PIN_96
+--operation mode is input
+
+ADDRESS[0] = INPUT();
+
+
+--DATA[1] is DATA[1] at PIN_99
+--operation mode is input
+
+DATA[1] = INPUT();
+
+
+--DATA[2] is DATA[2] at PIN_80
+--operation mode is input
+
+DATA[2] = INPUT();
+
+
+--DATA[3] is DATA[3] at PIN_100
+--operation mode is input
+
+DATA[3] = INPUT();
+
+
+--DATA[4] is DATA[4] at PIN_101
+--operation mode is input
+
+DATA[4] = INPUT();
+
+
+--DATA[5] is DATA[5] at PIN_104
+--operation mode is input
+
+DATA[5] = INPUT();
+
+
+--DATA[6] is DATA[6] at PIN_87
+--operation mode is input
+
+DATA[6] = INPUT();
+
+
+--DATA[7] is DATA[7] at PIN_112
+--operation mode is input
+
+DATA[7] = INPUT();
+
+
+--Q[7] is Q[7] at PIN_64
+--operation mode is output
+
+Q[7] = OUTPUT(D1_q_a[7]);
+
+
+--Q[6] is Q[6] at PIN_103
+--operation mode is output
+
+Q[6] = OUTPUT(D1_q_a[6]);
+
+
+--Q[5] is Q[5] at PIN_81
+--operation mode is output
+
+Q[5] = OUTPUT(D1_q_a[5]);
+
+
+--Q[4] is Q[4] at PIN_79
+--operation mode is output
+
+Q[4] = OUTPUT(D1_q_a[4]);
+
+
+--Q[3] is Q[3] at PIN_119
+--operation mode is output
+
+Q[3] = OUTPUT(D1_q_a[3]);
+
+
+--Q[2] is Q[2] at PIN_118
+--operation mode is output
+
+Q[2] = OUTPUT(D1_q_a[2]);
+
+
+--Q[1] is Q[1] at PIN_65
+--operation mode is output
+
+Q[1] = OUTPUT(D1_q_a[1]);
+
+
+--Q[0] is Q[0] at PIN_121
+--operation mode is output
+
+Q[0] = OUTPUT(D1_q_a[0]);
+
+
+
+
+
+--A1L31 is clock~clkctrl at CLKCTRL_G2
+A1L31 = cycloneii_clkctrl(.INCLK[0] = clock) WITH (clock_type = "Global Clock");
+
+

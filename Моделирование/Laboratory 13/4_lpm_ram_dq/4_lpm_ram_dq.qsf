@@ -29,10 +29,11 @@ set_global_assignment -name ORIGINAL_QUARTUS_VERSION 5.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "13:18:52  DECEMBER 21, 2022"
 set_global_assignment -name LAST_QUARTUS_VERSION 5.0
 set_global_assignment -name BDF_FILE 4_lpm_ram_dq.bdf
+set_global_assignment -name VECTOR_WAVEFORM_FILE 4_lpm_ram_dq.vwf
 
 # Analysis & Synthesis Assignments
 # ================================
-set_global_assignment -name FAMILY "MAX II"
+set_global_assignment -name FAMILY "Cyclone II"
 set_global_assignment -name TOP_LEVEL_ENTITY 4_lpm_ram_dq
 
 # Fitter Assignments
