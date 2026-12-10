@@ -1,0 +1,15 @@
+Flow Status : Successful - Fri Dec 23 05:56:28 2022
+Quartus II Version : 5.0 Build 148 04/26/2005 SJ Full Version
+Revision Name : Video_memory
+Top-level Entity Name : Video_memory
+Family : Cyclone II
+Met timing requirements : N/A
+Total logic elements : 25 / 4,608 ( < 1 % )
+Total registers : 6
+Total pins : 28 / 89 ( 31 % )
+Total virtual pins : 0
+Total memory bits : 48 / 119,808 ( < 1 % )
+Embedded Multiplier 9-bit elements : 0 / 26 ( 0 % )
+Total PLLs : 0 / 2 ( 0 % )
+Device : EP2C5T144C6
+Timing Models : Preliminary

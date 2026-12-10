@@ -1,0 +1,10 @@
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 5.0
+set_global_assignment -name LAST_QUARTUS_VERSION 5.0
+set_global_assignment -name VHDL_FILE Video_memory_vhdl.vhd
+set_global_assignment -name VECTOR_WAVEFORM_FILE Video_memory_vhdl.vwf
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name TOP_LEVEL_ENTITY Video_memory_vhdl
+set_global_assignment -name DEVICE AUTO
+set_global_assignment -name OPTIMIZE_HOLD_TIMING OFF
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1

@@ -1,0 +1,9 @@
+# Copyright (C) 1991-2005 Altera Corporation
+[Project]
+VERSION = 1
+QUARTUS_VERSION = "5.0"
+DATE = "03:13:39  DECEMBER 23, 2022"
+
+# Revisions
+
+PROJECT_REVISION = "Video_memory_vhdl"
