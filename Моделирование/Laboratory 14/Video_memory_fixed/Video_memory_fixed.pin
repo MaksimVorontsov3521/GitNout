@@ -61,9 +61,9 @@ GND*                         : 3         :        :                   :         
 GND*                         : 4         :        :                   :         : 1         :                
 VCCIO1                       : 5         : power  :                   : 3.3V    : 1         :                
 GND                          : 6         : gnd    :                   :         :           :                
-GND*                         : 7         :        :                   :         : 1         :                
-GND*                         : 8         :        :                   :         : 1         :                
-GND*                         : 9         :        :                   :         : 1         :                
+MUXC[1]                      : 7         : output : LVTTL             :         : 1         : N              
+DATA[4]                      : 8         : input  : LVTTL             :         : 1         : N              
+DATA[7]                      : 9         : input  : LVTTL             :         : 1         : N              
 TDO                          : 10        : output :                   :         : 1         :                
 TMS                          : 11        : input  :                   :         : 1         :                
 TCK                          : 12        : input  :                   :         : 1         :                
@@ -78,15 +78,15 @@ nCONFIG                      : 20        :        :                   :         
 GND+                         : 21        :        :                   :         : 1         :                
 GND+                         : 22        :        :                   :         : 1         :                
 VCCIO1                       : 23        : power  :                   : 3.3V    : 1         :                
-GND*                         : 24        :        :                   :         : 1         :                
+DATA[3]                      : 24        : input  : LVTTL             :         : 1         : N              
 DATA[1]                      : 25        : input  : LVTTL             :         : 1         : N              
-DATA[2]                      : 26        : input  : LVTTL             :         : 1         : N              
-KKS[4]                       : 27        : input  : LVTTL             :         : 1         : N              
-DATA[6]                      : 28        : input  : LVTTL             :         : 1         : N              
+MUXC[6]                      : 26        : output : LVTTL             :         : 1         : N              
+DATA[2]                      : 27        : input  : LVTTL             :         : 1         : N              
+GND*                         : 28        :        :                   :         : 1         :                
 VCCIO1                       : 29        : power  :                   : 3.3V    : 1         :                
-KKS[3]                       : 30        : input  : LVTTL             :         : 1         : N              
-KKS[5]                       : 31        : input  : LVTTL             :         : 1         : N              
-DATA[4]                      : 32        : input  : LVTTL             :         : 1         : N              
+GND*                         : 30        :        :                   :         : 1         :                
+GND*                         : 31        :        :                   :         : 1         :                
+GND*                         : 32        :        :                   :         : 1         :                
 GND                          : 33        : gnd    :                   :         :           :                
 GNDD_PLL1                    : 34        : gnd    :                   :         :           :                
 VCCD_PLL1                    : 35        : power  :                   : 1.2V    :           :                
@@ -95,31 +95,31 @@ VCCA_PLL1                    : 37        : power  :                   : 1.2V    
 GNDA_PLL1                    : 38        : gnd    :                   :         :           :                
 GND                          : 39        : gnd    :                   :         :           :                
 GND*                         : 40        :        :                   :         : 4         :                
-Synchro                      : 41        : output : LVTTL             :         : 4         : N              
-Q[3]                         : 42        : output : LVTTL             :         : 4         : N              
+GND*                         : 41        :        :                   :         : 4         :                
+GND*                         : 42        :        :                   :         : 4         :                
 GND*                         : 43        :        :                   :         : 4         :                
-Q[2]                         : 44        : output : LVTTL             :         : 4         : N              
-Q[6]                         : 45        : output : LVTTL             :         : 4         : N              
+GND*                         : 44        :        :                   :         : 4         :                
+Query                        : 45        : input  : LVTTL             :         : 4         : N              
 VCCIO4                       : 46        : power  :                   : 3.3V    : 4         :                
-Q[1]                         : 47        : output : LVTTL             :         : 4         : N              
-Q[7]                         : 48        : output : LVTTL             :         : 4         : N              
+MUXC[3]                      : 47        : output : LVTTL             :         : 4         : N              
+MUXC[5]                      : 48        : output : LVTTL             :         : 4         : N              
 GND                          : 49        : gnd    :                   :         :           :                
 VCCINT                       : 50        : power  :                   : 1.2V    :           :                
 GND*                         : 51        :        :                   :         : 4         :                
-Over                         : 52        : output : LVTTL             :         : 4         : N              
+Q[6]                         : 52        : output : LVTTL             :         : 4         : N              
 Q[4]                         : 53        : output : LVTTL             :         : 4         : N              
 VCCIO4                       : 54        : power  :                   : 3.3V    : 4         :                
-Q[5]                         : 55        : output : LVTTL             :         : 4         : N              
+Q[3]                         : 55        : output : LVTTL             :         : 4         : N              
 GND                          : 56        : gnd    :                   :         :           :                
-Q[0]                         : 57        : output : LVTTL             :         : 4         : N              
-KKS[2]                       : 58        : input  : LVTTL             :         : 4         : N              
-KKS[1]                       : 59        : input  : LVTTL             :         : 4         : N              
-DATA[0]                      : 60        : input  : LVTTL             :         : 4         : N              
+Q[1]                         : 57        : output : LVTTL             :         : 4         : N              
+Q[7]                         : 58        : output : LVTTL             :         : 4         : N              
+KKS[4]                       : 59        : input  : LVTTL             :         : 4         : N              
+KKS[3]                       : 60        : input  : LVTTL             :         : 4         : N              
 GND                          : 61        : gnd    :                   :         :           :                
 VCCINT                       : 62        : power  :                   : 1.2V    :           :                
-DATA[5]                      : 63        : input  : LVTTL             :         : 4         : N              
-KKS[7]                       : 64        : input  : LVTTL             :         : 4         : N              
-GND*                         : 65        :        :                   :         : 4         :                
+KKS[1]                       : 63        : input  : LVTTL             :         : 4         : N              
+GND*                         : 64        :        :                   :         : 4         :                
+DATA[6]                      : 65        : input  : LVTTL             :         : 4         : N              
 VCCIO4                       : 66        : power  :                   : 3.3V    : 4         :                
 GND*                         : 67        :        :                   :         : 4         :                
 GND                          : 68        : gnd    :                   :         :           :                
@@ -142,16 +142,16 @@ MSEL1                        : 84        :        :                   :         
 MSEL0                        : 85        :        :                   :         : 3         :                
 GND*                         : 86        :        :                   :         : 3         :                
 GND*                         : 87        :        :                   :         : 3         :                
-KKS[6]                       : 88        : input  : LVTTL             :         : 3         : N              
-Query                        : 89        : input  : LVTTL             :         : 3         : N              
-INIT                         : 90        : input  : LVTTL             :         : 3         : N              
-DATA[3]                      : 91        : input  : LVTTL             :         : 3         : N              
-GND*                         : 92        :        :                   :         : 3         :                
-GND*                         : 93        :        :                   :         : 3         :                
+GND+                         : 88        :        :                   :         : 3         :                
+GND+                         : 89        :        :                   :         : 3         :                
+GND+                         : 90        :        :                   :         : 3         :                
+GND+                         : 91        :        :                   :         : 3         :                
+KKS[5]                       : 92        : input  : LVTTL             :         : 3         : N              
+Synchro                      : 93        : output : LVTTL             :         : 3         : N              
 GND*                         : 94        :        :                   :         : 3         :                
 VCCIO3                       : 95        : power  :                   : 3.3V    : 3         :                
 GND*                         : 96        :        :                   :         : 3         :                
-GND*                         : 97        :        :                   :         : 3         :                
+KKS[2]                       : 97        : input  : LVTTL             :         : 3         : N              
 GND                          : 98        : gnd    :                   :         :           :                
 GND*                         : 99        :        :                   :         : 3         :                
 GND*                         : 100       :        :                   :         : 3         :                
@@ -172,30 +172,30 @@ GND*                         : 114       :        :                   :         
 GND*                         : 115       :        :                   :         : 2         :                
 VCCIO2                       : 116       : power  :                   : 3.3V    : 2         :                
 GND                          : 117       : gnd    :                   :         :           :                
-GND*                         : 118       :        :                   :         : 2         :                
-GND*                         : 119       :        :                   :         : 2         :                
-GND*                         : 120       :        :                   :         : 2         :                
-GND*                         : 121       :        :                   :         : 2         :                
+DATA[0]                      : 118       : input  : LVTTL             :         : 2         : N              
+KKS[7]                       : 119       : input  : LVTTL             :         : 2         : N              
+DATA[5]                      : 120       : input  : LVTTL             :         : 2         : N              
+KKS[0]                       : 121       : input  : LVTTL             :         : 2         : N              
 GND*                         : 122       :        :                   :         : 2         :                
 GND                          : 123       : gnd    :                   :         :           :                
 VCCINT                       : 124       : power  :                   : 1.2V    :           :                
-GND*                         : 125       :        :                   :         : 2         :                
-GND*                         : 126       :        :                   :         : 2         :                
+Q[0]                         : 125       : output : LVTTL             :         : 2         : N              
+KKS[6]                       : 126       : input  : LVTTL             :         : 2         : N              
 VCCIO2                       : 127       : power  :                   : 3.3V    : 2         :                
 GND                          : 128       : gnd    :                   :         :           :                
-KKS[0]                       : 129       : input  : LVTTL             :         : 2         : N              
+Q[2]                         : 129       : output : LVTTL             :         : 2         : N              
 GND                          : 130       : gnd    :                   :         :           :                
 VCCINT                       : 131       : power  :                   : 1.2V    :           :                
 GND*                         : 132       :        :                   :         : 2         :                
-DATA[7]                      : 133       : input  : LVTTL             :         : 2         : N              
-GET                          : 134       : output : LVTTL             :         : 2         : N              
-GND*                         : 135       :        :                   :         : 2         :                
-GND*                         : 136       :        :                   :         : 2         :                
+MUXC[0]                      : 133       : output : LVTTL             :         : 2         : N              
+Q[5]                         : 134       : output : LVTTL             :         : 2         : N              
+MUXC[2]                      : 135       : output : LVTTL             :         : 2         : N              
+MUXC[4]                      : 136       : output : LVTTL             :         : 2         : N              
 GND*                         : 137       :        :                   :         : 2         :                
 VCCIO2                       : 138       : power  :                   : 3.3V    : 2         :                
 GND*                         : 139       :        :                   :         : 2         :                
 GND                          : 140       : gnd    :                   :         :           :                
-GND*                         : 141       :        :                   :         : 2         :                
-GND*                         : 142       :        :                   :         : 2         :                
+GET                          : 141       : output : LVTTL             :         : 2         : N              
+MUXC[7]                      : 142       : output : LVTTL             :         : 2         : N              
 GND*                         : 143       :        :                   :         : 2         :                
 GND*                         : 144       :        :                   :         : 2         :                

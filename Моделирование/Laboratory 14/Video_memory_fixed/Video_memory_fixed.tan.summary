@@ -5,8 +5,8 @@ Timing Analyzer Summary
 Type           : Worst-case tsu
 Slack          : N/A
 Required Time  : None
-Actual Time    : 6.745 ns
-From           : KKS[7]
+Actual Time    : 7.331 ns
+From           : KKS[0]
 To             : DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a0~porta_datain_reg1
 From Clock     : 
 To Clock       : CLK
@@ -15,9 +15,9 @@ Failed Paths   : 0
 Type           : Worst-case tco
 Slack          : N/A
 Required Time  : None
-Actual Time    : 8.350 ns
-From           : DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[3]
-To             : GET
+Actual Time    : 10.045 ns
+From           : lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|safe_q[2]
+To             : MUXC[7]
 From Clock     : CLK
 To Clock       : 
 Failed Paths   : 0
@@ -25,9 +25,9 @@ Failed Paths   : 0
 Type           : Worst-case tpd
 Slack          : N/A
 Required Time  : None
-Actual Time    : 11.725 ns
-From           : KKS[7]
-To             : GET
+Actual Time    : 12.980 ns
+From           : KKS[0]
+To             : MUXC[7]
 From Clock     : 
 To Clock       : 
 Failed Paths   : 0
@@ -35,9 +35,9 @@ Failed Paths   : 0
 Type           : Worst-case th
 Slack          : N/A
 Required Time  : None
-Actual Time    : -0.650 ns
-From           : INIT
-To             : DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a0~porta_datain_reg2
+Actual Time    : -4.595 ns
+From           : DATA[1]
+To             : DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a0~porta_datain_reg6
 From Clock     : 
 To Clock       : CLK
 Failed Paths   : 0
@@ -45,8 +45,8 @@ Failed Paths   : 0
 Type           : Clock Setup: 'CLK'
 Slack          : N/A
 Required Time  : None
-Actual Time    : Restricted to 260.01 MHz ( period = 3.846 ns )
-From           : DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[3]
+Actual Time    : 227.48 MHz ( period = 4.396 ns )
+From           : lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|safe_q[2]
 To             : DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a0~porta_datain_reg1
 From Clock     : CLK
 To Clock       : CLK

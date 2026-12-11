@@ -1,5 +1,5 @@
 Flow report for Video_memory_fixed
-Sat Dec 24 10:53:20 2022
+Mon Dec 26 02:50:47 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -36,15 +36,15 @@ applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +------------------------------------+------------------------------------------+
-; Flow Status                        ; Successful - Sat Dec 24 10:53:20 2022    ;
+; Flow Status                        ; Successful - Mon Dec 26 02:50:47 2022    ;
 ; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name                      ; Video_memory_fixed                       ;
 ; Top-level Entity Name              ; Video_memory_fixed                       ;
 ; Family                             ; Cyclone II                               ;
 ; Met timing requirements            ; Yes                                      ;
-; Total logic elements               ; 26 / 4,608 ( < 1 % )                     ;
-; Total registers                    ; 6                                        ;
-; Total pins                         ; 30 / 89 ( 33 % )                         ;
+; Total logic elements               ; 28 / 4,608 ( < 1 % )                     ;
+; Total registers                    ; 7                                        ;
+; Total pins                         ; 36 / 89 ( 40 % )                         ;
 ; Total virtual pins                 ; 0                                        ;
 ; Total memory bits                  ; 48 / 119,808 ( < 1 % )                   ;
 ; Embedded Multiplier 9-bit elements ; 0 / 26 ( 0 % )                           ;
@@ -59,7 +59,7 @@ applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/24/2022 10:53:12 ;
+; Start date & time ; 12/26/2022 02:50:42 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; Video_memory_fixed  ;
 +-------------------+---------------------+
@@ -70,11 +70,11 @@ applicable agreement for further details.
 +----------------------+--------------+
 ; Module Name          ; Elapsed Time ;
 +----------------------+--------------+
-; Analysis & Synthesis ; 00:00:02     ;
+; Analysis & Synthesis ; 00:00:01     ;
 ; Fitter               ; 00:00:02     ;
-; Assembler            ; 00:00:01     ;
+; Assembler            ; 00:00:00     ;
 ; Timing Analyzer      ; 00:00:01     ;
-; Total                ; 00:00:06     ;
+; Total                ; 00:00:04     ;
 +----------------------+--------------+
 
 

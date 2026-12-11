@@ -1,5 +1,5 @@
 Fitter report for Video_memory_fixed
-Sat Dec 24 10:53:17 2022
+Mon Dec 26 02:50:45 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -57,15 +57,15 @@ applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Fitter Summary                                                                ;
 +------------------------------------+------------------------------------------+
-; Fitter Status                      ; Successful - Sat Dec 24 10:53:17 2022    ;
+; Fitter Status                      ; Successful - Mon Dec 26 02:50:45 2022    ;
 ; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name                      ; Video_memory_fixed                       ;
 ; Top-level Entity Name              ; Video_memory_fixed                       ;
 ; Family                             ; Cyclone II                               ;
 ; Device                             ; EP2C5T144C6                              ;
 ; Timing Models                      ; Preliminary                              ;
-; Total logic elements               ; 26 / 4,608 ( < 1 % )                     ;
-; Total pins                         ; 30 / 89 ( 33 % )                         ;
+; Total logic elements               ; 28 / 4,608 ( < 1 % )                     ;
+; Total pins                         ; 36 / 89 ( 40 % )                         ;
 ; Total virtual pins                 ; 0                                        ;
 ; Total memory bits                  ; 48 / 119,808 ( < 1 % )                   ;
 ; Embedded Multiplier 9-bit elements ; 0 / 26 ( 0 % )                           ;
@@ -123,13 +123,13 @@ applicable agreement for further details.
 +------------------+
 ; Fitter Equations ;
 +------------------+
-The equations can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memory_fixed.fit.eqn.
+The equations can be found in C:/altera/Lab14/Video_memory_fixed/Video_memory_fixed.fit.eqn.
 
 
 +--------------+
 ; Pin-Out File ;
 +--------------+
-The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memory_fixed.pin.
+The pin-out file can be found in C:/altera/Lab14/Video_memory_fixed/Video_memory_fixed.pin.
 
 
 +-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -137,28 +137,28 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 +---------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
 ; Resource                                    ; Usage                                                                                                                                     ;
 +---------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
-; Total logic elements                        ; 26 / 4,608 ( < 1 % )                                                                                                                      ;
-;     -- Combinational with no register       ; 20                                                                                                                                        ;
+; Total logic elements                        ; 28 / 4,608 ( < 1 % )                                                                                                                      ;
+;     -- Combinational with no register       ; 21                                                                                                                                        ;
 ;     -- Register only                        ; 0                                                                                                                                         ;
-;     -- Combinational with a register        ; 6                                                                                                                                         ;
+;     -- Combinational with a register        ; 7                                                                                                                                         ;
 ;                                             ;                                                                                                                                           ;
 ; Logic element usage by number of LUT inputs ;                                                                                                                                           ;
-;     -- 4 input functions                    ; 15                                                                                                                                        ;
-;     -- 3 input functions                    ; 0                                                                                                                                         ;
+;     -- 4 input functions                    ; 8                                                                                                                                         ;
+;     -- 3 input functions                    ; 9                                                                                                                                         ;
 ;     -- <=2 input functions                  ; 11                                                                                                                                        ;
 ;     -- Register only                        ; 0                                                                                                                                         ;
 ;         -- Combinational cells for routing  ; 0                                                                                                                                         ;
 ;                                             ;                                                                                                                                           ;
 ; Logic elements by mode                      ;                                                                                                                                           ;
-;     -- normal mode                          ; 20                                                                                                                                        ;
-;     -- arithmetic mode                      ; 6                                                                                                                                         ;
+;     -- normal mode                          ; 21                                                                                                                                        ;
+;     -- arithmetic mode                      ; 7                                                                                                                                         ;
 ;                                             ;                                                                                                                                           ;
-; Total registers                             ; 6 / 4,608 ( < 1 % )                                                                                                                       ;
+; Total registers                             ; 7 / 4,608 ( < 1 % )                                                                                                                       ;
 ; Total LABs                                  ; 3 / 288 ( 1 % )                                                                                                                           ;
 ; User inserted logic elements                ; 0                                                                                                                                         ;
 ; Virtual pins                                ; 0                                                                                                                                         ;
-; I/O pins                                    ; 30 / 89 ( 33 % )                                                                                                                          ;
-;     -- Clock pins                           ; 3 / 4 ( 75 % )                                                                                                                            ;
+; I/O pins                                    ; 36 / 89 ( 40 % )                                                                                                                          ;
+;     -- Clock pins                           ; 1 / 4 ( 25 % )                                                                                                                            ;
 ; Global signals                              ; 2                                                                                                                                         ;
 ; M4Ks                                        ; 1 / 26 ( 3 % )                                                                                                                            ;
 ; Total memory bits                           ; 48 / 119,808 ( < 1 % )                                                                                                                    ;
@@ -167,8 +167,8 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; Global clocks                               ; 2 / 8 ( 25 % )                                                                                                                            ;
 ; Maximum fan-out node                        ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[0] ;
 ; Maximum fan-out                             ; 20                                                                                                                                        ;
-; Total fan-out                               ; 118                                                                                                                                       ;
-; Average fan-out                             ; 1.74                                                                                                                                      ;
+; Total fan-out                               ; 135                                                                                                                                       ;
+; Average fan-out                             ; 1.75                                                                                                                                      ;
 +---------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
 
 
@@ -178,24 +178,23 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; Name    ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Cell number ; Combinational Fan-Out ; Registered Fan-Out ; Global ; Input Register ; Power Up High ; PCI I/O Enabled ; Bus Hold ; Weak Pull Up ; I/O Standard ; Termination ; Location assigned by ;
 +---------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
 ; CLK     ; 17    ; 1        ; 0            ; 6            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; DATA[0] ; 60    ; 4        ; 14           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; DATA[0] ; 118   ; 2        ; 21           ; 14           ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
 ; DATA[1] ; 25    ; 1        ; 0            ; 5            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; DATA[2] ; 26    ; 1        ; 0            ; 5            ; 2           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; DATA[3] ; 91    ; 3        ; 28           ; 7            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; DATA[4] ; 32    ; 1        ; 0            ; 2            ; 4           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; DATA[5] ; 63    ; 4        ; 19           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; DATA[6] ; 28    ; 1        ; 0            ; 4            ; 3           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; DATA[7] ; 133   ; 2        ; 7            ; 14           ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; INIT    ; 90    ; 3        ; 28           ; 7            ; 1           ; 10                    ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[0]  ; 129   ; 2        ; 12           ; 14           ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[1]  ; 59    ; 4        ; 14           ; 0            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[2]  ; 58    ; 4        ; 12           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[3]  ; 30    ; 1        ; 0            ; 2            ; 2           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[4]  ; 27    ; 1        ; 0            ; 5            ; 3           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[5]  ; 31    ; 1        ; 0            ; 2            ; 3           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[6]  ; 88    ; 3        ; 28           ; 7            ; 3           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; KKS[7]  ; 64    ; 4        ; 21           ; 0            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; Query   ; 89    ; 3        ; 28           ; 7            ; 2           ; 2                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; DATA[2] ; 27    ; 1        ; 0            ; 5            ; 3           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; DATA[3] ; 24    ; 1        ; 0            ; 5            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; DATA[4] ; 8     ; 1        ; 0            ; 11           ; 2           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; DATA[5] ; 120   ; 2        ; 19           ; 14           ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; DATA[6] ; 65    ; 4        ; 21           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; DATA[7] ; 9     ; 1        ; 0            ; 11           ; 3           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[0]  ; 121   ; 2        ; 19           ; 14           ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[1]  ; 63    ; 4        ; 19           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[2]  ; 97    ; 3        ; 28           ; 9            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[3]  ; 60    ; 4        ; 14           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[4]  ; 59    ; 4        ; 14           ; 0            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[5]  ; 92    ; 3        ; 28           ; 8            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[6]  ; 126   ; 2        ; 14           ; 14           ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; KKS[7]  ; 119   ; 2        ; 21           ; 14           ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; Query   ; 45    ; 4        ; 3            ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
 +---------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
 
 
@@ -204,17 +203,24 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 +---------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+------+
 ; Name    ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Cell number ; Output Register ; Output Enable Register ; Power Up High ; PCI I/O Enabled ; Open Drain ; TRI Primitive ; Bus Hold ; Weak Pull Up ; I/O Standard ; Current Strength ; Termination ; Location assigned by ; Load ;
 +---------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+------+
-; GET     ; 134   ; 2        ; 7            ; 14           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Over    ; 52    ; 4        ; 7            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Q[0]    ; 57    ; 4        ; 12           ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Q[1]    ; 47    ; 4        ; 5            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Q[2]    ; 44    ; 4        ; 3            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Q[3]    ; 42    ; 4        ; 1            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; GET     ; 141   ; 2        ; 1            ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[0] ; 133   ; 2        ; 7            ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[1] ; 7     ; 1        ; 0            ; 11           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[2] ; 135   ; 2        ; 3            ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[3] ; 47    ; 4        ; 5            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[4] ; 136   ; 2        ; 3            ; 14           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[5] ; 48    ; 4        ; 5            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[6] ; 26    ; 1        ; 0            ; 5            ; 2           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; MUXC[7] ; 142   ; 2        ; 1            ; 14           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Q[0]    ; 125   ; 2        ; 14           ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Q[1]    ; 57    ; 4        ; 12           ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Q[2]    ; 129   ; 2        ; 12           ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Q[3]    ; 55    ; 4        ; 9            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
 ; Q[4]    ; 53    ; 4        ; 9            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Q[5]    ; 55    ; 4        ; 9            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Q[6]    ; 45    ; 4        ; 3            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Q[7]    ; 48    ; 4        ; 5            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; Synchro ; 41    ; 4        ; 1            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Q[5]    ; 134   ; 2        ; 7            ; 14           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Q[6]    ; 52    ; 4        ; 7            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Q[7]    ; 58    ; 4        ; 12           ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; Synchro ; 93    ; 3        ; 28           ; 8            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
 +---------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+------+
 
 
@@ -224,9 +230,9 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; I/O Bank ; Usage            ; VCCIO Voltage ; VREF Voltage ;
 +----------+------------------+---------------+--------------+
 ; 1        ; 10 / 19 ( 52 % ) ; 3.3V          ; --           ;
-; 2        ; 3 / 23 ( 13 % )  ; 3.3V          ; --           ;
-; 3        ; 5 / 23 ( 21 % )  ; 3.3V          ; --           ;
-; 4        ; 15 / 24 ( 62 % ) ; 3.3V          ; --           ;
+; 2        ; 13 / 23 ( 56 % ) ; 3.3V          ; --           ;
+; 3        ; 4 / 23 ( 17 % )  ; 3.3V          ; --           ;
+; 4        ; 12 / 24 ( 50 % ) ; 3.3V          ; --           ;
 +----------+------------------+---------------+--------------+
 
 
@@ -241,9 +247,9 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; 4        ; 3          ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 5        ;            ; 1        ; VCCIO1                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 6        ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
-; 7        ; 10         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 8        ; 11         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 9        ; 12         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 7        ; 10         ; 1        ; MUXC[1]                ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 8        ; 11         ; 1        ; DATA[4]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 9        ; 12         ; 1        ; DATA[7]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 10       ; 13         ; 1        ; #TDO                   ; output ;              ;         ; --         ;                 ;
 ; 11       ; 14         ; 1        ; #TMS                   ; input  ;              ;         ; --         ;                 ;
 ; 12       ; 15         ; 1        ; #TCK                   ; input  ;              ;         ; --         ;                 ;
@@ -258,15 +264,15 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; 21       ; 23         ; 1        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 22       ; 24         ; 1        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 23       ;            ; 1        ; VCCIO1                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 24       ; 25         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 24       ; 25         ; 1        ; DATA[3]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 25       ; 26         ; 1        ; DATA[1]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 26       ; 27         ; 1        ; DATA[2]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 27       ; 28         ; 1        ; KKS[4]                 ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 28       ; 32         ; 1        ; DATA[6]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 26       ; 27         ; 1        ; MUXC[6]                ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 27       ; 28         ; 1        ; DATA[2]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 28       ; 32         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 29       ;            ; 1        ; VCCIO1                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 30       ; 40         ; 1        ; KKS[3]                 ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 31       ; 41         ; 1        ; KKS[5]                 ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 32       ; 42         ; 1        ; DATA[4]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 30       ; 40         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 31       ; 41         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 32       ; 42         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 33       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 34       ;            ;          ; GNDD_PLL1              ; gnd    ;              ;         ; --         ;                 ;
 ; 35       ;            ;          ; VCCD_PLL1              ; power  ;              ; 1.2V    ; --         ;                 ;
@@ -275,31 +281,31 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; 38       ;            ;          ; GNDA_PLL1              ; gnd    ;              ;         ; --         ;                 ;
 ; 39       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 40       ; 43         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 41       ; 44         ; 4        ; Synchro                ; output ; LVTTL        ;         ; Column I/O ; N               ;
-; 42       ; 45         ; 4        ; Q[3]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 41       ; 44         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 42       ; 45         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 43       ; 46         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 44       ; 47         ; 4        ; Q[2]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
-; 45       ; 48         ; 4        ; Q[6]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 44       ; 47         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 45       ; 48         ; 4        ; Query                  ; input  ; LVTTL        ;         ; Column I/O ; N               ;
 ; 46       ;            ; 4        ; VCCIO4                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 47       ; 49         ; 4        ; Q[1]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
-; 48       ; 50         ; 4        ; Q[7]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 47       ; 49         ; 4        ; MUXC[3]                ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 48       ; 50         ; 4        ; MUXC[5]                ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 49       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 50       ;            ;          ; VCCINT                 ; power  ;              ; 1.2V    ; --         ;                 ;
 ; 51       ; 52         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 52       ; 53         ; 4        ; Over                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 52       ; 53         ; 4        ; Q[6]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 53       ; 57         ; 4        ; Q[4]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 54       ;            ; 4        ; VCCIO4                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 55       ; 58         ; 4        ; Q[5]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 55       ; 58         ; 4        ; Q[3]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 56       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
-; 57       ; 59         ; 4        ; Q[0]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
-; 58       ; 60         ; 4        ; KKS[2]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
-; 59       ; 63         ; 4        ; KKS[1]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
-; 60       ; 64         ; 4        ; DATA[0]                ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 57       ; 59         ; 4        ; Q[1]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 58       ; 60         ; 4        ; Q[7]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 59       ; 63         ; 4        ; KKS[4]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 60       ; 64         ; 4        ; KKS[3]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
 ; 61       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 62       ;            ;          ; VCCINT                 ; power  ;              ; 1.2V    ; --         ;                 ;
-; 63       ; 72         ; 4        ; DATA[5]                ; input  ; LVTTL        ;         ; Column I/O ; N               ;
-; 64       ; 75         ; 4        ; KKS[7]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
-; 65       ; 76         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 63       ; 72         ; 4        ; KKS[1]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 64       ; 75         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 65       ; 76         ; 4        ; DATA[6]                ; input  ; LVTTL        ;         ; Column I/O ; N               ;
 ; 66       ;            ; 4        ; VCCIO4                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 67       ; 79         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 68       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
@@ -322,16 +328,16 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; 85       ; 102        ; 3        ; ^MSEL0                 ;        ;              ;         ; --         ;                 ;
 ; 86       ; 103        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 87       ; 104        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 88       ; 105        ; 3        ; KKS[6]                 ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 89       ; 106        ; 3        ; Query                  ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 90       ; 107        ; 3        ; INIT                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 91       ; 108        ; 3        ; DATA[3]                ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 92       ; 109        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 93       ; 110        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 88       ; 105        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
+; 89       ; 106        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
+; 90       ; 107        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
+; 91       ; 108        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
+; 92       ; 109        ; 3        ; KKS[5]                 ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 93       ; 110        ; 3        ; Synchro                ; output ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 94       ; 111        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 95       ;            ; 3        ; VCCIO3                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 96       ; 112        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 97       ; 113        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 97       ; 113        ; 3        ; KKS[2]                 ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 98       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 99       ; 119        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 100      ; 120        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
@@ -352,31 +358,31 @@ The pin-out file can be found in Z:/Laboratory 14/Video_memory_fixed/Video_memor
 ; 115      ; 130        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 116      ;            ; 2        ; VCCIO2                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 117      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
-; 118      ; 134        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 119      ; 135        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 120      ; 137        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 121      ; 138        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 118      ; 134        ; 2        ; DATA[0]                ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 119      ; 135        ; 2        ; KKS[7]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 120      ; 137        ; 2        ; DATA[5]                ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 121      ; 138        ; 2        ; KKS[0]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
 ; 122      ; 139        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 123      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 124      ;            ;          ; VCCINT                 ; power  ;              ; 1.2V    ; --         ;                 ;
-; 125      ; 144        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 126      ; 145        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 125      ; 144        ; 2        ; Q[0]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 126      ; 145        ; 2        ; KKS[6]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
 ; 127      ;            ; 2        ; VCCIO2                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 128      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
-; 129      ; 148        ; 2        ; KKS[0]                 ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 129      ; 148        ; 2        ; Q[2]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 130      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 131      ;            ;          ; VCCINT                 ; power  ;              ; 1.2V    ; --         ;                 ;
 ; 132      ; 153        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 133      ; 154        ; 2        ; DATA[7]                ; input  ; LVTTL        ;         ; Column I/O ; N               ;
-; 134      ; 155        ; 2        ; GET                    ; output ; LVTTL        ;         ; Column I/O ; N               ;
-; 135      ; 162        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 136      ; 163        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 133      ; 154        ; 2        ; MUXC[0]                ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 134      ; 155        ; 2        ; Q[5]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 135      ; 162        ; 2        ; MUXC[2]                ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 136      ; 163        ; 2        ; MUXC[4]                ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 137      ; 164        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 138      ;            ; 2        ; VCCIO2                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 139      ; 165        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 140      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
-; 141      ; 166        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 142      ; 167        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 141      ; 166        ; 2        ; GET                    ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 142      ; 167        ; 2        ; MUXC[7]                ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 143      ; 168        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 144      ; 169        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 +----------+------------+----------+------------------------+--------+--------------+---------+------------+-----------------+
@@ -423,7 +429,7 @@ Note: User assignments will override these defaults. The user specified values a
 +------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 ; Compilation Hierarchy Node                     ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                              ;
 +------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; |Video_memory_fixed                            ; 26 (4)            ; 6 (0)        ; 48          ; 0            ; 0       ; 0         ; 30   ; 0            ; |Video_memory_fixed                                                                                                                                              ;
+; |Video_memory_fixed                            ; 28 (1)            ; 7 (0)        ; 48          ; 0            ; 0       ; 0         ; 36   ; 0            ; |Video_memory_fixed                                                                                                                                              ;
 ;    |DFFX8:RING|                                ; 5 (0)             ; 3 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|DFFX8:RING                                                                                                                                   ;
 ;       |lpm_ff0:inst1|                          ; 5 (0)             ; 3 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|DFFX8:RING|lpm_ff0:inst1                                                                                                                     ;
 ;          |lpm_ff:lpm_ff_component|             ; 5 (0)             ; 3 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component                                                                                             ;
@@ -431,6 +437,8 @@ Note: User assignments will override these defaults. The user specified values a
 ;                |shift_taps_jqg:auto_generated| ; 5 (0)             ; 3 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated                                      ;
 ;                   |altsyncram_e2v:altsyncram2| ; 0 (0)             ; 0 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2           ;
 ;                   |cntr_mmc:cntr1|             ; 5 (5)             ; 3 (3)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1                       ;
+;    |RS:inst2|                                  ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|RS:inst2                                                                                                                                     ;
+;    |RS:inst|                                   ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|RS:inst                                                                                                                                      ;
 ;    |busmux:MUX|                                ; 8 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|busmux:MUX                                                                                                                                   ;
 ;       |lpm_mux:$00000|                         ; 8 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|busmux:MUX|lpm_mux:$00000                                                                                                                    ;
 ;          |mux_smc:auto_generated|              ; 8 (8)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated                                                                                             ;
@@ -441,9 +449,9 @@ Note: User assignments will override these defaults. The user specified values a
 ;                |comptree:comp|                 ; 5 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp                                        ;
 ;                   |comptree:sub_comptree|      ; 5 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree                  ;
 ;                      |cmpchain:cmp_end|        ; 5 (5)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end ;
-;    |lpm_counter2:CNT|                          ; 4 (0)             ; 3 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_counter2:CNT                                                                                                                             ;
-;       |lpm_counter:lpm_counter_component|      ; 4 (0)             ; 3 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component                                                                                           ;
-;          |cntr_q08:auto_generated|             ; 4 (4)             ; 3 (3)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_q08:auto_generated                                                                   ;
+;    |lpm_counter2:CNT|                          ; 7 (0)             ; 4 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_counter2:CNT                                                                                                                             ;
+;       |lpm_counter:lpm_counter_component|      ; 7 (0)             ; 4 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component                                                                                           ;
+;          |cntr_1b9:auto_generated|             ; 7 (7)             ; 4 (4)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated                                                                   ;
 +------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -460,21 +468,27 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; KKS[4]  ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; KKS[1]  ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; KKS[0]  ; Input    ; 6             ; 6             ; --                    ; --  ;
-; KKS[6]  ; Input    ; 0             ; 0             ; --                    ; --  ;
-; Query   ; Input    ; 0             ; 0             ; --                    ; --  ;
-; INIT    ; Input    ; 0             ; 0             ; --                    ; --  ;
-; CLK     ; Input    ; 0             ; 0             ; --                    ; --  ;
-; DATA[3] ; Input    ; 0             ; 0             ; --                    ; --  ;
+; KKS[6]  ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; DATA[7] ; Input    ; 6             ; 6             ; --                    ; --  ;
-; DATA[2] ; Input    ; 6             ; 6             ; --                    ; --  ;
-; DATA[5] ; Input    ; 6             ; 6             ; --                    ; --  ;
-; DATA[1] ; Input    ; 6             ; 6             ; --                    ; --  ;
-; DATA[4] ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; DATA[6] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; DATA[5] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; DATA[4] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; DATA[3] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; DATA[2] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; DATA[1] ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; DATA[0] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; CLK     ; Input    ; 0             ; 0             ; --                    ; --  ;
+; Query   ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; GET     ; Output   ; --            ; --            ; --                    ; --  ;
 ; Synchro ; Output   ; --            ; --            ; --                    ; --  ;
-; Over    ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[7] ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[6] ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[5] ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[4] ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[3] ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[2] ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[1] ; Output   ; --            ; --            ; --                    ; --  ;
+; MUXC[0] ; Output   ; --            ; --            ; --                    ; --  ;
 ; Q[7]    ; Output   ; --            ; --            ; --                    ; --  ;
 ; Q[6]    ; Output   ; --            ; --            ; --                    ; --  ;
 ; Q[5]    ; Output   ; --            ; --            ; --                    ; --  ;
@@ -492,60 +506,63 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Source Pin / Fanout                                                                                                                                            ; Pad To Core Index ; Setting ;
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+
 ; KKS[7]                                                                                                                                                         ;                   ;         ;
-;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~52 ; 1                 ; 6       ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~92 ; 0                 ; 6       ;
 ; KKS[3]                                                                                                                                                         ;                   ;         ;
-;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~52 ; 0                 ; 6       ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~92 ; 1                 ; 6       ;
 ; KKS[5]                                                                                                                                                         ;                   ;         ;
-;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~53 ; 0                 ; 6       ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~93 ; 0                 ; 6       ;
 ; KKS[2]                                                                                                                                                         ;                   ;         ;
-;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~53 ; 1                 ; 6       ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~93 ; 0                 ; 6       ;
 ; KKS[4]                                                                                                                                                         ;                   ;         ;
-;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~54 ; 1                 ; 6       ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~94 ; 1                 ; 6       ;
 ; KKS[1]                                                                                                                                                         ;                   ;         ;
-;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~54 ; 0                 ; 6       ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~94 ; 1                 ; 6       ;
 ; KKS[0]                                                                                                                                                         ;                   ;         ;
-;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~55 ; 1                 ; 6       ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~95 ; 0                 ; 6       ;
 ; KKS[6]                                                                                                                                                         ;                   ;         ;
-; Query                                                                                                                                                          ;                   ;         ;
-; INIT                                                                                                                                                           ;                   ;         ;
-; CLK                                                                                                                                                            ;                   ;         ;
-; DATA[3]                                                                                                                                                        ;                   ;         ;
+;      - lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~95 ; 0                 ; 6       ;
 ; DATA[7]                                                                                                                                                        ;                   ;         ;
-;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result97w~43                                                                                         ; 0                 ; 6       ;
-; DATA[2]                                                                                                                                                        ;                   ;         ;
-;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result37w~43                                                                                         ; 0                 ; 6       ;
-; DATA[5]                                                                                                                                                        ;                   ;         ;
-;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result73w~43                                                                                         ; 1                 ; 6       ;
-; DATA[1]                                                                                                                                                        ;                   ;         ;
-;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result25w~43                                                                                         ; 0                 ; 6       ;
-; DATA[4]                                                                                                                                                        ;                   ;         ;
-;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result61w~43                                                                                         ; 1                 ; 6       ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result97w~11                                                                                         ; 0                 ; 6       ;
 ; DATA[6]                                                                                                                                                        ;                   ;         ;
-;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result85w~43                                                                                         ; 0                 ; 6       ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result85w~11                                                                                         ; 0                 ; 6       ;
+; DATA[5]                                                                                                                                                        ;                   ;         ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result73w~11                                                                                         ; 0                 ; 6       ;
+; DATA[4]                                                                                                                                                        ;                   ;         ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result61w~11                                                                                         ; 1                 ; 6       ;
+; DATA[3]                                                                                                                                                        ;                   ;         ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result49w~11                                                                                         ; 1                 ; 6       ;
+; DATA[2]                                                                                                                                                        ;                   ;         ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result37w~11                                                                                         ; 1                 ; 6       ;
+; DATA[1]                                                                                                                                                        ;                   ;         ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result25w~11                                                                                         ; 1                 ; 6       ;
 ; DATA[0]                                                                                                                                                        ;                   ;         ;
-;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result11w~43                                                                                         ; 1                 ; 6       ;
+;      - busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result11w~11                                                                                         ; 1                 ; 6       ;
+; CLK                                                                                                                                                            ;                   ;         ;
+; Query                                                                                                                                                          ;                   ;         ;
+;      - RS:inst|inst                                                                                                                                            ; 0                 ; 6       ;
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Control Signals                                                                                                                                                                                                                                                ;
-+------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
-; Name                                                                                                                               ; Location          ; Fan-Out ; Usage        ; Global ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
-+------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
-; CLK                                                                                                                                ; PIN_17            ; 7       ; Clock        ; yes    ; Global clock         ; GCLK2            ; --                        ;
-; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|cout_actual ; LCCOMB_X12_Y3_N22 ; 3       ; Sync. load   ; no     ; --                   ; --               ; --                        ;
-; GORR                                                                                                                               ; LCCOMB_X10_Y3_N0  ; 3       ; Async. clear ; yes    ; Global clock         ; GCLK1            ; --                        ;
-+------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Control Signals                                                                                                                                                                                                                                                                     ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
+; Name                                                                                                                                                    ; Location          ; Fan-Out ; Usage        ; Global ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
+; CLK                                                                                                                                                     ; PIN_17            ; 8       ; Clock        ; yes    ; Global clock         ; GCLK2            ; --                        ;
+; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|cout_actual                      ; LCCOMB_X12_Y7_N22 ; 3       ; Sync. load   ; no     ; --                   ; --               ; --                        ;
+; lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~96 ; LCCOMB_X13_Y8_N16 ; 4       ; Async. clear ; yes    ; Global clock         ; GCLK5            ; --                        ;
+; lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|cout_actual                                                                  ; LCCOMB_X12_Y8_N2  ; 6       ; Sync. load   ; no     ; --                   ; --               ; --                        ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+--------------+--------+----------------------+------------------+---------------------------+
 
 
-+---------------------------------------------------------------------------------------------------------+
-; Global & Other Fast Signals                                                                             ;
-+------+------------------+---------+----------------------+------------------+---------------------------+
-; Name ; Location         ; Fan-Out ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
-+------+------------------+---------+----------------------+------------------+---------------------------+
-; CLK  ; PIN_17           ; 7       ; Global clock         ; GCLK2            ; --                        ;
-; GORR ; LCCOMB_X10_Y3_N0 ; 3       ; Global clock         ; GCLK1            ; --                        ;
-+------+------------------+---------+----------------------+------------------+---------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Global & Other Fast Signals                                                                                                                                                                                                                                 ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+----------------------+------------------+---------------------------+
+; Name                                                                                                                                                    ; Location          ; Fan-Out ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+----------------------+------------------+---------------------------+
+; CLK                                                                                                                                                     ; PIN_17            ; 8       ; Global clock         ; GCLK2            ; --                        ;
+; lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~96 ; LCCOMB_X13_Y8_N16 ; 4       ; Global clock         ; GCLK5            ; --                        ;
++---------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------+----------------------+------------------+---------------------------+
 
 
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -553,12 +570,12 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +---------------------------------------------------------------------------------------------------------------------------------------------------------+---------+
 ; Name                                                                                                                                                    ; Fan-Out ;
 +---------------------------------------------------------------------------------------------------------------------------------------------------------+---------+
-; INIT                                                                                                                                                    ; 10      ;
-; RS1~141                                                                                                                                                 ; 10      ;
+; RS:inst2|inst                                                                                                                                           ; 10      ;
+; ~GND                                                                                                                                                    ; 7       ;
+; lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|cout_actual                                                                  ; 6       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|safe_q[2]                        ; 4       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|safe_q[1]                        ; 4       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|safe_q[0]                        ; 4       ;
-; ~GND                                                                                                                                                    ; 3       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|cout_actual                      ; 3       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[1]               ; 3       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[2]               ; 3       ;
@@ -568,17 +585,29 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[6]               ; 3       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[7]               ; 3       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[0]               ; 3       ;
-; Query                                                                                                                                                   ; 2       ;
-; lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_q08:auto_generated|counter_comb_bita2~8                                                         ; 2       ;
-; lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~56 ; 2       ;
+; RS:inst|inst                                                                                                                                            ; 2       ;
+; lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|safe_q[0]                                                                    ; 2       ;
+; lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|safe_q[1]                                                                    ; 2       ;
+; lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|safe_q[2]                                                                    ; 2       ;
+; lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|safe_q[3]                                                                    ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result11w~11                                                                                         ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result25w~11                                                                                         ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result37w~11                                                                                         ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result49w~11                                                                                         ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result61w~11                                                                                         ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result73w~11                                                                                         ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result85w~11                                                                                         ; 2       ;
+; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result97w~11                                                                                         ; 2       ;
+; lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~96 ; 2       ;
+; Query                                                                                                                                                   ; 1       ;
 ; DATA[0]                                                                                                                                                 ; 1       ;
-; DATA[6]                                                                                                                                                 ; 1       ;
-; DATA[4]                                                                                                                                                 ; 1       ;
 ; DATA[1]                                                                                                                                                 ; 1       ;
-; DATA[5]                                                                                                                                                 ; 1       ;
 ; DATA[2]                                                                                                                                                 ; 1       ;
-; DATA[7]                                                                                                                                                 ; 1       ;
 ; DATA[3]                                                                                                                                                 ; 1       ;
+; DATA[4]                                                                                                                                                 ; 1       ;
+; DATA[5]                                                                                                                                                 ; 1       ;
+; DATA[6]                                                                                                                                                 ; 1       ;
+; DATA[7]                                                                                                                                                 ; 1       ;
 ; KKS[6]                                                                                                                                                  ; 1       ;
 ; KKS[0]                                                                                                                                                  ; 1       ;
 ; KKS[1]                                                                                                                                                  ; 1       ;
@@ -591,18 +620,6 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2~COUT          ; 1       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2               ; 1       ;
 ; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita1~COUT          ; 1       ;
-; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita1               ; 1       ;
-; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita0~COUT          ; 1       ;
-; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita0               ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result11w~43                                                                                         ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result85w~43                                                                                         ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result61w~43                                                                                         ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result25w~43                                                                                         ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result73w~43                                                                                         ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result37w~43                                                                                         ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result97w~43                                                                                         ; 1       ;
-; busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result49w~43                                                                                         ; 1       ;
-; RS1~140                                                                                                                                                 ; 1       ;
 +---------------------------------------------------------------------------------------------------------------------------------------------------------+---------+
 
 
@@ -611,7 +628,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +-----------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+------+---------------------+------+------+------------+
 ; Name                                                                                                                                          ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Port A Input Registers ; Port A Output Registers ; Port B Input Registers ; Port B Output Registers ; Size ; Implementation Bits ; M4Ks ; MIF  ; Location   ;
 +-----------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+------+---------------------+------+------+------------+
-; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 6            ; 8            ; 6            ; 8            ; yes                    ; no                      ; yes                    ; yes                     ; 48   ; 48                  ; 1    ; None ; M4K_X11_Y3 ;
+; DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 6            ; 8            ; 6            ; 8            ; yes                    ; no                      ; yes                    ; yes                     ; 48   ; 48                  ; 1    ; None ; M4K_X11_Y8 ;
 +-----------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+------+---------------------+------+------+------------+
 
 
@@ -620,28 +637,28 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------+-----------------------+
 ; Interconnect Resource Type ; Usage                 ;
 +----------------------------+-----------------------+
-; Block interconnects        ; 60 / 15,666 ( < 1 % ) ;
-; C16 interconnects          ; 5 / 812 ( < 1 % )     ;
-; C4 interconnects           ; 30 / 11,424 ( < 1 % ) ;
-; Direct links               ; 14 / 15,666 ( < 1 % ) ;
+; Block interconnects        ; 69 / 15,666 ( < 1 % ) ;
+; C16 interconnects          ; 6 / 812 ( < 1 % )     ;
+; C4 interconnects           ; 54 / 11,424 ( < 1 % ) ;
+; Direct links               ; 5 / 15,666 ( < 1 % )  ;
 ; Global clocks              ; 2 / 8 ( 25 % )        ;
-; Local interconnects        ; 16 / 4,608 ( < 1 % )  ;
-; R24 interconnects          ; 14 / 652 ( 2 % )      ;
-; R4 interconnects           ; 29 / 13,328 ( < 1 % ) ;
+; Local interconnects        ; 18 / 4,608 ( < 1 % )  ;
+; R24 interconnects          ; 12 / 652 ( 1 % )      ;
+; R4 interconnects           ; 52 / 13,328 ( < 1 % ) ;
 +----------------------------+-----------------------+
 
 
 +--------------------------------------------------------------------------+
 ; LAB Logic Elements                                                       ;
 +--------------------------------------------+-----------------------------+
-; Number of Logic Elements  (Average = 8.67) ; Number of LABs  (Total = 3) ;
+; Number of Logic Elements  (Average = 9.33) ; Number of LABs  (Total = 3) ;
 +--------------------------------------------+-----------------------------+
 ; 1                                          ; 0                           ;
 ; 2                                          ; 0                           ;
 ; 3                                          ; 0                           ;
-; 4                                          ; 1                           ;
+; 4                                          ; 0                           ;
 ; 5                                          ; 0                           ;
-; 6                                          ; 1                           ;
+; 6                                          ; 2                           ;
 ; 7                                          ; 0                           ;
 ; 8                                          ; 0                           ;
 ; 9                                          ; 0                           ;
@@ -668,7 +685,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------------------------------------+
 ; LAB Signals Sourced                                                        ;
 +----------------------------------------------+-----------------------------+
-; Number of Signals Sourced  (Average = 10.67) ; Number of LABs  (Total = 3) ;
+; Number of Signals Sourced  (Average = 11.67) ; Number of LABs  (Total = 3) ;
 +----------------------------------------------+-----------------------------+
 ; 0                                            ; 0                           ;
 ; 1                                            ; 0                           ;
@@ -676,8 +693,8 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; 3                                            ; 0                           ;
 ; 4                                            ; 0                           ;
 ; 5                                            ; 0                           ;
-; 6                                            ; 0                           ;
-; 7                                            ; 1                           ;
+; 6                                            ; 1                           ;
+; 7                                            ; 0                           ;
 ; 8                                            ; 0                           ;
 ; 9                                            ; 1                           ;
 ; 10                                           ; 0                           ;
@@ -686,20 +703,24 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; 13                                           ; 0                           ;
 ; 14                                           ; 0                           ;
 ; 15                                           ; 0                           ;
-; 16                                           ; 1                           ;
+; 16                                           ; 0                           ;
+; 17                                           ; 0                           ;
+; 18                                           ; 0                           ;
+; 19                                           ; 0                           ;
+; 20                                           ; 1                           ;
 +----------------------------------------------+-----------------------------+
 
 
 +-------------------------------------------------------------------------------+
 ; LAB Signals Sourced Out                                                       ;
 +-------------------------------------------------+-----------------------------+
-; Number of Signals Sourced Out  (Average = 5.00) ; Number of LABs  (Total = 3) ;
+; Number of Signals Sourced Out  (Average = 5.67) ; Number of LABs  (Total = 3) ;
 +-------------------------------------------------+-----------------------------+
 ; 0                                               ; 0                           ;
-; 1                                               ; 1                           ;
-; 2                                               ; 0                           ;
-; 3                                               ; 1                           ;
-; 4                                               ; 0                           ;
+; 1                                               ; 0                           ;
+; 2                                               ; 1                           ;
+; 3                                               ; 0                           ;
+; 4                                               ; 1                           ;
 ; 5                                               ; 0                           ;
 ; 6                                               ; 0                           ;
 ; 7                                               ; 0                           ;
@@ -713,11 +734,11 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------------------------------------+
 ; LAB Distinct Inputs                                                        ;
 +----------------------------------------------+-----------------------------+
-; Number of Distinct Inputs  (Average = 10.00) ; Number of LABs  (Total = 3) ;
+; Number of Distinct Inputs  (Average = 13.67) ; Number of LABs  (Total = 3) ;
 +----------------------------------------------+-----------------------------+
 ; 0                                            ; 0                           ;
 ; 1                                            ; 1                           ;
-; 2                                            ; 1                           ;
+; 2                                            ; 0                           ;
 ; 3                                            ; 0                           ;
 ; 4                                            ; 0                           ;
 ; 5                                            ; 0                           ;
@@ -733,16 +754,11 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; 15                                           ; 0                           ;
 ; 16                                           ; 0                           ;
 ; 17                                           ; 0                           ;
-; 18                                           ; 0                           ;
+; 18                                           ; 1                           ;
 ; 19                                           ; 0                           ;
 ; 20                                           ; 0                           ;
 ; 21                                           ; 0                           ;
-; 22                                           ; 0                           ;
-; 23                                           ; 0                           ;
-; 24                                           ; 0                           ;
-; 25                                           ; 0                           ;
-; 26                                           ; 0                           ;
-; 27                                           ; 1                           ;
+; 22                                           ; 1                           ;
 +----------------------------------------------+-----------------------------+
 
 
@@ -752,7 +768,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 Info: *******************************************************************
 Info: Running Quartus II Fitter
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Processing started: Sat Dec 24 10:53:15 2022
+    Info: Processing started: Mon Dec 26 02:50:43 2022
 Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off Video_memory_fixed -c Video_memory_fixed
 Info: Auto device selection -- successful I/O standard check for EP2C5T144C6
 Info: Auto device selection -- successful PCI I/O clamp diode check for EP2C5T144C6
@@ -767,10 +783,17 @@ Info: Timing requirements not specified -- optimizing circuit to achieve the fol
 Info: Device migration not selected. If you intend to use device migration later, you may need to change the pin assignments as they may be incompatible with other devices. 
     Info: Device EP2C8T144C6 is compatible
 Info: Design uses memory blocks. Violating setup or hold times of memory block address registers could cause memory contents to be corrupted. Make sure that all memory block address registers meet the setup and hold time requirements
-Info: No exact pin location assignment(s) for 30 pins of 30 total pins
+Info: No exact pin location assignment(s) for 36 pins of 36 total pins
     Info: Pin GET not assigned to an exact location on the device
     Info: Pin Synchro not assigned to an exact location on the device
-    Info: Pin Over not assigned to an exact location on the device
+    Info: Pin MUXC[7] not assigned to an exact location on the device
+    Info: Pin MUXC[6] not assigned to an exact location on the device
+    Info: Pin MUXC[5] not assigned to an exact location on the device
+    Info: Pin MUXC[4] not assigned to an exact location on the device
+    Info: Pin MUXC[3] not assigned to an exact location on the device
+    Info: Pin MUXC[2] not assigned to an exact location on the device
+    Info: Pin MUXC[1] not assigned to an exact location on the device
+    Info: Pin MUXC[0] not assigned to an exact location on the device
     Info: Pin Q[7] not assigned to an exact location on the device
     Info: Pin Q[6] not assigned to an exact location on the device
     Info: Pin Q[5] not assigned to an exact location on the device
@@ -787,21 +810,23 @@ Info: No exact pin location assignment(s) for 30 pins of 30 total pins
     Info: Pin KKS[1] not assigned to an exact location on the device
     Info: Pin KKS[0] not assigned to an exact location on the device
     Info: Pin KKS[6] not assigned to an exact location on the device
-    Info: Pin Query not assigned to an exact location on the device
-    Info: Pin INIT not assigned to an exact location on the device
-    Info: Pin CLK not assigned to an exact location on the device
-    Info: Pin DATA[3] not assigned to an exact location on the device
     Info: Pin DATA[7] not assigned to an exact location on the device
-    Info: Pin DATA[2] not assigned to an exact location on the device
-    Info: Pin DATA[5] not assigned to an exact location on the device
-    Info: Pin DATA[1] not assigned to an exact location on the device
-    Info: Pin DATA[4] not assigned to an exact location on the device
     Info: Pin DATA[6] not assigned to an exact location on the device
+    Info: Pin DATA[5] not assigned to an exact location on the device
+    Info: Pin DATA[4] not assigned to an exact location on the device
+    Info: Pin DATA[3] not assigned to an exact location on the device
+    Info: Pin DATA[2] not assigned to an exact location on the device
+    Info: Pin DATA[1] not assigned to an exact location on the device
     Info: Pin DATA[0] not assigned to an exact location on the device
+    Info: Pin CLK not assigned to an exact location on the device
+    Info: Pin Query not assigned to an exact location on the device
 Info: Automatically promoted node CLK (placed in PIN 17 (CLK0, LVDSCLK0p, Input))
     Info: Automatically promoted destinations to use location or clock signal Global Clock CLKCTRL_G2
-Info: Automatically promoted node GORR 
+Info: Automatically promoted node lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~96 
     Info: Automatically promoted destinations to use location or clock signal Global Clock
+    Info: The following destination nodes may be non-global or may not use global or regional clocks
+        Info: Destination node Synchro
+        Info: Destination node RS:inst2|inst
 Info: Starting register packing
 Info: Performing register packing on registers with non-logic cell location assignments
 Info: Completed register packing on registers with non-logic cell location assignments
@@ -811,7 +836,7 @@ Info: Moving registers into I/O cells, Multiplier Blocks, and RAM blocks to impr
 Info: Finished moving registers into I/O cells, Multiplier Blocks, and RAM blocks
 Info: Finished register packing
 Info: Statistics of I/O pins that need to be placed that use the same VCCIO and VREF, before I/O pin placement
-    Info: Number of I/O pins in group: 29 (unused VREF, 3.30 VCCIO, 18 input, 11 output, 0 bidirectional)
+    Info: Number of I/O pins in group: 35 (unused VREF, 3.30 VCCIO, 17 input, 18 output, 0 bidirectional)
         Info: I/O standards used: LVTTL.
 Info: I/O bank details before I/O pin placement
     Info: Statistics of I/O banks
@@ -824,25 +849,36 @@ Info: Fitter is using Normal packing mode for logic elements with Auto setting f
 Info: Fitter placement preparation operations ending: elapsed time is 00:00:00
 Info: Fitter placement operations beginning
 Info: Fitter placement was successful
-Info: Estimated most critical path is memory to memory delay of 3.210 ns
-    Info: 1: + IC(0.000 ns) + CELL(0.088 ns) = 0.088 ns; Loc. = M4K_X11_Y3; Fanout = 3; MEM Node = 'DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[4]'
-    Info: 2: + IC(0.291 ns) + CELL(0.447 ns) = 0.826 ns; Loc. = LAB_X10_Y3; Fanout = 1; COMB Node = 'lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~52'
-    Info: 3: + IC(0.125 ns) + CELL(0.447 ns) = 1.398 ns; Loc. = LAB_X10_Y3; Fanout = 3; COMB Node = 'lpm_compare0:CMP|lpm_compare:lpm_compare_component|comptree:comparator|cmpchain:cmp_end|comptree:comp|comptree:sub_comptree|cmpchain:cmp_end|aeb_out~56'
-    Info: 4: + IC(0.292 ns) + CELL(0.280 ns) = 1.970 ns; Loc. = LAB_X10_Y3; Fanout = 10; COMB Node = 'RS1~141'
-    Info: 5: + IC(0.292 ns) + CELL(0.280 ns) = 2.542 ns; Loc. = LAB_X10_Y3; Fanout = 1; COMB Node = 'busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result49w~43'
-    Info: 6: + IC(0.562 ns) + CELL(0.106 ns) = 3.210 ns; Loc. = M4K_X11_Y3; Fanout = 1; MEM Node = 'DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a4~porta_datain_reg0'
-    Info: Total cell delay = 1.648 ns ( 51.34 % )
-    Info: Total interconnect delay = 1.562 ns ( 48.66 % )
+Info: Estimated most critical path is register to memory delay of 4.013 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LAB_X12_Y8; Fanout = 3; REG Node = 'lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|safe_q[0]'
+    Info: 2: + IC(0.458 ns) + CELL(0.417 ns) = 0.875 ns; Loc. = LAB_X12_Y8; Fanout = 2; COMB Node = 'lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|counter_comb_bita0~COUT'
+    Info: 3: + IC(0.000 ns) + CELL(0.112 ns) = 0.987 ns; Loc. = LAB_X12_Y8; Fanout = 2; COMB Node = 'lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|counter_comb_bita1~COUT'
+    Info: 4: + IC(0.000 ns) + CELL(0.112 ns) = 1.099 ns; Loc. = LAB_X12_Y8; Fanout = 2; COMB Node = 'lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|counter_comb_bita2~COUT'
+    Info: 5: + IC(0.000 ns) + CELL(0.112 ns) = 1.211 ns; Loc. = LAB_X12_Y8; Fanout = 1; COMB Node = 'lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|counter_comb_bita3~COUT'
+    Info: 6: + IC(0.000 ns) + CELL(0.418 ns) = 1.629 ns; Loc. = LAB_X12_Y8; Fanout = 1; COMB Node = 'lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|counter_comb_bita3~9'
+    Info: 7: + IC(0.125 ns) + CELL(0.447 ns) = 2.201 ns; Loc. = LAB_X12_Y8; Fanout = 8; COMB Node = 'lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated|cout_actual'
+    Info: 8: + IC(0.125 ns) + CELL(0.447 ns) = 2.773 ns; Loc. = LAB_X12_Y8; Fanout = 10; COMB Node = 'RS:inst2|inst'
+    Info: 9: + IC(0.419 ns) + CELL(0.153 ns) = 3.345 ns; Loc. = LAB_X12_Y8; Fanout = 2; COMB Node = 'busmux:MUX|lpm_mux:$00000|mux_smc:auto_generated|w_result49w~11'
+    Info: 10: + IC(0.562 ns) + CELL(0.106 ns) = 4.013 ns; Loc. = M4K_X11_Y8; Fanout = 1; MEM Node = 'DFFX8:RING|lpm_ff0:inst1|lpm_ff:lpm_ff_component|altshift_taps:dffs_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a4~porta_datain_reg0'
+    Info: Total cell delay = 2.324 ns ( 57.91 % )
+    Info: Total interconnect delay = 1.689 ns ( 42.09 % )
 Info: Fitter placement operations ending: elapsed time is 00:00:00
 Info: Fitter routing operations beginning
 Info: Average interconnect usage is 0% of the available device resources. Peak interconnect usage is 0%.
 Info: Fitter routing operations ending: elapsed time is 00:00:00
 Info: Started post-fitting delay annotation
 Warning: Timing characteristics of device EP2C5T144C6 are preliminary
-Warning: Found 11 output pins without output pin load capacitance assignment
+Warning: Found 18 output pins without output pin load capacitance assignment
     Warning: Pin "GET" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
     Warning: Pin "Synchro" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
-    Warning: Pin "Over" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[7]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
+    Warning: Pin "MUXC[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
     Warning: Pin "Q[7]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
     Warning: Pin "Q[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
     Warning: Pin "Q[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
@@ -852,8 +888,8 @@ Warning: Found 11 output pins without output pin load capacitance assignment
     Warning: Pin "Q[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
     Warning: Pin "Q[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
 Info: Delay annotation completed successfully
-Info: Quartus II Fitter was successful. 0 errors, 13 warnings
-    Info: Processing ended: Sat Dec 24 10:53:17 2022
+Info: Quartus II Fitter was successful. 0 errors, 20 warnings
+    Info: Processing ended: Mon Dec 26 02:50:45 2022
     Info: Elapsed time: 00:00:02
 
 

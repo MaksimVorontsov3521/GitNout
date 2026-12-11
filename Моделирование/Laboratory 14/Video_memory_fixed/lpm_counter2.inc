@@ -20,6 +20,6 @@ FUNCTION lpm_counter2
 )
 
 RETURNS (
-	q[2..0],
+	q[3..0],
 	cout
 );

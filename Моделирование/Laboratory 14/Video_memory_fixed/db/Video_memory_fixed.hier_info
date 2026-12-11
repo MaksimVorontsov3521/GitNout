@@ -1,10 +1,7 @@
 |Video_memory_fixed
-GET <= RS1.DB_MAX_OUTPUT_PORT_TYPE
-CLK => DFFX8:RING.CLK
+GET <= sel.DB_MAX_OUTPUT_PORT_TYPE
 CLK => lpm_counter2:CNT.clock
-INIT => GSEL.IN1
-INIT => GORR.IN1
-INIT => GR2.IN1
+CLK => DFFX8:RING.CLK
 DATA[0] => BUSMUX:MUX.datab[0]
 DATA[1] => BUSMUX:MUX.datab[1]
 DATA[2] => BUSMUX:MUX.datab[2]
@@ -21,10 +18,8 @@ KKS[4] => lpm_compare0:CMP.datab[4]
 KKS[5] => lpm_compare0:CMP.datab[5]
 KKS[6] => lpm_compare0:CMP.datab[6]
 KKS[7] => lpm_compare0:CMP.datab[7]
-Query => GORR.IN0
-Query => GNAND.IN1
+Query => RS:inst.S
 Synchro <= lpm_compare0:CMP.aeb
-Over <= lpm_counter2:CNT.cout
 Q[0] <= DFFX8:RING.OUT[0]
 Q[1] <= DFFX8:RING.OUT[1]
 Q[2] <= DFFX8:RING.OUT[2]
@@ -33,6 +28,80 @@ Q[4] <= DFFX8:RING.OUT[4]
 Q[5] <= DFFX8:RING.OUT[5]
 Q[6] <= DFFX8:RING.OUT[6]
 Q[7] <= DFFX8:RING.OUT[7]
+
+
+|Video_memory_fixed|RS:inst2
+Q <= inst.DB_MAX_OUTPUT_PORT_TYPE
+S => inst2.IN0
+R => inst.IN1
+NQ <= inst2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Video_memory_fixed|lpm_counter2:CNT
+clock => lpm_counter:lpm_counter_component.clock
+aclr => lpm_counter:lpm_counter_component.aclr
+q[0] <= lpm_counter:lpm_counter_component.q[0]
+q[1] <= lpm_counter:lpm_counter_component.q[1]
+q[2] <= lpm_counter:lpm_counter_component.q[2]
+q[3] <= lpm_counter:lpm_counter_component.q[3]
+cout <= lpm_counter:lpm_counter_component.cout
+
+
+|Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component
+clock => cntr_1b9:auto_generated.clock
+clk_en => ~NO_FANOUT~
+cnt_en => ~NO_FANOUT~
+updown => ~NO_FANOUT~
+aclr => cntr_1b9:auto_generated.aclr
+aset => ~NO_FANOUT~
+aconst => ~NO_FANOUT~
+aload => ~NO_FANOUT~
+sclr => ~NO_FANOUT~
+sset => ~NO_FANOUT~
+sconst => ~NO_FANOUT~
+sload => ~NO_FANOUT~
+data[0] => ~NO_FANOUT~
+data[1] => ~NO_FANOUT~
+data[2] => ~NO_FANOUT~
+data[3] => ~NO_FANOUT~
+cin => ~NO_FANOUT~
+q[0] <= cntr_1b9:auto_generated.q[0]
+q[1] <= cntr_1b9:auto_generated.q[1]
+q[2] <= cntr_1b9:auto_generated.q[2]
+q[3] <= cntr_1b9:auto_generated.q[3]
+cout <= cntr_1b9:auto_generated.cout
+eq[0] <= <GND>
+eq[1] <= <GND>
+eq[2] <= <GND>
+eq[3] <= <GND>
+eq[4] <= <GND>
+eq[5] <= <GND>
+eq[6] <= <GND>
+eq[7] <= <GND>
+eq[8] <= <GND>
+eq[9] <= <GND>
+eq[10] <= <GND>
+eq[11] <= <GND>
+eq[12] <= <GND>
+eq[13] <= <GND>
+eq[14] <= <GND>
+eq[15] <= <GND>
+
+
+|Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_1b9:auto_generated
+aclr => counter_reg_bit1a[3].ACLR
+aclr => counter_reg_bit1a[2].ACLR
+aclr => counter_reg_bit1a[1].ACLR
+aclr => counter_reg_bit1a[0].ACLR
+clock => counter_reg_bit1a[3].CLK
+clock => counter_reg_bit1a[2].CLK
+clock => counter_reg_bit1a[1].CLK
+clock => counter_reg_bit1a[0].CLK
+cout <= cout_actual.DB_MAX_OUTPUT_PORT_TYPE
+q[0] <= counter_reg_bit1a[0].REGOUT
+q[1] <= counter_reg_bit1a[1].REGOUT
+q[2] <= counter_reg_bit1a[2].REGOUT
+q[3] <= counter_reg_bit1a[3].REGOUT
 
 
 |Video_memory_fixed|lpm_compare0:CMP
@@ -808,64 +877,10 @@ result[6] <= w_result85w.DB_MAX_OUTPUT_PORT_TYPE
 result[7] <= w_result97w.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|Video_memory_fixed|lpm_counter2:CNT
-clock => lpm_counter:lpm_counter_component.clock
-aclr => lpm_counter:lpm_counter_component.aclr
-q[0] <= lpm_counter:lpm_counter_component.q[0]
-q[1] <= lpm_counter:lpm_counter_component.q[1]
-q[2] <= lpm_counter:lpm_counter_component.q[2]
-cout <= lpm_counter:lpm_counter_component.cout
-
-
-|Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component
-clock => cntr_q08:auto_generated.clock
-clk_en => ~NO_FANOUT~
-cnt_en => ~NO_FANOUT~
-updown => ~NO_FANOUT~
-aclr => cntr_q08:auto_generated.aclr
-aset => ~NO_FANOUT~
-aconst => ~NO_FANOUT~
-aload => ~NO_FANOUT~
-sclr => ~NO_FANOUT~
-sset => ~NO_FANOUT~
-sconst => ~NO_FANOUT~
-sload => ~NO_FANOUT~
-data[0] => ~NO_FANOUT~
-data[1] => ~NO_FANOUT~
-data[2] => ~NO_FANOUT~
-cin => ~NO_FANOUT~
-q[0] <= cntr_q08:auto_generated.q[0]
-q[1] <= cntr_q08:auto_generated.q[1]
-q[2] <= cntr_q08:auto_generated.q[2]
-cout <= cntr_q08:auto_generated.cout
-eq[0] <= <GND>
-eq[1] <= <GND>
-eq[2] <= <GND>
-eq[3] <= <GND>
-eq[4] <= <GND>
-eq[5] <= <GND>
-eq[6] <= <GND>
-eq[7] <= <GND>
-eq[8] <= <GND>
-eq[9] <= <GND>
-eq[10] <= <GND>
-eq[11] <= <GND>
-eq[12] <= <GND>
-eq[13] <= <GND>
-eq[14] <= <GND>
-eq[15] <= <GND>
-
-
-|Video_memory_fixed|lpm_counter2:CNT|lpm_counter:lpm_counter_component|cntr_q08:auto_generated
-aclr => counter_reg_bit1a[2].ACLR
-aclr => counter_reg_bit1a[1].ACLR
-aclr => counter_reg_bit1a[0].ACLR
-clock => counter_reg_bit1a[2].CLK
-clock => counter_reg_bit1a[1].CLK
-clock => counter_reg_bit1a[0].CLK
-cout <= cout_actual.DB_MAX_OUTPUT_PORT_TYPE
-q[0] <= counter_reg_bit1a[0].REGOUT
-q[1] <= counter_reg_bit1a[1].REGOUT
-q[2] <= counter_reg_bit1a[2].REGOUT
+|Video_memory_fixed|RS:inst
+Q <= inst.DB_MAX_OUTPUT_PORT_TYPE
+S => inst2.IN0
+R => inst.IN1
+NQ <= inst2.DB_MAX_OUTPUT_PORT_TYPE
 
 

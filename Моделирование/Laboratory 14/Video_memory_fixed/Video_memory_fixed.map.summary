@@ -1,12 +1,12 @@
-Flow Status : Successful - Sat Dec 24 10:53:14 2022
+Flow Status : Successful - Mon Dec 26 02:50:43 2022
 Quartus II Version : 5.0 Build 148 04/26/2005 SJ Full Version
 Revision Name : Video_memory_fixed
 Top-level Entity Name : Video_memory_fixed
 Family : Cyclone II
 Met timing requirements : N/A
-Total combinational functions : 26
-Total registers : 6
-Total pins : 30
+Total combinational functions : 28
+Total registers : 7
+Total pins : 36
 Total virtual pins : 0
 Total memory bits : 48
 Embedded Multiplier 9-bit elements : 0
