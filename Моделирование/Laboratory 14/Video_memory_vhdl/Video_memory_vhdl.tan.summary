@@ -1,0 +1,66 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 7.628 ns
+From           : KKS[0]
+To             : altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a0~porta_datain_reg6
+From Clock     : 
+To Clock       : CLK
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 8.840 ns
+From           : altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[5]
+To             : GET
+From Clock     : CLK
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 11.876 ns
+From           : KKS[0]
+To             : GET
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : -0.410 ns
+From           : DATA[1]
+To             : altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a0~porta_datain_reg1
+From Clock     : 
+To Clock       : CLK
+Failed Paths   : 0
+
+Type           : Clock Setup: 'CLK'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 217.77 MHz ( period = 4.592 ns )
+From           : altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[5]
+To             : altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ram_block3a0~porta_datain_reg6
+From Clock     : CLK
+To Clock       : CLK
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+

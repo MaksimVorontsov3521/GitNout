@@ -1,0 +1,498 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--D1_q_b[0] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[0]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[0]_PORT_A_data_in = A1L13;
+D1_q_b[0]_PORT_A_data_in_reg = DFFE(D1_q_b[0]_PORT_A_data_in, D1_q_b[0]_clock_0, , , );
+D1_q_b[0]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[0]_PORT_A_address_reg = DFFE(D1_q_b[0]_PORT_A_address, D1_q_b[0]_clock_0, , , );
+D1_q_b[0]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[0]_PORT_B_address_reg = DFFE(D1_q_b[0]_PORT_B_address, D1_q_b[0]_clock_0, , , );
+D1_q_b[0]_PORT_A_write_enable = VCC;
+D1_q_b[0]_PORT_A_write_enable_reg = DFFE(D1_q_b[0]_PORT_A_write_enable, D1_q_b[0]_clock_0, , , );
+D1_q_b[0]_PORT_B_read_enable = VCC;
+D1_q_b[0]_PORT_B_read_enable_reg = DFFE(D1_q_b[0]_PORT_B_read_enable, D1_q_b[0]_clock_0, , , );
+D1_q_b[0]_clock_0 = CLK;
+D1_q_b[0]_PORT_B_data_out = MEMORY(D1_q_b[0]_PORT_A_data_in_reg, , D1_q_b[0]_PORT_A_address_reg, D1_q_b[0]_PORT_B_address_reg, D1_q_b[0]_PORT_A_write_enable_reg, D1_q_b[0]_PORT_B_read_enable_reg, , , D1_q_b[0]_clock_0, , , , , );
+D1_q_b[0]_PORT_B_data_out_reg = DFFE(D1_q_b[0]_PORT_B_data_out, D1_q_b[0]_clock_0, , , );
+D1_q_b[0] = D1_q_b[0]_PORT_B_data_out_reg[0];
+
+
+--D1_q_b[1] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[1]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[1]_PORT_A_data_in = A1L23;
+D1_q_b[1]_PORT_A_data_in_reg = DFFE(D1_q_b[1]_PORT_A_data_in, D1_q_b[1]_clock_0, , , );
+D1_q_b[1]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[1]_PORT_A_address_reg = DFFE(D1_q_b[1]_PORT_A_address, D1_q_b[1]_clock_0, , , );
+D1_q_b[1]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[1]_PORT_B_address_reg = DFFE(D1_q_b[1]_PORT_B_address, D1_q_b[1]_clock_0, , , );
+D1_q_b[1]_PORT_A_write_enable = VCC;
+D1_q_b[1]_PORT_A_write_enable_reg = DFFE(D1_q_b[1]_PORT_A_write_enable, D1_q_b[1]_clock_0, , , );
+D1_q_b[1]_PORT_B_read_enable = VCC;
+D1_q_b[1]_PORT_B_read_enable_reg = DFFE(D1_q_b[1]_PORT_B_read_enable, D1_q_b[1]_clock_0, , , );
+D1_q_b[1]_clock_0 = CLK;
+D1_q_b[1]_PORT_B_data_out = MEMORY(D1_q_b[1]_PORT_A_data_in_reg, , D1_q_b[1]_PORT_A_address_reg, D1_q_b[1]_PORT_B_address_reg, D1_q_b[1]_PORT_A_write_enable_reg, D1_q_b[1]_PORT_B_read_enable_reg, , , D1_q_b[1]_clock_0, , , , , );
+D1_q_b[1]_PORT_B_data_out_reg = DFFE(D1_q_b[1]_PORT_B_data_out, D1_q_b[1]_clock_0, , , );
+D1_q_b[1] = D1_q_b[1]_PORT_B_data_out_reg[0];
+
+
+--D1_q_b[2] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[2]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[2]_PORT_A_data_in = A1L33;
+D1_q_b[2]_PORT_A_data_in_reg = DFFE(D1_q_b[2]_PORT_A_data_in, D1_q_b[2]_clock_0, , , );
+D1_q_b[2]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[2]_PORT_A_address_reg = DFFE(D1_q_b[2]_PORT_A_address, D1_q_b[2]_clock_0, , , );
+D1_q_b[2]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[2]_PORT_B_address_reg = DFFE(D1_q_b[2]_PORT_B_address, D1_q_b[2]_clock_0, , , );
+D1_q_b[2]_PORT_A_write_enable = VCC;
+D1_q_b[2]_PORT_A_write_enable_reg = DFFE(D1_q_b[2]_PORT_A_write_enable, D1_q_b[2]_clock_0, , , );
+D1_q_b[2]_PORT_B_read_enable = VCC;
+D1_q_b[2]_PORT_B_read_enable_reg = DFFE(D1_q_b[2]_PORT_B_read_enable, D1_q_b[2]_clock_0, , , );
+D1_q_b[2]_clock_0 = CLK;
+D1_q_b[2]_PORT_B_data_out = MEMORY(D1_q_b[2]_PORT_A_data_in_reg, , D1_q_b[2]_PORT_A_address_reg, D1_q_b[2]_PORT_B_address_reg, D1_q_b[2]_PORT_A_write_enable_reg, D1_q_b[2]_PORT_B_read_enable_reg, , , D1_q_b[2]_clock_0, , , , , );
+D1_q_b[2]_PORT_B_data_out_reg = DFFE(D1_q_b[2]_PORT_B_data_out, D1_q_b[2]_clock_0, , , );
+D1_q_b[2] = D1_q_b[2]_PORT_B_data_out_reg[0];
+
+
+--D1_q_b[3] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[3]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[3]_PORT_A_data_in = A1L43;
+D1_q_b[3]_PORT_A_data_in_reg = DFFE(D1_q_b[3]_PORT_A_data_in, D1_q_b[3]_clock_0, , , );
+D1_q_b[3]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[3]_PORT_A_address_reg = DFFE(D1_q_b[3]_PORT_A_address, D1_q_b[3]_clock_0, , , );
+D1_q_b[3]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[3]_PORT_B_address_reg = DFFE(D1_q_b[3]_PORT_B_address, D1_q_b[3]_clock_0, , , );
+D1_q_b[3]_PORT_A_write_enable = VCC;
+D1_q_b[3]_PORT_A_write_enable_reg = DFFE(D1_q_b[3]_PORT_A_write_enable, D1_q_b[3]_clock_0, , , );
+D1_q_b[3]_PORT_B_read_enable = VCC;
+D1_q_b[3]_PORT_B_read_enable_reg = DFFE(D1_q_b[3]_PORT_B_read_enable, D1_q_b[3]_clock_0, , , );
+D1_q_b[3]_clock_0 = CLK;
+D1_q_b[3]_PORT_B_data_out = MEMORY(D1_q_b[3]_PORT_A_data_in_reg, , D1_q_b[3]_PORT_A_address_reg, D1_q_b[3]_PORT_B_address_reg, D1_q_b[3]_PORT_A_write_enable_reg, D1_q_b[3]_PORT_B_read_enable_reg, , , D1_q_b[3]_clock_0, , , , , );
+D1_q_b[3]_PORT_B_data_out_reg = DFFE(D1_q_b[3]_PORT_B_data_out, D1_q_b[3]_clock_0, , , );
+D1_q_b[3] = D1_q_b[3]_PORT_B_data_out_reg[0];
+
+
+--D1_q_b[4] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[4]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[4]_PORT_A_data_in = A1L53;
+D1_q_b[4]_PORT_A_data_in_reg = DFFE(D1_q_b[4]_PORT_A_data_in, D1_q_b[4]_clock_0, , , );
+D1_q_b[4]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[4]_PORT_A_address_reg = DFFE(D1_q_b[4]_PORT_A_address, D1_q_b[4]_clock_0, , , );
+D1_q_b[4]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[4]_PORT_B_address_reg = DFFE(D1_q_b[4]_PORT_B_address, D1_q_b[4]_clock_0, , , );
+D1_q_b[4]_PORT_A_write_enable = VCC;
+D1_q_b[4]_PORT_A_write_enable_reg = DFFE(D1_q_b[4]_PORT_A_write_enable, D1_q_b[4]_clock_0, , , );
+D1_q_b[4]_PORT_B_read_enable = VCC;
+D1_q_b[4]_PORT_B_read_enable_reg = DFFE(D1_q_b[4]_PORT_B_read_enable, D1_q_b[4]_clock_0, , , );
+D1_q_b[4]_clock_0 = CLK;
+D1_q_b[4]_PORT_B_data_out = MEMORY(D1_q_b[4]_PORT_A_data_in_reg, , D1_q_b[4]_PORT_A_address_reg, D1_q_b[4]_PORT_B_address_reg, D1_q_b[4]_PORT_A_write_enable_reg, D1_q_b[4]_PORT_B_read_enable_reg, , , D1_q_b[4]_clock_0, , , , , );
+D1_q_b[4]_PORT_B_data_out_reg = DFFE(D1_q_b[4]_PORT_B_data_out, D1_q_b[4]_clock_0, , , );
+D1_q_b[4] = D1_q_b[4]_PORT_B_data_out_reg[0];
+
+
+--D1_q_b[5] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[5]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[5]_PORT_A_data_in = A1L63;
+D1_q_b[5]_PORT_A_data_in_reg = DFFE(D1_q_b[5]_PORT_A_data_in, D1_q_b[5]_clock_0, , , );
+D1_q_b[5]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[5]_PORT_A_address_reg = DFFE(D1_q_b[5]_PORT_A_address, D1_q_b[5]_clock_0, , , );
+D1_q_b[5]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[5]_PORT_B_address_reg = DFFE(D1_q_b[5]_PORT_B_address, D1_q_b[5]_clock_0, , , );
+D1_q_b[5]_PORT_A_write_enable = VCC;
+D1_q_b[5]_PORT_A_write_enable_reg = DFFE(D1_q_b[5]_PORT_A_write_enable, D1_q_b[5]_clock_0, , , );
+D1_q_b[5]_PORT_B_read_enable = VCC;
+D1_q_b[5]_PORT_B_read_enable_reg = DFFE(D1_q_b[5]_PORT_B_read_enable, D1_q_b[5]_clock_0, , , );
+D1_q_b[5]_clock_0 = CLK;
+D1_q_b[5]_PORT_B_data_out = MEMORY(D1_q_b[5]_PORT_A_data_in_reg, , D1_q_b[5]_PORT_A_address_reg, D1_q_b[5]_PORT_B_address_reg, D1_q_b[5]_PORT_A_write_enable_reg, D1_q_b[5]_PORT_B_read_enable_reg, , , D1_q_b[5]_clock_0, , , , , );
+D1_q_b[5]_PORT_B_data_out_reg = DFFE(D1_q_b[5]_PORT_B_data_out, D1_q_b[5]_clock_0, , , );
+D1_q_b[5] = D1_q_b[5]_PORT_B_data_out_reg[0];
+
+
+--D1_q_b[6] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[6]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[6]_PORT_A_data_in = A1L73;
+D1_q_b[6]_PORT_A_data_in_reg = DFFE(D1_q_b[6]_PORT_A_data_in, D1_q_b[6]_clock_0, , , );
+D1_q_b[6]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[6]_PORT_A_address_reg = DFFE(D1_q_b[6]_PORT_A_address, D1_q_b[6]_clock_0, , , );
+D1_q_b[6]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[6]_PORT_B_address_reg = DFFE(D1_q_b[6]_PORT_B_address, D1_q_b[6]_clock_0, , , );
+D1_q_b[6]_PORT_A_write_enable = VCC;
+D1_q_b[6]_PORT_A_write_enable_reg = DFFE(D1_q_b[6]_PORT_A_write_enable, D1_q_b[6]_clock_0, , , );
+D1_q_b[6]_PORT_B_read_enable = VCC;
+D1_q_b[6]_PORT_B_read_enable_reg = DFFE(D1_q_b[6]_PORT_B_read_enable, D1_q_b[6]_clock_0, , , );
+D1_q_b[6]_clock_0 = CLK;
+D1_q_b[6]_PORT_B_data_out = MEMORY(D1_q_b[6]_PORT_A_data_in_reg, , D1_q_b[6]_PORT_A_address_reg, D1_q_b[6]_PORT_B_address_reg, D1_q_b[6]_PORT_A_write_enable_reg, D1_q_b[6]_PORT_B_read_enable_reg, , , D1_q_b[6]_clock_0, , , , , );
+D1_q_b[6]_PORT_B_data_out_reg = DFFE(D1_q_b[6]_PORT_B_data_out, D1_q_b[6]_clock_0, , , );
+D1_q_b[6] = D1_q_b[6]_PORT_B_data_out_reg[0];
+
+
+--D1_q_b[7] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|q_b[7]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 8, Port B Logical Depth: 6, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+D1_q_b[7]_PORT_A_data_in = A1L83;
+D1_q_b[7]_PORT_A_data_in_reg = DFFE(D1_q_b[7]_PORT_A_data_in, D1_q_b[7]_clock_0, , , );
+D1_q_b[7]_PORT_A_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[7]_PORT_A_address_reg = DFFE(D1_q_b[7]_PORT_A_address, D1_q_b[7]_clock_0, , , );
+D1_q_b[7]_PORT_B_address = BUS(E1_safe_q[0], E1_safe_q[1], E1_safe_q[2]);
+D1_q_b[7]_PORT_B_address_reg = DFFE(D1_q_b[7]_PORT_B_address, D1_q_b[7]_clock_0, , , );
+D1_q_b[7]_PORT_A_write_enable = VCC;
+D1_q_b[7]_PORT_A_write_enable_reg = DFFE(D1_q_b[7]_PORT_A_write_enable, D1_q_b[7]_clock_0, , , );
+D1_q_b[7]_PORT_B_read_enable = VCC;
+D1_q_b[7]_PORT_B_read_enable_reg = DFFE(D1_q_b[7]_PORT_B_read_enable, D1_q_b[7]_clock_0, , , );
+D1_q_b[7]_clock_0 = CLK;
+D1_q_b[7]_PORT_B_data_out = MEMORY(D1_q_b[7]_PORT_A_data_in_reg, , D1_q_b[7]_PORT_A_address_reg, D1_q_b[7]_PORT_B_address_reg, D1_q_b[7]_PORT_A_write_enable_reg, D1_q_b[7]_PORT_B_read_enable_reg, , , D1_q_b[7]_clock_0, , , , , );
+D1_q_b[7]_PORT_B_data_out_reg = DFFE(D1_q_b[7]_PORT_B_data_out, D1_q_b[7]_clock_0, , , );
+D1_q_b[7] = D1_q_b[7]_PORT_B_data_out_reg[0];
+
+
+--A1L15 is reduce_nor~53
+A1L15 = D1_q_b[1] & (D1_q_b[7] $ KKS[7] # !KKS[1]) # !D1_q_b[1] & (KKS[1] # D1_q_b[7] $ KKS[7]);
+
+
+--A1L25 is reduce_nor~54
+A1L25 = D1_q_b[0] & (D1_q_b[5] $ KKS[5] # !KKS[0]) # !D1_q_b[0] & (KKS[0] # D1_q_b[5] $ KKS[5]);
+
+
+--A1L35 is reduce_nor~55
+A1L35 = D1_q_b[3] & (D1_q_b[4] $ KKS[4] # !KKS[3]) # !D1_q_b[3] & (KKS[3] # D1_q_b[4] $ KKS[4]);
+
+
+--A1L45 is reduce_nor~56
+A1L45 = D1_q_b[2] & (D1_q_b[6] $ KKS[6] # !KKS[2]) # !D1_q_b[2] & (KKS[2] # D1_q_b[6] $ KKS[6]);
+
+
+--A1L55 is reduce_nor~57
+A1L55 = A1L15 # A1L25 # A1L35 # A1L45;
+
+
+--A1L13 is mux_out[0]~64
+A1L13 = rs2_q & DATA[0] # !rs2_q & (D1_q_b[0]);
+
+
+--E1_safe_q[0] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|safe_q[0]
+E1_safe_q[0] = DFFEAS(E1_counter_comb_bita0, CLK,  ,  ,  , ~GND,  ,  , E1_cout_actual);
+
+
+--E1_safe_q[1] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|safe_q[1]
+E1_safe_q[1] = DFFEAS(E1_counter_comb_bita1, CLK,  ,  ,  , ~GND,  ,  , E1_cout_actual);
+
+
+--E1_safe_q[2] is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|safe_q[2]
+E1_safe_q[2] = DFFEAS(E1_counter_comb_bita2, CLK,  ,  ,  , ~GND,  ,  , E1_cout_actual);
+
+
+--A1L23 is mux_out[1]~65
+A1L23 = rs2_q & DATA[1] # !rs2_q & (D1_q_b[1]);
+
+
+--A1L33 is mux_out[2]~66
+A1L33 = rs2_q & DATA[2] # !rs2_q & (D1_q_b[2]);
+
+
+--A1L43 is mux_out[3]~67
+A1L43 = rs2_q & DATA[3] # !rs2_q & (D1_q_b[3]);
+
+
+--A1L53 is mux_out[4]~68
+A1L53 = rs2_q & DATA[4] # !rs2_q & (D1_q_b[4]);
+
+
+--A1L63 is mux_out[5]~69
+A1L63 = rs2_q & DATA[5] # !rs2_q & (D1_q_b[5]);
+
+
+--A1L73 is mux_out[6]~70
+A1L73 = rs2_q & DATA[6] # !rs2_q & (D1_q_b[6]);
+
+
+--A1L83 is mux_out[7]~71
+A1L83 = rs2_q & DATA[7] # !rs2_q & (D1_q_b[7]);
+
+
+--and_out is and_out
+and_out = rs1_q & !A1L55;
+
+
+--over is over
+over = DFFEAS(A1L04, CLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--A1L11 is comb~3
+A1L11 = over & (A1L55 # !rs1_q);
+
+
+--rs2_q is rs2_q
+rs2_q = !A1L11 & (rs2_q # and_out);
+
+
+--E1_counter_comb_bita0 is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita0
+E1_counter_comb_bita0 = E1_safe_q[0] $ VCC;
+
+--E1L2 is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita0~COUT
+E1L2 = CARRY(E1_safe_q[0]);
+
+
+--E1_counter_comb_bita1 is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita1
+E1_counter_comb_bita1 = E1_safe_q[1] & !E1L2 # !E1_safe_q[1] & (E1L2 # GND);
+
+--E1L4 is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita1~COUT
+E1L4 = CARRY(!E1L2 # !E1_safe_q[1]);
+
+
+--E1_counter_comb_bita2 is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2
+E1_counter_comb_bita2 = E1_safe_q[2] & (E1L4 $ GND) # !E1_safe_q[2] & !E1L4 & VCC;
+
+--E1L8 is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2~COUT
+E1L8 = CARRY(E1_safe_q[2] & !E1L4);
+
+
+--E1L6 is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2~9
+E1L6 = E1L8;
+
+
+--E1_cout_actual is altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1|cout_actual
+E1_cout_actual = E1L6 # E1_safe_q[0] & E1_safe_q[2] & !E1_safe_q[1];
+
+
+--A1L01 is comb~2
+A1L01 = over & !Query;
+
+
+--rs1_q is rs1_q
+rs1_q = !A1L01 & (rs1_q # Query);
+
+
+--cnt[2] is cnt[2]
+cnt[2] = DFFEAS(A1L7, CLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--cnt[1] is cnt[1]
+cnt[1] = DFFEAS(A1L8, CLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--cnt[0] is cnt[0]
+cnt[0] = DFFEAS(A1L9, CLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--A1L04 is over~6
+A1L04 = A1L55 & cnt[2] & cnt[1] & cnt[0];
+
+
+--A1L7 is cnt~181
+A1L7 = A1L55 & (cnt[2] $ (cnt[1] & cnt[0]));
+
+
+--A1L8 is cnt~182
+A1L8 = A1L55 & (cnt[1] $ cnt[0]);
+
+
+--A1L9 is cnt~183
+A1L9 = A1L55 & !cnt[0];
+
+
+--~GND is ~GND
+~GND = GND;
+
+
+--KKS[1] is KKS[1]
+--operation mode is input
+
+KKS[1] = INPUT();
+
+
+--KKS[7] is KKS[7]
+--operation mode is input
+
+KKS[7] = INPUT();
+
+
+--KKS[0] is KKS[0]
+--operation mode is input
+
+KKS[0] = INPUT();
+
+
+--KKS[5] is KKS[5]
+--operation mode is input
+
+KKS[5] = INPUT();
+
+
+--KKS[3] is KKS[3]
+--operation mode is input
+
+KKS[3] = INPUT();
+
+
+--KKS[4] is KKS[4]
+--operation mode is input
+
+KKS[4] = INPUT();
+
+
+--KKS[2] is KKS[2]
+--operation mode is input
+
+KKS[2] = INPUT();
+
+
+--KKS[6] is KKS[6]
+--operation mode is input
+
+KKS[6] = INPUT();
+
+
+--CLK is CLK
+--operation mode is input
+
+CLK = INPUT();
+
+
+--DATA[0] is DATA[0]
+--operation mode is input
+
+DATA[0] = INPUT();
+
+
+--DATA[1] is DATA[1]
+--operation mode is input
+
+DATA[1] = INPUT();
+
+
+--DATA[2] is DATA[2]
+--operation mode is input
+
+DATA[2] = INPUT();
+
+
+--DATA[3] is DATA[3]
+--operation mode is input
+
+DATA[3] = INPUT();
+
+
+--DATA[4] is DATA[4]
+--operation mode is input
+
+DATA[4] = INPUT();
+
+
+--DATA[5] is DATA[5]
+--operation mode is input
+
+DATA[5] = INPUT();
+
+
+--DATA[6] is DATA[6]
+--operation mode is input
+
+DATA[6] = INPUT();
+
+
+--DATA[7] is DATA[7]
+--operation mode is input
+
+DATA[7] = INPUT();
+
+
+--Query is Query
+--operation mode is input
+
+Query = INPUT();
+
+
+--Q[0] is Q[0]
+--operation mode is output
+
+Q[0] = OUTPUT(D1_q_b[0]);
+
+
+--Q[1] is Q[1]
+--operation mode is output
+
+Q[1] = OUTPUT(D1_q_b[1]);
+
+
+--Q[2] is Q[2]
+--operation mode is output
+
+Q[2] = OUTPUT(D1_q_b[2]);
+
+
+--Q[3] is Q[3]
+--operation mode is output
+
+Q[3] = OUTPUT(D1_q_b[3]);
+
+
+--Q[4] is Q[4]
+--operation mode is output
+
+Q[4] = OUTPUT(D1_q_b[4]);
+
+
+--Q[5] is Q[5]
+--operation mode is output
+
+Q[5] = OUTPUT(D1_q_b[5]);
+
+
+--Q[6] is Q[6]
+--operation mode is output
+
+Q[6] = OUTPUT(D1_q_b[6]);
+
+
+--Q[7] is Q[7]
+--operation mode is output
+
+Q[7] = OUTPUT(D1_q_b[7]);
+
+
+--GET is GET
+--operation mode is output
+
+GET = OUTPUT(rs2_q);
+
+
+--Synchro is Synchro
+--operation mode is output
+
+Synchro = OUTPUT(!A1L55);
+
+

@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="Video_memory_vhdl">
+		<CBX_INST_ENTRY INSTANCE_NAME="|video_memory_vhdl|altshift_taps:dff_chain_rtl_0" CBX_FILE_NAME="shift_taps_jqg.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

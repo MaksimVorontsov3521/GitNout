@@ -1,0 +1,283 @@
+Analysis & Synthesis report for Video_memory_vhdl
+Mon Dec 26 03:41:03 2022
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. Analysis & Synthesis RAM Summary
+  8. User-Specified and Inferred Latches
+  9. General Register Statistics
+ 10. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 11. Parameter Settings for Inferred Entity Instance: altshift_taps:dff_chain_rtl_0
+ 12. altshift_taps Parameter Settings by Entity Instance
+ 13. Analysis & Synthesis Equations
+ 14. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic       
+functions, and any output files any of the foregoing           
+(including device programming or simulation files), and any    
+associated documentation or information are expressly subject  
+to the terms and conditions of the Altera Program License      
+Subscription Agreement, Altera MegaCore Function License       
+Agreement, or other applicable license agreement, including,   
+without limitation, that your use is for the sole purpose of   
+programming logic devices manufactured by Altera and sold by   
+Altera or its authorized distributors.  Please refer to the    
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++------------------------------------+------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Dec 26 03:41:03 2022    ;
+; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
+; Revision Name                      ; Video_memory_vhdl                        ;
+; Top-level Entity Name              ; video_memory_vhdl                        ;
+; Family                             ; Cyclone II                               ;
+; Total combinational functions      ; 28                                       ;
+; Total registers                    ; 7                                        ;
+; Total pins                         ; 28                                       ;
+; Total virtual pins                 ; 0                                        ;
+; Total memory bits                  ; 48                                       ;
+; Embedded Multiplier 9-bit elements ; 0                                        ;
+; Total PLLs                         ; 0                                        ;
++------------------------------------+------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++--------------------------------------------------------------------+-------------------+-------------------+
+; Option                                                             ; Setting           ; Default Value     ;
++--------------------------------------------------------------------+-------------------+-------------------+
+; Top-level entity name                                              ; Video_memory_vhdl ; Video_memory_vhdl ;
+; Family name                                                        ; Cyclone II        ; Stratix           ;
+; Use smart compilation                                              ; Off               ; Off               ;
+; Restructure Multiplexers                                           ; Auto              ; Auto              ;
+; Create Debugging Nodes for IP Cores                                ; off               ; off               ;
+; Preserve fewer node names                                          ; On                ; On                ;
+; Disable OpenCore Plus hardware evaluation                          ; Off               ; Off               ;
+; Verilog Version                                                    ; Verilog_2001      ; Verilog_2001      ;
+; VHDL Version                                                       ; VHDL93            ; VHDL93            ;
+; State Machine Processing                                           ; Auto              ; Auto              ;
+; Extract Verilog State Machines                                     ; On                ; On                ;
+; Extract VHDL State Machines                                        ; On                ; On                ;
+; Add Pass-Through Logic to Inferred RAMs                            ; On                ; On                ;
+; DSP Block Balancing                                                ; Auto              ; Auto              ;
+; Maximum DSP Block Usage                                            ; -1                ; -1                ;
+; NOT Gate Push-Back                                                 ; On                ; On                ;
+; Power-Up Don't Care                                                ; On                ; On                ;
+; Remove Redundant Logic Cells                                       ; Off               ; Off               ;
+; Remove Duplicate Registers                                         ; On                ; On                ;
+; Ignore CARRY Buffers                                               ; Off               ; Off               ;
+; Ignore CASCADE Buffers                                             ; Off               ; Off               ;
+; Ignore GLOBAL Buffers                                              ; Off               ; Off               ;
+; Ignore ROW GLOBAL Buffers                                          ; Off               ; Off               ;
+; Ignore LCELL Buffers                                               ; Off               ; Off               ;
+; Ignore SOFT Buffers                                                ; On                ; On                ;
+; Limit AHDL Integers to 32 Bits                                     ; Off               ; Off               ;
+; Optimization Technique -- Cyclone II                               ; Balanced          ; Balanced          ;
+; Carry Chain Length -- Stratix/Stratix GX/Cyclone/MAX II/Cyclone II ; 70                ; 70                ;
+; Auto Carry Chains                                                  ; On                ; On                ;
+; Auto Open-Drain Pins                                               ; On                ; On                ;
+; Remove Duplicate Logic                                             ; On                ; On                ;
+; Perform WYSIWYG Primitive Resynthesis                              ; Off               ; Off               ;
+; Perform gate-level register retiming                               ; Off               ; Off               ;
+; Allow register retiming to trade off Tsu/Tco with Fmax             ; On                ; On                ;
+; Auto ROM Replacement                                               ; On                ; On                ;
+; Auto RAM Replacement                                               ; On                ; On                ;
+; Auto Shift Register Replacement                                    ; On                ; On                ;
+; Auto Clock Enable Replacement                                      ; On                ; On                ;
+; Allows Synchronous Control Signal Usage in Normal Mode Logic Cells ; On                ; On                ;
+; Auto Resource Sharing                                              ; Off               ; Off               ;
+; Allow Any RAM Size For Recognition                                 ; Off               ; Off               ;
+; Allow Any ROM Size For Recognition                                 ; Off               ; Off               ;
+; Allow Any Shift Register Size For Recognition                      ; Off               ; Off               ;
+; Maximum Number of M4K Memory Blocks                                ; -1                ; -1                ;
+; Ignore translate_off and translate_on Synthesis Directives         ; Off               ; Off               ;
+; Show Parameter Settings Tables in Synthesis Report                 ; On                ; On                ;
++--------------------------------------------------------------------+-------------------+-------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                             ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                   ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+
+; Video_memory_vhdl.vhd            ; yes             ; User VHDL File               ; Z:/GitNout/Моделирование/Laboratory 14/Video_memory_vhdl/Video_memory_vhdl.vhd ;
+; altshift_taps.tdf                ; yes             ; Megafunction                 ; c:/altera/quartus50/libraries/megafunctions/altshift_taps.tdf                  ;
+; altdpram.inc                     ; yes             ; Other                        ; c:/altera/quartus50/libraries/megafunctions/altdpram.inc                       ;
+; lpm_counter.inc                  ; yes             ; Other                        ; c:/altera/quartus50/libraries/megafunctions/lpm_counter.inc                    ;
+; lpm_compare.inc                  ; yes             ; Other                        ; c:/altera/quartus50/libraries/megafunctions/lpm_compare.inc                    ;
+; lpm_constant.inc                 ; yes             ; Other                        ; c:/altera/quartus50/libraries/megafunctions/lpm_constant.inc                   ;
+; db/shift_taps_jqg.tdf            ; yes             ; Auto-Generated Megafunction  ; Z:/GitNout/Моделирование/Laboratory 14/Video_memory_vhdl/db/shift_taps_jqg.tdf ;
+; db/altsyncram_e2v.tdf            ; yes             ; Auto-Generated Megafunction  ; Z:/GitNout/Моделирование/Laboratory 14/Video_memory_vhdl/db/altsyncram_e2v.tdf ;
+; db/cntr_mmc.tdf                  ; yes             ; Auto-Generated Megafunction  ; Z:/GitNout/Моделирование/Laboratory 14/Video_memory_vhdl/db/cntr_mmc.tdf       ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary         ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Total combinational functions               ; 28    ;
+; Logic element usage by number of LUT inputs ;       ;
+;     -- 4 input functions                    ; 8     ;
+;     -- 3 input functions                    ; 12    ;
+;     -- <=2 input functions                  ; 8     ;
+;         -- Combinational cells for routing  ; 0     ;
+; Logic elements by mode                      ;       ;
+;     -- normal mode                          ; 25    ;
+;     -- arithmetic mode                      ; 3     ;
+; Total registers                             ; 7     ;
+; I/O pins                                    ; 28    ;
+; Total memory bits                           ; 48    ;
+; Maximum fan-out node                        ; CLK   ;
+; Maximum fan-out                             ; 15    ;
+; Total fan-out                               ; 150   ;
+; Average fan-out                             ; 2.11  ;
++---------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                           ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------+
+; Compilation Hierarchy Node            ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                       ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------+
+; |video_memory_vhdl                    ; 28 (23)           ; 7 (4)        ; 48          ; 0            ; 0       ; 0         ; 28   ; 0            ; |video_memory_vhdl                                                                                        ;
+;    |altshift_taps:dff_chain_rtl_0|    ; 5 (0)             ; 3 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |video_memory_vhdl|altshift_taps:dff_chain_rtl_0                                                          ;
+;       |shift_taps_jqg:auto_generated| ; 5 (0)             ; 3 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |video_memory_vhdl|altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated                            ;
+;          |altsyncram_e2v:altsyncram2| ; 0 (0)             ; 0 (0)        ; 48          ; 0            ; 0       ; 0         ; 0    ; 0            ; |video_memory_vhdl|altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2 ;
+;          |cntr_mmc:cntr1|             ; 5 (5)             ; 3 (3)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |video_memory_vhdl|altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|cntr_mmc:cntr1             ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                      ;
++---------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; Name                                                                                              ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
++---------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; altshift_taps:dff_chain_rtl_0|shift_taps_jqg:auto_generated|altsyncram_e2v:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 6            ; 8            ; 6            ; 8            ; 48   ; None ;
++---------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+
+
++---------------------------------------------------+
+; User-Specified and Inferred Latches               ;
++-----------------------------------------------+---+
+; Latch Name                                    ;   ;
++-----------------------------------------------+---+
+; rs2_q                                         ;   ;
+; rs1_q                                         ;   ;
+; Number of user-specified and inferred latches ; 2 ;
++-----------------------------------------------+---+
+Note: All latches listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 7     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 3     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |video_memory_vhdl|cnt[2]  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: altshift_taps:dff_chain_rtl_0 ;
++----------------+----------------+----------------------------------------------+
+; Parameter Name ; Value          ; Type                                         ;
++----------------+----------------+----------------------------------------------+
+; NUMBER_OF_TAPS ; 1              ; Untyped                                      ;
+; TAP_DISTANCE   ; 8              ; Untyped                                      ;
+; WIDTH          ; 8              ; Untyped                                      ;
+; POWER_UP_STATE ; CLEARED        ; Untyped                                      ;
+; CBXI_PARAMETER ; shift_taps_jqg ; Untyped                                      ;
++----------------+----------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------+
+; altshift_taps Parameter Settings by Entity Instance        ;
++----------------------------+-------------------------------+
+; Name                       ; Value                         ;
++----------------------------+-------------------------------+
+; Number of entity instances ; 1                             ;
+; Entity Instance            ; altshift_taps:dff_chain_rtl_0 ;
+;     -- NUMBER_OF_TAPS      ; 1                             ;
+;     -- TAP_DISTANCE        ; 8                             ;
+;     -- WIDTH               ; 8                             ;
++----------------------------+-------------------------------+
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in Z:/GitNout/Моделирование/Laboratory 14/Video_memory_vhdl/Video_memory_vhdl.map.eqn.
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
+    Info: Processing started: Mon Dec 26 03:41:02 2022
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Video_memory_vhdl -c Video_memory_vhdl
+Info: Found 2 design units, including 1 entities, in source file Video_memory_vhdl.vhd
+    Info: Found design unit 1: video_memory_vhdl-Behavioral
+    Info: Found entity 1: video_memory_vhdl
+Info: Elaborating entity "Video_memory_vhdl" for the top level hierarchy
+Warning: VHDL Process Statement warning at Video_memory_vhdl.vhd(79): signal or variable "rs1_q" may not be assigned a new value in every possible path through the Process Statement. Signal or variable "rs1_q" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at Video_memory_vhdl.vhd(79): signal or variable "rs2_q" may not be assigned a new value in every possible path through the Process Statement. Signal or variable "rs2_q" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Info: Inferred 1 megafunctions from design logic
+    Info: Inferred altshift_taps megafunction (NUMBER_OF_TAPS=1, TAP_DISTANCE=8, WIDTH=8) from the following design logic: "dff_chain[0][0]~64"
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus50/libraries/megafunctions/altshift_taps.tdf
+    Info: Found entity 1: altshift_taps
+Info: Found 1 design units, including 1 entities, in source file db/shift_taps_jqg.tdf
+    Info: Found entity 1: shift_taps_jqg
+Info: Found 1 design units, including 1 entities, in source file db/altsyncram_e2v.tdf
+    Info: Found entity 1: altsyncram_e2v
+Info: Found 1 design units, including 1 entities, in source file db/cntr_mmc.tdf
+    Info: Found entity 1: cntr_mmc
+Info: Implemented 71 device resources after synthesis - the final resource count might be different
+    Info: Implemented 18 input pins
+    Info: Implemented 10 output pins
+    Info: Implemented 35 logic cells
+    Info: Implemented 8 RAM segments
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 2 warnings
+    Info: Processing ended: Mon Dec 26 03:41:03 2022
+    Info: Elapsed time: 00:00:02
+
+
