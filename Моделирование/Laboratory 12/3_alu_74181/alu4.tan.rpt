@@ -1,5 +1,5 @@
 Timing Analyzer report for alu4
-Sat Dec 10 04:02:58 2022
+Tue Dec 27 14:00:32 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -175,35 +175,20 @@ applicable agreement for further details.
 Info: *******************************************************************
 Info: Running Quartus II Timing Analyzer
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Copyright (C) 1991-2005 Altera Corporation. All rights reserved.
-    Info: Your use of Altera Corporation's design tools, logic functions 
-    Info: and other software and tools, and its AMPP partner logic       
-    Info: functions, and any output files any of the foregoing           
-    Info: (including device programming or simulation files), and any    
-    Info: associated documentation or information are expressly subject  
-    Info: to the terms and conditions of the Altera Program License      
-    Info: Subscription Agreement, Altera MegaCore Function License       
-    Info: Agreement, or other applicable license agreement, including,   
-    Info: without limitation, that your use is for the sole purpose of   
-    Info: programming logic devices manufactured by Altera and sold by   
-    Info: Altera or its authorized distributors.  Please refer to the    
-    Info: applicable agreement for further details.
-    Info: Processing started: Sat Dec 10 04:02:58 2022
-Info: Command: quartus_tan alu4
-Info: Started post-fitting delay annotation
-Info: Delay annotation completed successfully
+    Info: Processing started: Tue Dec 27 14:00:32 2022
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off alu4 -c alu4 --timing_analysis_only
 Info: Longest tpd from source pin "S[1]" to destination pin "AEQB" is 11.342 ns
     Info: 1: + IC(0.000 ns) + CELL(1.087 ns) = 1.087 ns; Loc. = PIN_C18; Fanout = 4; PIN Node = 'S[1]'
-    Info: 2: + IC(3.926 ns) + CELL(0.366 ns) = 5.379 ns; Loc. = LC_X7_Y30_N9; Fanout = 5; COMB Node = '74181:U1|43~13'
-    Info: 3: + IC(0.539 ns) + CELL(0.280 ns) = 6.198 ns; Loc. = LC_X8_Y30_N1; Fanout = 1; COMB Node = '74181:U1|77~195'
-    Info: 4: + IC(0.524 ns) + CELL(0.075 ns) = 6.797 ns; Loc. = LC_X8_Y30_N5; Fanout = 1; COMB Node = '74181:U1|77~196'
-    Info: 5: + IC(0.134 ns) + CELL(0.075 ns) = 7.006 ns; Loc. = LC_X8_Y30_N6; Fanout = 2; COMB Node = '74181:U1|77~197'
-    Info: 6: + IC(0.308 ns) + CELL(0.280 ns) = 7.594 ns; Loc. = LC_X8_Y30_N2; Fanout = 1; COMB Node = '74181:U1|83~29'
+    Info: 2: + IC(3.926 ns) + CELL(0.366 ns) = 5.379 ns; Loc. = LC_X7_Y30_N9; Fanout = 5; COMB Node = '74181:inst|43~13'
+    Info: 3: + IC(0.539 ns) + CELL(0.280 ns) = 6.198 ns; Loc. = LC_X8_Y30_N1; Fanout = 1; COMB Node = '74181:inst|77~195'
+    Info: 4: + IC(0.524 ns) + CELL(0.075 ns) = 6.797 ns; Loc. = LC_X8_Y30_N5; Fanout = 1; COMB Node = '74181:inst|77~196'
+    Info: 5: + IC(0.134 ns) + CELL(0.075 ns) = 7.006 ns; Loc. = LC_X8_Y30_N6; Fanout = 2; COMB Node = '74181:inst|77~197'
+    Info: 6: + IC(0.308 ns) + CELL(0.280 ns) = 7.594 ns; Loc. = LC_X8_Y30_N2; Fanout = 1; COMB Node = '74181:inst|83~29'
     Info: 7: + IC(1.344 ns) + CELL(2.404 ns) = 11.342 ns; Loc. = PIN_F15; Fanout = 0; PIN Node = 'AEQB'
     Info: Total cell delay = 4.567 ns ( 40.27 % )
     Info: Total interconnect delay = 6.775 ns ( 59.73 % )
 Info: Quartus II Timing Analyzer was successful. 0 errors, 0 warnings
-    Info: Processing ended: Sat Dec 10 04:02:58 2022
+    Info: Processing ended: Tue Dec 27 14:00:32 2022
     Info: Elapsed time: 00:00:00
 
 

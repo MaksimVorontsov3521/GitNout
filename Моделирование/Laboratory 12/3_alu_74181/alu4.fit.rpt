@@ -1,5 +1,5 @@
 Fitter report for alu4
-Sat Dec 10 04:02:57 2022
+Tue Dec 27 14:00:29 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -53,7 +53,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------------+
 ; Fitter Summary                                                      ;
 +--------------------------+------------------------------------------+
-; Fitter Status            ; Successful - Sat Dec 10 04:02:57 2022    ;
+; Fitter Status            ; Successful - Tue Dec 27 14:00:29 2022    ;
 ; Quartus II Version       ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name            ; alu4                                     ;
 ; Top-level Entity Name    ; alu4                                     ;
@@ -126,13 +126,13 @@ applicable agreement for further details.
 +------------------+
 ; Fitter Equations ;
 +------------------+
-The equations can be found in C:/dsh/alu4/alu4.fit.eqn.
+The equations can be found in Z:/GitNout/Моделирование/Laboratory 12/3_alu_74181/alu4.fit.eqn.
 
 
 +--------------+
 ; Pin-Out File ;
 +--------------+
-The pin-out file can be found in C:/dsh/alu4/alu4.pin.
+The pin-out file can be found in Z:/GitNout/Моделирование/Laboratory 12/3_alu_74181/alu4.pin.
 
 
 +---------------------------------------------------------------------+
@@ -178,7 +178,7 @@ The pin-out file can be found in C:/dsh/alu4/alu4.pin.
 ; Fast regional clocks                        ; 0 / 8 ( 0 % )         ;
 ; SERDES transmitters                         ; 0 / 44 ( 0 % )        ;
 ; SERDES receivers                            ; 0 / 44 ( 0 % )        ;
-; Maximum fan-out node                        ; 74181:U1|47~51        ;
+; Maximum fan-out node                        ; 74181:inst|47~51      ;
 ; Maximum fan-out                             ; 5                     ;
 ; Total fan-out                               ; 91                    ;
 ; Average fan-out                             ; 2.02                  ;
@@ -780,7 +780,7 @@ Note: User assignments will override these defaults. The user specified values a
 ; Compilation Hierarchy Node ; Logic Cells ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; DSP 36x36 ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Full Hierarchy Name ;
 +----------------------------+-------------+--------------+-------------+--------------+---------+-----------+-----------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------+
 ; |alu4                      ; 22 (0)      ; 0            ; 0           ; 0            ; 0       ; 0         ; 0         ; 22   ; 0            ; 22 (0)       ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |alu4               ;
-;    |74181:U1|              ; 22 (22)     ; 0            ; 0           ; 0            ; 0       ; 0         ; 0         ; 0    ; 0            ; 22 (22)      ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |alu4|74181:U1      ;
+;    |74181:inst|            ; 22 (22)     ; 0            ; 0           ; 0            ; 0       ; 0         ; 0         ; 0    ; 0            ; 22 (22)      ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |alu4|74181:inst    ;
 +----------------------------+-------------+--------------+-------------+--------------+---------+-----------+-----------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -815,110 +815,110 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +------+----------+---------------+---------------+-----------------------+-------------------------+----------------------------------------+---------------------------------+--------------------------------+-----+------+----------------------------+
 
 
-+------------------------------------------------------+
-; Pad To Core Delay Chain Fanout                       ;
-+------------------------+-------------------+---------+
-; Source Pin / Fanout    ; Pad To Core Index ; Setting ;
-+------------------------+-------------------+---------+
-; A[3]                   ;                   ;         ;
-;      - 74181:U1|52~51  ; 1                 ; ON      ;
-;      - 74181:U1|51~17  ; 1                 ; ON      ;
-; S[3]                   ;                   ;         ;
-;      - 74181:U1|52~51  ; 1                 ; ON      ;
-;      - 74181:U1|47~51  ; 1                 ; ON      ;
-;      - 74181:U1|48~51  ; 1                 ; ON      ;
-;      - 74181:U1|46~51  ; 1                 ; ON      ;
-; S[2]                   ;                   ;         ;
-;      - 74181:U1|52~51  ; 0                 ; ON      ;
-;      - 74181:U1|47~51  ; 0                 ; ON      ;
-;      - 74181:U1|48~51  ; 0                 ; ON      ;
-;      - 74181:U1|46~51  ; 0                 ; ON      ;
-; B[3]                   ;                   ;         ;
-;      - 74181:U1|52~51  ; 0                 ; ON      ;
-;      - 74181:U1|51~17  ; 0                 ; ON      ;
-; A[2]                   ;                   ;         ;
-;      - 74181:U1|45~10  ; 1                 ; ON      ;
-;      - 74181:U1|48~51  ; 1                 ; ON      ;
-; S[0]                   ;                   ;         ;
-;      - 74181:U1|45~10  ; 1                 ; ON      ;
-;      - 74181:U1|51~17  ; 1                 ; ON      ;
-;      - 74181:U1|44~16  ; 1                 ; ON      ;
-;      - 74181:U1|43~13  ; 1                 ; ON      ;
-; S[1]                   ;                   ;         ;
-;      - 74181:U1|45~10  ; 1                 ; ON      ;
-;      - 74181:U1|51~17  ; 1                 ; ON      ;
-;      - 74181:U1|44~16  ; 1                 ; ON      ;
-;      - 74181:U1|43~13  ; 1                 ; ON      ;
-; B[2]                   ;                   ;         ;
-;      - 74181:U1|45~10  ; 1                 ; ON      ;
-;      - 74181:U1|48~51  ; 1                 ; ON      ;
-; A[1]                   ;                   ;         ;
-;      - 74181:U1|44~16  ; 0                 ; ON      ;
-;      - 74181:U1|47~51  ; 0                 ; ON      ;
-; B[1]                   ;                   ;         ;
-;      - 74181:U1|44~16  ; 0                 ; ON      ;
-;      - 74181:U1|47~51  ; 0                 ; ON      ;
-; A[0]                   ;                   ;         ;
-;      - 74181:U1|43~13  ; 1                 ; ON      ;
-;      - 74181:U1|46~51  ; 1                 ; ON      ;
-; B[0]                   ;                   ;         ;
-;      - 74181:U1|43~13  ; 0                 ; ON      ;
-;      - 74181:U1|46~51  ; 0                 ; ON      ;
-; CN                     ;                   ;         ;
-;      - 74181:U1|78     ; 1                 ; ON      ;
-;      - 74181:U1|77~195 ; 1                 ; ON      ;
-;      - 74181:U1|66~19  ; 1                 ; ON      ;
-;      - 74181:U1|80~85  ; 1                 ; ON      ;
-; M                      ;                   ;         ;
-;      - 74181:U1|77~197 ; 0                 ; ON      ;
-;      - 74181:U1|82     ; 0                 ; ON      ;
-;      - 74181:U1|81     ; 0                 ; ON      ;
-;      - 74181:U1|80~85  ; 0                 ; ON      ;
-+------------------------+-------------------+---------+
++--------------------------------------------------------+
+; Pad To Core Delay Chain Fanout                         ;
++--------------------------+-------------------+---------+
+; Source Pin / Fanout      ; Pad To Core Index ; Setting ;
++--------------------------+-------------------+---------+
+; A[3]                     ;                   ;         ;
+;      - 74181:inst|52~51  ; 1                 ; ON      ;
+;      - 74181:inst|51~17  ; 1                 ; ON      ;
+; S[3]                     ;                   ;         ;
+;      - 74181:inst|52~51  ; 1                 ; ON      ;
+;      - 74181:inst|47~51  ; 1                 ; ON      ;
+;      - 74181:inst|48~51  ; 1                 ; ON      ;
+;      - 74181:inst|46~51  ; 1                 ; ON      ;
+; S[2]                     ;                   ;         ;
+;      - 74181:inst|52~51  ; 0                 ; ON      ;
+;      - 74181:inst|47~51  ; 0                 ; ON      ;
+;      - 74181:inst|48~51  ; 0                 ; ON      ;
+;      - 74181:inst|46~51  ; 0                 ; ON      ;
+; B[3]                     ;                   ;         ;
+;      - 74181:inst|52~51  ; 0                 ; ON      ;
+;      - 74181:inst|51~17  ; 0                 ; ON      ;
+; A[2]                     ;                   ;         ;
+;      - 74181:inst|45~10  ; 1                 ; ON      ;
+;      - 74181:inst|48~51  ; 1                 ; ON      ;
+; S[0]                     ;                   ;         ;
+;      - 74181:inst|45~10  ; 1                 ; ON      ;
+;      - 74181:inst|51~17  ; 1                 ; ON      ;
+;      - 74181:inst|44~16  ; 1                 ; ON      ;
+;      - 74181:inst|43~13  ; 1                 ; ON      ;
+; S[1]                     ;                   ;         ;
+;      - 74181:inst|45~10  ; 1                 ; ON      ;
+;      - 74181:inst|51~17  ; 1                 ; ON      ;
+;      - 74181:inst|44~16  ; 1                 ; ON      ;
+;      - 74181:inst|43~13  ; 1                 ; ON      ;
+; B[2]                     ;                   ;         ;
+;      - 74181:inst|45~10  ; 1                 ; ON      ;
+;      - 74181:inst|48~51  ; 1                 ; ON      ;
+; A[1]                     ;                   ;         ;
+;      - 74181:inst|44~16  ; 0                 ; ON      ;
+;      - 74181:inst|47~51  ; 0                 ; ON      ;
+; B[1]                     ;                   ;         ;
+;      - 74181:inst|44~16  ; 0                 ; ON      ;
+;      - 74181:inst|47~51  ; 0                 ; ON      ;
+; A[0]                     ;                   ;         ;
+;      - 74181:inst|43~13  ; 1                 ; ON      ;
+;      - 74181:inst|46~51  ; 1                 ; ON      ;
+; B[0]                     ;                   ;         ;
+;      - 74181:inst|43~13  ; 0                 ; ON      ;
+;      - 74181:inst|46~51  ; 0                 ; ON      ;
+; CN                       ;                   ;         ;
+;      - 74181:inst|78     ; 1                 ; ON      ;
+;      - 74181:inst|77~195 ; 1                 ; ON      ;
+;      - 74181:inst|66~19  ; 1                 ; ON      ;
+;      - 74181:inst|80~85  ; 1                 ; ON      ;
+; M                        ;                   ;         ;
+;      - 74181:inst|77~197 ; 0                 ; ON      ;
+;      - 74181:inst|82     ; 0                 ; ON      ;
+;      - 74181:inst|81     ; 0                 ; ON      ;
+;      - 74181:inst|80~85  ; 0                 ; ON      ;
++--------------------------+-------------------+---------+
 
 
 +---------------------------------+
 ; Non-Global High Fan-Out Signals ;
-+-----------------+---------------+
-; Name            ; Fan-Out       ;
-+-----------------+---------------+
-; 74181:U1|43~13  ; 5             ;
-; 74181:U1|47~51  ; 5             ;
-; M               ; 4             ;
-; CN              ; 4             ;
-; S[1]            ; 4             ;
-; S[0]            ; 4             ;
-; S[2]            ; 4             ;
-; S[3]            ; 4             ;
-; 74181:U1|46~51  ; 4             ;
-; 74181:U1|48~51  ; 4             ;
-; 74181:U1|44~16  ; 4             ;
-; 74181:U1|45~10  ; 3             ;
-; 74181:U1|52~51  ; 3             ;
-; B[0]            ; 2             ;
-; A[0]            ; 2             ;
-; B[1]            ; 2             ;
-; A[1]            ; 2             ;
-; B[2]            ; 2             ;
-; A[2]            ; 2             ;
-; B[3]            ; 2             ;
-; A[3]            ; 2             ;
-; 74181:U1|80~85  ; 2             ;
-; 74181:U1|81     ; 2             ;
-; 74181:U1|82     ; 2             ;
-; 74181:U1|66~19  ; 2             ;
-; 74181:U1|77~197 ; 2             ;
-; 74181:U1|60~20  ; 2             ;
-; 74181:U1|63~159 ; 2             ;
-; 74181:U1|51~17  ; 2             ;
-; 74181:U1|83~29  ; 1             ;
-; 74181:U1|81~119 ; 1             ;
-; 74181:U1|75~324 ; 1             ;
-; 74181:U1|77~196 ; 1             ;
-; 74181:U1|77~195 ; 1             ;
-; 74181:U1|78     ; 1             ;
-; 74181:U1|63~158 ; 1             ;
-+-----------------+---------------+
++-------------------+-------------+
+; Name              ; Fan-Out     ;
++-------------------+-------------+
+; 74181:inst|43~13  ; 5           ;
+; 74181:inst|47~51  ; 5           ;
+; M                 ; 4           ;
+; CN                ; 4           ;
+; S[1]              ; 4           ;
+; S[0]              ; 4           ;
+; S[2]              ; 4           ;
+; S[3]              ; 4           ;
+; 74181:inst|46~51  ; 4           ;
+; 74181:inst|48~51  ; 4           ;
+; 74181:inst|44~16  ; 4           ;
+; 74181:inst|45~10  ; 3           ;
+; 74181:inst|52~51  ; 3           ;
+; B[0]              ; 2           ;
+; A[0]              ; 2           ;
+; B[1]              ; 2           ;
+; A[1]              ; 2           ;
+; B[2]              ; 2           ;
+; A[2]              ; 2           ;
+; B[3]              ; 2           ;
+; A[3]              ; 2           ;
+; 74181:inst|80~85  ; 2           ;
+; 74181:inst|81     ; 2           ;
+; 74181:inst|82     ; 2           ;
+; 74181:inst|66~19  ; 2           ;
+; 74181:inst|77~197 ; 2           ;
+; 74181:inst|60~20  ; 2           ;
+; 74181:inst|63~159 ; 2           ;
+; 74181:inst|51~17  ; 2           ;
+; 74181:inst|83~29  ; 1           ;
+; 74181:inst|81~119 ; 1           ;
+; 74181:inst|75~324 ; 1           ;
+; 74181:inst|77~196 ; 1           ;
+; 74181:inst|77~195 ; 1           ;
+; 74181:inst|78     ; 1           ;
+; 74181:inst|63~158 ; 1           ;
++-------------------+-------------+
 
 
 +-----------------------------------------------------+
@@ -1031,21 +1031,8 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 Info: *******************************************************************
 Info: Running Quartus II Fitter
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Copyright (C) 1991-2005 Altera Corporation. All rights reserved.
-    Info: Your use of Altera Corporation's design tools, logic functions 
-    Info: and other software and tools, and its AMPP partner logic       
-    Info: functions, and any output files any of the foregoing           
-    Info: (including device programming or simulation files), and any    
-    Info: associated documentation or information are expressly subject  
-    Info: to the terms and conditions of the Altera Program License      
-    Info: Subscription Agreement, Altera MegaCore Function License       
-    Info: Agreement, or other applicable license agreement, including,   
-    Info: without limitation, that your use is for the sole purpose of   
-    Info: programming logic devices manufactured by Altera and sold by   
-    Info: Altera or its authorized distributors.  Please refer to the    
-    Info: applicable agreement for further details.
-    Info: Processing started: Sat Dec 10 04:02:56 2022
-Info: Command: quartus_fit alu4
+    Info: Processing started: Tue Dec 27 14:00:26 2022
+Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off alu4 -c alu4
 Info: Auto device selection -- successful I/O standard check for EP1S10F484C5
 Info: Auto device selection -- successful PCI I/O clamp diode check for EP1S10F484C5
 Info: Automatically selected device EP1S10F484C5 for design alu4
@@ -1124,7 +1111,7 @@ Info: Started post-fitting delay annotation
 Info: Delay annotation completed successfully
 Info: Completed Auto Delay Chain Operation
 Info: Quartus II Fitter was successful. 0 errors, 0 warnings
-    Info: Processing ended: Sat Dec 10 04:02:57 2022
-    Info: Elapsed time: 00:00:01
+    Info: Processing ended: Tue Dec 27 14:00:29 2022
+    Info: Elapsed time: 00:00:03
 
 

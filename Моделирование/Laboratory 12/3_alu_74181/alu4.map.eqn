@@ -11,133 +11,133 @@
 -- programming logic devices manufactured by Altera and sold by 
 -- Altera or its authorized distributors.  Please refer to the 
 -- applicable agreement for further details.
---B1L8 is 74181:U1|52~51
+--B1L8 is 74181:inst|52~51
 --operation mode is normal
 
 B1L8 = A[3] & (B[3] & S[3] # !B[3] & (S[2]));
 
 
---B1L3 is 74181:U1|45~10
+--B1L3 is 74181:inst|45~10
 --operation mode is normal
 
 B1L3 = A[2] # B[2] & S[0] # !B[2] & (S[1]);
 
 
---B1L7 is 74181:U1|51~17
+--B1L7 is 74181:inst|51~17
 --operation mode is normal
 
 B1L7 = A[3] # B[3] & S[0] # !B[3] & (S[1]);
 
 
---B1L2 is 74181:U1|44~16
+--B1L2 is 74181:inst|44~16
 --operation mode is normal
 
 B1L2 = A[1] # B[1] & S[0] # !B[1] & (S[1]);
 
 
---B1L5 is 74181:U1|47~51
+--B1L5 is 74181:inst|47~51
 --operation mode is normal
 
 B1L5 = A[1] & (B[1] & S[3] # !B[1] & (S[2]));
 
 
---B1L1 is 74181:U1|43~13
+--B1L1 is 74181:inst|43~13
 --operation mode is normal
 
 B1L1 = A[0] # B[0] & S[0] # !B[0] & (S[1]);
 
 
---B1L6 is 74181:U1|48~51
+--B1L6 is 74181:inst|48~51
 --operation mode is normal
 
 B1L6 = A[2] & (B[2] & S[3] # !B[2] & (S[2]));
 
 
---B1L01 is 74181:U1|63~158
+--B1L01 is 74181:inst|63~158
 --operation mode is normal
 
 B1L01 = B1L6 # B1L2 & (B1L5 # B1L1);
 
 
---B1L11 is 74181:U1|63~159
+--B1L11 is 74181:inst|63~159
 --operation mode is normal
 
 B1L11 = !B1L8 & (!B1L01 # !B1L3) # !B1L7;
 
 
---B1L4 is 74181:U1|46~51
+--B1L4 is 74181:inst|46~51
 --operation mode is normal
 
 B1L4 = A[0] & (B[0] & S[3] # !B[0] & (S[2]));
 
 
---B1L9 is 74181:U1|60~20
+--B1L9 is 74181:inst|60~20
 --operation mode is normal
 
 B1L9 = !B1L5 & !B1L8 & !B1L6 & !B1L4;
 
 
---B1_78 is 74181:U1|78
+--B1_78 is 74181:inst|78
 --operation mode is normal
 
 B1_78 = B1L11 # B1L9 & CN;
 
 
---B1L41 is 74181:U1|77~195
+--B1L41 is 74181:inst|77~195
 --operation mode is normal
 
 B1L41 = B1L5 # B1L1 & (B1L4 # !CN);
 
 
---B1L51 is 74181:U1|77~196
+--B1L51 is 74181:inst|77~196
 --operation mode is normal
 
 B1L51 = B1L3 & (B1L6 # B1L2 & B1L41);
 
 
---B1L61 is 74181:U1|77~197
+--B1L61 is 74181:inst|77~197
 --operation mode is normal
 
 B1L61 = B1L8 $ B1L7 $ (M # B1L51);
 
 
---B1L21 is 74181:U1|66~19
+--B1L21 is 74181:inst|66~19
 --operation mode is normal
 
 B1L21 = CN & (!B1L4);
 
 
---B1L31 is 74181:U1|75~324
+--B1L31 is 74181:inst|75~324
 --operation mode is normal
 
 B1L31 = !B1L5 & (B1L21 # !B1L1) # !B1L2;
 
 
---B1_82 is 74181:U1|82
+--B1_82 is 74181:inst|82
 --operation mode is normal
 
 B1_82 = B1L6 $ B1L3 $ (M # !B1L31);
 
 
---B1L02 is 74181:U1|81~119
+--B1L02 is 74181:inst|81~119
 --operation mode is normal
 
 B1L02 = B1L2 $ B1L5;
 
 
---B1_81 is 74181:U1|81
+--B1_81 is 74181:inst|81
 --operation mode is normal
 
 B1_81 = B1L02 $ (M # !B1L21 & B1L1);
 
 
---B1L81 is 74181:U1|80~85
+--B1L81 is 74181:inst|80~85
 --operation mode is normal
 
 B1L81 = B1L1 $ B1L4 $ (CN & !M);
 
 
---B1L22 is 74181:U1|83~29
+--B1L22 is 74181:inst|83~29
 --operation mode is normal
 
 B1L22 = B1L61 & B1_82 & B1_81 & !B1L81;

@@ -30,7 +30,6 @@ set_global_assignment -name LAST_QUARTUS_VERSION 5.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "WED, 25 NOV 2026 23:02:35 GMT"
 set_global_assignment -name VECTOR_WAVEFORM_FILE add8.vwf
 set_global_assignment -name BDF_FILE add8.bdf
-set_global_assignment -name BDF_FILE 7483.bdf
 
 # Analysis & Synthesis Assignments
 # ================================

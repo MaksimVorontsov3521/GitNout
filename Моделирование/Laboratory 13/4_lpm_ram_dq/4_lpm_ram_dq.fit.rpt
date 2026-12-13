@@ -1,5 +1,5 @@
 Fitter report for 4_lpm_ram_dq
-Sat Dec 24 10:26:23 2022
+Mon Dec 26 03:50:44 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -52,7 +52,7 @@ applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Fitter Summary                                                                ;
 +------------------------------------+------------------------------------------+
-; Fitter Status                      ; Successful - Sat Dec 24 10:26:23 2022    ;
+; Fitter Status                      ; Successful - Mon Dec 26 03:50:44 2022    ;
 ; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name                      ; 4_lpm_ram_dq                             ;
 ; Top-level Entity Name              ; 4_lpm_ram_dq                             ;
@@ -595,7 +595,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 Info: *******************************************************************
 Info: Running Quartus II Fitter
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Processing started: Sat Dec 24 10:26:20 2022
+    Info: Processing started: Mon Dec 26 03:50:42 2022
 Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off 4_lpm_ram_dq -c 4_lpm_ram_dq
 Info: Auto device selection -- successful I/O standard check for EP2C5T144C6
 Info: Auto device selection -- successful PCI I/O clamp diode check for EP2C5T144C6
@@ -683,7 +683,7 @@ Warning: Found 8 output pins without output pin load capacitance assignment
     Warning: Pin "Q[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
 Info: Delay annotation completed successfully
 Info: Quartus II Fitter was successful. 0 errors, 10 warnings
-    Info: Processing ended: Sat Dec 24 10:26:23 2022
-    Info: Elapsed time: 00:00:03
+    Info: Processing ended: Mon Dec 26 03:50:44 2022
+    Info: Elapsed time: 00:00:02
 
 

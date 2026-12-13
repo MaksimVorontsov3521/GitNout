@@ -1,5 +1,5 @@
 Flow report for 4_lpm_ram_dq
-Sat Dec 24 10:26:27 2022
+Mon Dec 26 03:50:47 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -36,7 +36,7 @@ applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +------------------------------------+------------------------------------------+
-; Flow Status                        ; Successful - Sat Dec 24 10:26:27 2022    ;
+; Flow Status                        ; Successful - Mon Dec 26 03:50:47 2022    ;
 ; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name                      ; 4_lpm_ram_dq                             ;
 ; Top-level Entity Name              ; 4_lpm_ram_dq                             ;
@@ -59,7 +59,7 @@ applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/24/2022 10:26:18 ;
+; Start date & time ; 12/26/2022 03:50:41 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; 4_lpm_ram_dq        ;
 +-------------------+---------------------+
@@ -71,10 +71,10 @@ applicable agreement for further details.
 ; Module Name          ; Elapsed Time ;
 +----------------------+--------------+
 ; Analysis & Synthesis ; 00:00:02     ;
-; Fitter               ; 00:00:03     ;
-; Assembler            ; 00:00:01     ;
+; Fitter               ; 00:00:02     ;
+; Assembler            ; 00:00:00     ;
 ; Timing Analyzer      ; 00:00:01     ;
-; Total                ; 00:00:07     ;
+; Total                ; 00:00:05     ;
 +----------------------+--------------+
 
 

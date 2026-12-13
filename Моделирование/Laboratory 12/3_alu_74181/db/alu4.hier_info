@@ -1,29 +1,29 @@
 |alu4
-GN <= 74181:U1.GN
-S[0] => 74181:U1.S0
-S[1] => 74181:U1.S1
-S[2] => 74181:U1.S2
-S[3] => 74181:U1.S3
-B[0] => 74181:U1.B0N
-B[1] => 74181:U1.B1N
-B[2] => 74181:U1.B2N
-B[3] => 74181:U1.B3N
-A[0] => 74181:U1.A0N
-A[1] => 74181:U1.A1N
-A[2] => 74181:U1.A2N
-A[3] => 74181:U1.A3N
-CN => 74181:U1.CN
-M => 74181:U1.M
-PN <= 74181:U1.PN
-CN4 <= 74181:U1.CN4
-AEQB <= 74181:U1.AEQB
-F[0] <= 74181:U1.F0N
-F[1] <= 74181:U1.F1N
-F[2] <= 74181:U1.F2N
-F[3] <= 74181:U1.F3N
+GN <= 74181:inst.GN
+B[0] => 74181:inst.B0N
+B[1] => 74181:inst.B1N
+B[2] => 74181:inst.B2N
+B[3] => 74181:inst.B3N
+A[0] => 74181:inst.A0N
+A[1] => 74181:inst.A1N
+A[2] => 74181:inst.A2N
+A[3] => 74181:inst.A3N
+M => 74181:inst.M
+CN => 74181:inst.CN
+S[0] => 74181:inst.S0
+S[1] => 74181:inst.S1
+S[2] => 74181:inst.S2
+S[3] => 74181:inst.S3
+PN <= 74181:inst.PN
+CN4 <= 74181:inst.CN4
+AEQB <= 74181:inst.AEQB
+F[0] <= 74181:inst.F0N
+F[1] <= 74181:inst.F1N
+F[2] <= 74181:inst.F2N
+F[3] <= 74181:inst.F3N
 
 
-|alu4|74181:U1
+|alu4|74181:inst
 F1N <= 86.DB_MAX_OUTPUT_PORT_TYPE
 A1N => 14.IN0
 A1N => 13.IN2

@@ -11,54 +11,6 @@ VRSM_ON
 VHSM_ON
 0
 # entity
-lpm_ram_dq0
-# case_insensitive
-# source_file
-lpm_ram_dq0.tdf
-1796879640
-6
-# storage
-db|4_lpm_ram_dq.(1).cnf
-db|4_lpm_ram_dq.(1).cnf
-# used_port {
-address0
-address1
-address2
-address3
-address4
-address5
-address6
-address7
-address8
-address9
-clock
-data0
-data1
-data2
-data3
-data4
-data5
-data6
-data7
-q0
-q1
-q2
-q3
-q4
-q5
-q6
-q7
-wren
-}
-# include_file {
-c:|altera|quartus50|libraries|megafunctions|altsyncram.inc
-1107591506
-}
-# hierarchies {
-lpm_ram_dq0:inst
-}
-# end
-# entity
 altsyncram
 # case_insensitive
 # source_file
@@ -307,7 +259,7 @@ lpm_ram_dq0:inst|altsyncram:altsyncram_component
 # case_insensitive
 # source_file
 4_lpm_ram_dq.bdf
-1796880284
+1796882057
 23
 # storage
 db|4_lpm_ram_dq.(0).cnf
@@ -317,11 +269,59 @@ db|4_lpm_ram_dq.(0).cnf
 }
 # end
 # entity
+lpm_ram_dq0
+# case_insensitive
+# source_file
+lpm_ram_dq0.tdf
+1796882057
+6
+# storage
+db|4_lpm_ram_dq.(1).cnf
+db|4_lpm_ram_dq.(1).cnf
+# used_port {
+address0
+address1
+address2
+address3
+address4
+address5
+address6
+address7
+address8
+address9
+clock
+data0
+data1
+data2
+data3
+data4
+data5
+data6
+data7
+q0
+q1
+q2
+q3
+q4
+q5
+q6
+q7
+wren
+}
+# include_file {
+c:|altera|quartus50|libraries|megafunctions|altsyncram.inc
+1107591506
+}
+# hierarchies {
+lpm_ram_dq0:inst
+}
+# end
+# entity
 altsyncram_np11
 # case_insensitive
 # source_file
 db|altsyncram_np11.tdf
-1796879692
+1796882057
 6
 # storage
 db|4_lpm_ram_dq.(3).cnf

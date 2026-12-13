@@ -296,12 +296,6 @@ applicable agreement for further details.
 	(pt 760 120)
 )
 (connector
-	(text "S[3..0]" (rect 984 -8 1050 8)(font "Courier New" (font_size 10)(bold)))
-	(pt 1008 8)
-	(pt 976 8)
-	(bus)
-)
-(connector
 	(text "S1" (rect 1032 88 1050 104)(font "Courier New" (font_size 10)(bold)))
 	(pt 880 104)
 	(pt 1056 104)
@@ -379,6 +373,12 @@ applicable agreement for further details.
 	(text "B3" (rect 248 376 266 392)(font "Courier New" (font_size 10)(bold)))
 	(pt 432 392)
 	(pt 240 392)
+)
+(connector
+	(text "S[3..0]" (rect 936 -8 1002 8)(font "Courier New" (font_size 10)(bold)))
+	(pt 1008 8)
+	(pt 896 8)
+	(bus)
 )
 (junction (pt 240 136))
 (junction (pt 240 168))
