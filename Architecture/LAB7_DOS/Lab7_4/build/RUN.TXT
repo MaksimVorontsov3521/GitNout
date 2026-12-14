@@ -1,89 +1,10 @@
---- 1) VECTORS ---
-  vector 75h = 0000:0000
-  vector 16h = F000:11E0
---- 2) CR0 ---
-  CR0 hi:lo = 0000:0000   NE = 0
---- 3) HANDLER INSTALLED ---
-  set vector 75h -> DS:DX = 0193:07CA
-  set vector 16h -> DS:DX = 0193:07F9
-  read vector 75h back (AH=35h) = 0193:07CA
-  read vector 16h back (AH=35h) = 0193:07F9
---- 4) UNMASK Z ---
-  control word BEFORE  CW = 037F
-  status word right after FINIT  SW = 0000
-  exception masks:
-  P=1   masked
-  U=1   masked
-  O=1   masked
-  Z=1   masked
-  D=1   masked
-  I=1   masked
-  control word AFTER   CW = 037B 
-  exception masks:
-  P=1   masked
-  U=1   masked
-  O=1   masked
-  Z=0   UNMASKED
-  D=1   masked
-  I=1   masked
-
---- 5) STATUS WORD ---
-  status word SW = 3904
-  flags:
-  I =0 D =0 Z =1 O =0 U =0 P =0 SF=0 ES=0
-    TOP = 7  C0(8) = 1 C1(9) = 0 C2(10) = 0 C3(14) = 0  BUSY(15) = 0
-  priority chain:
-    I(bit0) > SF(bit6) > Z(bit2) > O(bit3) > U(bit4) > P(bit5) > D(bit1) > none
-  first class by priority = 2 Z  - division by zero
-  default FPU response    = +infinity or -infinity
-  ES (bit 7) = 0
---- 6) INT 75H CALL ---
-  handler entries BEFORE our int 75h:  75h = 0   16h = 0
-
---- 7) HANDLER REPORT ---
-  handler entries AFTER  our int 75h:  75h = 1   16h = 0
-  entries made by our software int 75h: 75h = 1    16h = 0
-  SW inside handler = 3904
-  flags:
-  I =0 D =0 Z =1 O =0 U =0 P =0 SF=0 ES=0
-  class decoded by the handler = 2 Z  - division by zero
-  default FPU response         = +infinity or -infinity
-  message index = 2 
-  CW after handler = 037F   all masked
-  SW after handler = 3900   all flags cleared
-  ST(0) exponent:sign = 7FFF  mantissa hi..lo     = 8000000000000000   encoding = INFINITY
-
---- 8) UNMASK I ---
-  control word BEFORE  CW = 037F
-  control word AFTER   CW = 037E 
-  exception masks:
-  P=1   masked
-  U=1   masked
-  O=1   masked
-  Z=1   masked
-  D=1   masked
-  I=0   UNMASKED
-  status word SW = 3901
-  flags:
-  I =1 D =0 Z =0 O =0 U =0 P =0 SF=0 ES=0
-    TOP = 7  C0(8) = 1 C1(9) = 0 C2(10) = 0 C3(14) = 0  BUSY(15) = 0
-  first class by priority = 0 I  - invalid operation
-  default FPU response    = QNaN for a stack fault
-  ES (bit 7) = 0
-  handler entries BEFORE the second int 75h: 75h = 1 
-  handler entries AFTER  our int 75h:  75h = 2   16h = 0
-  SW inside handler = 3901   class decoded by the handler = 0 I  - invalid operation
-  ST(0) exponent:sign = FFFF  mantissa hi..lo     = C000000000000000   encoding = QNaN
-
-    class            SW bit    priority rank    provoked in this run
-    I  invalid         0            1            yes - second experience
-    SF stack fault     6            2            no (a part of invalid)
-    Z  zero divide     2            3            yes - first experience
-    O  overflow        3            4            no
-    U  underflow       4            5            no
-    P  precision       5            6            no
-    D  denormal        1            7            no
-
---- 9) VECTORS RESTORED ---
-  restored vector 75h = 0000:0000 OK
-  restored vector 16h = F000:11E0 OK
+--- 4) UNMASKED SPECIAL CASE AND ITS HANDLER ---
+  flags order: I D Z O U P SF ES (bits 0..7)
+  handler installed at 0193:0200
+  CW = 037Fh -> mask Z off -> CW = 037Bh
+  after 1.0/0.0 : SW = 3904h  TOP=7  0 0 1 0 0 0 0 0
+  class by priority: Z - division by zero
+  handler entries after the divide: 0  (DOSBox does not deliver the exception - int 75h by hand)
+  entries after software int 75h: 1
+  SW inside handler = 3904h  TOP=7  0 0 1 0 0 0 0 0
+  class by priority: Z - division by zero
