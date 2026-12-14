@@ -1,0 +1,90 @@
+Flow report for quest_3
+Thu Dec 29 02:58:30 2022
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Elapsed Time
+  5. Flow Log
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic       
+functions, and any output files any of the foregoing           
+(including device programming or simulation files), and any    
+associated documentation or information are expressly subject  
+to the terms and conditions of the Altera Program License      
+Subscription Agreement, Altera MegaCore Function License       
+Agreement, or other applicable license agreement, including,   
+without limitation, that your use is for the sole purpose of   
+programming logic devices manufactured by Altera and sold by   
+Altera or its authorized distributors.  Please refer to the    
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; Flow Summary                                                                  ;
++------------------------------------+------------------------------------------+
+; Flow Status                        ; Successful - Thu Dec 29 02:58:30 2022    ;
+; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
+; Revision Name                      ; quest_3                                  ;
+; Top-level Entity Name              ; quest_3                                  ;
+; Family                             ; Cyclone II                               ;
+; Met timing requirements            ; Yes                                      ;
+; Total logic elements               ; 0 / 4,608 ( 0 % )                        ;
+; Total registers                    ; 0                                        ;
+; Total pins                         ; 28 / 89 ( 31 % )                         ;
+; Total virtual pins                 ; 0                                        ;
+; Total memory bits                  ; 0 / 119,808 ( 0 % )                      ;
+; Embedded Multiplier 9-bit elements ; 0 / 26 ( 0 % )                           ;
+; Total PLLs                         ; 0 / 2 ( 0 % )                            ;
+; Device                             ; EP2C5T144C6                              ;
+; Timing Models                      ; Preliminary                              ;
++------------------------------------+------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 12/29/2022 02:58:26 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; quest_3             ;
++-------------------+---------------------+
+
+
++-------------------------------------+
+; Flow Elapsed Time                   ;
++----------------------+--------------+
+; Module Name          ; Elapsed Time ;
++----------------------+--------------+
+; Analysis & Synthesis ; 00:00:00     ;
+; Fitter               ; 00:00:01     ;
+; Assembler            ; 00:00:00     ;
+; Timing Analyzer      ; 00:00:00     ;
+; Total                ; 00:00:01     ;
++----------------------+--------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off quest_3 -c quest_3
+quartus_fit --read_settings_files=off --write_settings_files=off quest_3 -c quest_3
+quartus_asm --read_settings_files=off --write_settings_files=off quest_3 -c quest_3
+quartus_tan --read_settings_files=off --write_settings_files=off quest_3 -c quest_3 --timing_analysis_only
+
+
+

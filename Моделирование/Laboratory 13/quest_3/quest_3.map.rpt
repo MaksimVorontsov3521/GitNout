@@ -1,0 +1,274 @@
+Analysis & Synthesis report for quest_3
+Thu Dec 29 02:58:26 2022
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. General Register Statistics
+  8. Analysis & Synthesis Equations
+  9. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic       
+functions, and any output files any of the foregoing           
+(including device programming or simulation files), and any    
+associated documentation or information are expressly subject  
+to the terms and conditions of the Altera Program License      
+Subscription Agreement, Altera MegaCore Function License       
+Agreement, or other applicable license agreement, including,   
+without limitation, that your use is for the sole purpose of   
+programming logic devices manufactured by Altera and sold by   
+Altera or its authorized distributors.  Please refer to the    
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++------------------------------------+------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Dec 29 02:58:26 2022    ;
+; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
+; Revision Name                      ; quest_3                                  ;
+; Top-level Entity Name              ; quest_3                                  ;
+; Family                             ; Cyclone II                               ;
+; Total combinational functions      ; 0                                        ;
+; Total registers                    ; 0                                        ;
+; Total pins                         ; 28                                       ;
+; Total virtual pins                 ; 0                                        ;
+; Total memory bits                  ; 0                                        ;
+; Embedded Multiplier 9-bit elements ; 0                                        ;
+; Total PLLs                         ; 0                                        ;
++------------------------------------+------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                     ;
++--------------------------------------------------------------------+--------------+---------------+
+; Option                                                             ; Setting      ; Default Value ;
++--------------------------------------------------------------------+--------------+---------------+
+; Top-level entity name                                              ; quest_3      ; quest_3       ;
+; Family name                                                        ; Cyclone II   ; Stratix       ;
+; Use smart compilation                                              ; Off          ; Off           ;
+; Restructure Multiplexers                                           ; Auto         ; Auto          ;
+; Create Debugging Nodes for IP Cores                                ; off          ; off           ;
+; Preserve fewer node names                                          ; On           ; On            ;
+; Disable OpenCore Plus hardware evaluation                          ; Off          ; Off           ;
+; Verilog Version                                                    ; Verilog_2001 ; Verilog_2001  ;
+; VHDL Version                                                       ; VHDL93       ; VHDL93        ;
+; State Machine Processing                                           ; Auto         ; Auto          ;
+; Extract Verilog State Machines                                     ; On           ; On            ;
+; Extract VHDL State Machines                                        ; On           ; On            ;
+; Add Pass-Through Logic to Inferred RAMs                            ; On           ; On            ;
+; DSP Block Balancing                                                ; Auto         ; Auto          ;
+; Maximum DSP Block Usage                                            ; -1           ; -1            ;
+; NOT Gate Push-Back                                                 ; On           ; On            ;
+; Power-Up Don't Care                                                ; On           ; On            ;
+; Remove Redundant Logic Cells                                       ; Off          ; Off           ;
+; Remove Duplicate Registers                                         ; On           ; On            ;
+; Ignore CARRY Buffers                                               ; Off          ; Off           ;
+; Ignore CASCADE Buffers                                             ; Off          ; Off           ;
+; Ignore GLOBAL Buffers                                              ; Off          ; Off           ;
+; Ignore ROW GLOBAL Buffers                                          ; Off          ; Off           ;
+; Ignore LCELL Buffers                                               ; Off          ; Off           ;
+; Ignore SOFT Buffers                                                ; On           ; On            ;
+; Limit AHDL Integers to 32 Bits                                     ; Off          ; Off           ;
+; Optimization Technique -- Cyclone II                               ; Balanced     ; Balanced      ;
+; Carry Chain Length -- Stratix/Stratix GX/Cyclone/MAX II/Cyclone II ; 70           ; 70            ;
+; Auto Carry Chains                                                  ; On           ; On            ;
+; Auto Open-Drain Pins                                               ; On           ; On            ;
+; Remove Duplicate Logic                                             ; On           ; On            ;
+; Perform WYSIWYG Primitive Resynthesis                              ; Off          ; Off           ;
+; Perform gate-level register retiming                               ; Off          ; Off           ;
+; Allow register retiming to trade off Tsu/Tco with Fmax             ; On           ; On            ;
+; Auto ROM Replacement                                               ; On           ; On            ;
+; Auto RAM Replacement                                               ; On           ; On            ;
+; Auto Shift Register Replacement                                    ; On           ; On            ;
+; Auto Clock Enable Replacement                                      ; On           ; On            ;
+; Allows Synchronous Control Signal Usage in Normal Mode Logic Cells ; On           ; On            ;
+; Auto Resource Sharing                                              ; Off          ; Off           ;
+; Allow Any RAM Size For Recognition                                 ; Off          ; Off           ;
+; Allow Any ROM Size For Recognition                                 ; Off          ; Off           ;
+; Allow Any Shift Register Size For Recognition                      ; Off          ; Off           ;
+; Maximum Number of M4K Memory Blocks                                ; -1           ; -1            ;
+; Ignore translate_off and translate_on Synthesis Directives         ; Off          ; Off           ;
+; Show Parameter Settings Tables in Synthesis Report                 ; On           ; On            ;
++--------------------------------------------------------------------+--------------+---------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                            ;
++----------------------------------+-----------------+------------------------------------+---------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                            ;
++----------------------------------+-----------------+------------------------------------+---------------------------------------------------------+
+; quest_3.bdf                      ; yes             ; User Block Diagram/Schematic File  ; C:/altera/quartus50/Laboratory 13/quest_3/quest_3.bdf   ;
+; 74374mod.bdf                     ; yes             ; User Block Diagram/Schematic File  ; C:/altera/quartus50/Laboratory 13/quest_3/74374mod.bdf  ;
+; 74244mod.bdf                     ; yes             ; User Block Diagram/Schematic File  ; C:/altera/quartus50/Laboratory 13/quest_3/74244mod.bdf  ;
+; 74155.bdf                        ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/others/maxplus2/74155.bdf ;
++----------------------------------+-----------------+------------------------------------+---------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary         ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Total combinational functions               ; 0     ;
+; Logic element usage by number of LUT inputs ;       ;
+;     -- 4 input functions                    ; 0     ;
+;     -- 3 input functions                    ; 0     ;
+;     -- <=2 input functions                  ; 0     ;
+;         -- Combinational cells for routing  ; 0     ;
+; Logic elements by mode                      ;       ;
+;     -- normal mode                          ; 0     ;
+;     -- arithmetic mode                      ; 0     ;
+; Total registers                             ; 0     ;
+; I/O pins                                    ; 28    ;
++---------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                          ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+
+; |quest_3                   ; 0 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 28   ; 0            ; |quest_3            ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest_3.map.eqn.
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
+    Info: Processing started: Thu Dec 29 02:58:26 2022
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off quest_3 -c quest_3
+Info: Found 1 design units, including 1 entities, in source file quest_3.bdf
+    Info: Found entity 1: quest_3
+Info: Found 1 design units, including 1 entities, in source file 74374mod.bdf
+    Info: Found entity 1: 74374mod
+Info: Found 1 design units, including 1 entities, in source file 74244mod.bdf
+    Info: Found entity 1: 74244mod
+Info: Elaborating entity "quest_3" for the top level hierarchy
+Warning: Pin "q[7..0]" is missing source
+Warning: Pin "w[7..0]" is missing source
+Warning: Port "w0" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "w1" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "w2" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "w3" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "w4" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "w5" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "w6" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "w7" of type 74244mod and instance "inst" is missing source signal
+Warning: Port "d0" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d1" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d2" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d3" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d4" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d5" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d6" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d7" of type 74374mod and instance "inst12" is missing source signal
+Warning: Port "d0" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d1" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d2" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d3" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d4" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d5" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d6" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d7" of type 74374mod and instance "inst13" is missing source signal
+Warning: Port "d0" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d1" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d2" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d3" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d4" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d5" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d6" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d7" of type 74374mod and instance "inst14" is missing source signal
+Warning: Port "d0" of type 74374mod and instance "inst15" is missing source signal
+Warning: Port "d1" of type 74374mod and instance "inst15" is missing source signal
+Warning: Port "d2" of type 74374mod and instance "inst15" is missing source signal
+Warning: Port "d3" of type 74374mod and instance "inst15" is missing source signal
+Warning: Port "d4" of type 74374mod and instance "inst15" is missing source signal
+Warning: Port "d5" of type 74374mod and instance "inst15" is missing source signal
+Warning: Port "d6" of type 74374mod and instance "inst15" is missing source signal
+Warning: Port "d7" of type 74374mod and instance "inst15" is missing source signal
+Warning: Pin "d" not connected
+Info: Elaborating entity "74244mod" for hierarchy "74244mod:inst"
+Info: Elaborating entity "74374mod" for hierarchy "74374mod:inst12"
+Info: Found 1 design units, including 1 entities, in source file ../../libraries/others/maxplus2/74155.bdf
+    Info: Found entity 1: 74155
+Info: Elaborating entity "74155" for hierarchy "74155:inst9"
+Warning: Output pins are stuck at VCC or GND
+    Warning: Pin "q[7]" stuck at GND
+    Warning: Pin "q[6]" stuck at GND
+    Warning: Pin "q[5]" stuck at GND
+    Warning: Pin "q[4]" stuck at GND
+    Warning: Pin "q[3]" stuck at GND
+    Warning: Pin "q[2]" stuck at GND
+    Warning: Pin "q[1]" stuck at GND
+    Warning: Pin "q[0]" stuck at GND
+    Warning: Pin "w[7]" stuck at GND
+    Warning: Pin "w[6]" stuck at GND
+    Warning: Pin "w[5]" stuck at GND
+    Warning: Pin "w[4]" stuck at GND
+    Warning: Pin "w[3]" stuck at GND
+    Warning: Pin "w[2]" stuck at GND
+    Warning: Pin "w[1]" stuck at GND
+    Warning: Pin "w[0]" stuck at GND
+Warning: Design contains 12 input pin(s) that do not drive logic
+    Warning: No output dependent on input pin "rd"
+    Warning: No output dependent on input pin "a1"
+    Warning: No output dependent on input pin "a0"
+    Warning: No output dependent on input pin "wr"
+    Warning: No output dependent on input pin "d[7]"
+    Warning: No output dependent on input pin "d[6]"
+    Warning: No output dependent on input pin "d[5]"
+    Warning: No output dependent on input pin "d[4]"
+    Warning: No output dependent on input pin "d[3]"
+    Warning: No output dependent on input pin "d[2]"
+    Warning: No output dependent on input pin "d[1]"
+    Warning: No output dependent on input pin "d[0]"
+Info: Implemented 28 device resources after synthesis - the final resource count might be different
+    Info: Implemented 12 input pins
+    Info: Implemented 16 output pins
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 73 warnings
+    Info: Processing ended: Thu Dec 29 02:58:26 2022
+    Info: Elapsed time: 00:00:00
+
+

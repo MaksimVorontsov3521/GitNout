@@ -1,0 +1,95 @@
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+10
+1901
+OFF
+OFF
+OFF
+OFF
+OFF
+FV_OFF
+VRSM_ON
+VHSM_ON
+0
+# entity
+74244
+# case_insensitive
+# source_file
+..|..|libraries|others|maxplus2|74244.bdf
+1107590376
+23
+# storage
+db|quest_3.(1).cnf
+db|quest_3.(1).cnf
+# end
+# entity
+74374
+# case_insensitive
+# source_file
+..|..|libraries|others|maxplus2|74374.bdf
+1107591880
+23
+# storage
+db|quest_3.(2).cnf
+db|quest_3.(2).cnf
+# end
+# entity
+74155
+# case_insensitive
+# source_file
+..|..|libraries|others|maxplus2|74155.bdf
+1107588728
+23
+# storage
+db|quest_3.(3).cnf
+db|quest_3.(3).cnf
+# hierarchies {
+74155:inst9
+}
+# end
+# entity
+74374mod
+# case_insensitive
+# source_file
+74374mod.bdf
+1672271304
+23
+# storage
+db|quest_3.(4).cnf
+db|quest_3.(4).cnf
+# hierarchies {
+74374mod:inst12
+74374mod:inst13
+74374mod:inst14
+74374mod:inst15
+}
+# end
+# entity
+quest_3
+# case_insensitive
+# source_file
+quest_3.bdf
+1672271896
+23
+# storage
+db|quest_3.(0).cnf
+db|quest_3.(0).cnf
+# hierarchies {
+|
+}
+# end
+# entity
+74244mod
+# case_insensitive
+# source_file
+74244mod.bdf
+1672271838
+23
+# storage
+db|quest_3.(5).cnf
+db|quest_3.(5).cnf
+# hierarchies {
+74244mod:inst
+}
+# end
+# complete
+

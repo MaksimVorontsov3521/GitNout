@@ -1,0 +1,184 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--rd is rd at PIN_3
+--operation mode is input
+
+rd = INPUT();
+
+
+--a1 is a1 at PIN_65
+--operation mode is input
+
+a1 = INPUT();
+
+
+--a0 is a0 at PIN_8
+--operation mode is input
+
+a0 = INPUT();
+
+
+--wr is wr at PIN_136
+--operation mode is input
+
+wr = INPUT();
+
+
+--d[7] is d[7] at PIN_17
+--operation mode is input
+
+d[7] = INPUT();
+
+
+--d[6] is d[6] at PIN_18
+--operation mode is input
+
+d[6] = INPUT();
+
+
+--d[5] is d[5] at PIN_21
+--operation mode is input
+
+d[5] = INPUT();
+
+
+--d[4] is d[4] at PIN_22
+--operation mode is input
+
+d[4] = INPUT();
+
+
+--d[3] is d[3] at PIN_113
+--operation mode is input
+
+d[3] = INPUT();
+
+
+--d[2] is d[2] at PIN_4
+--operation mode is input
+
+d[2] = INPUT();
+
+
+--d[1] is d[1] at PIN_25
+--operation mode is input
+
+d[1] = INPUT();
+
+
+--d[0] is d[0] at PIN_26
+--operation mode is input
+
+d[0] = INPUT();
+
+
+--q[7] is q[7] at PIN_73
+--operation mode is output
+
+q[7] = OUTPUT(GND);
+
+
+--q[6] is q[6] at PIN_74
+--operation mode is output
+
+q[6] = OUTPUT(GND);
+
+
+--q[5] is q[5] at PIN_75
+--operation mode is output
+
+q[5] = OUTPUT(GND);
+
+
+--q[4] is q[4] at PIN_93
+--operation mode is output
+
+q[4] = OUTPUT(GND);
+
+
+--q[3] is q[3] at PIN_80
+--operation mode is output
+
+q[3] = OUTPUT(GND);
+
+
+--q[2] is q[2] at PIN_104
+--operation mode is output
+
+q[2] = OUTPUT(GND);
+
+
+--q[1] is q[1] at PIN_81
+--operation mode is output
+
+q[1] = OUTPUT(GND);
+
+
+--q[0] is q[0] at PIN_94
+--operation mode is output
+
+q[0] = OUTPUT(GND);
+
+
+--w[7] is w[7] at PIN_86
+--operation mode is output
+
+w[7] = OUTPUT(GND);
+
+
+--w[6] is w[6] at PIN_103
+--operation mode is output
+
+w[6] = OUTPUT(GND);
+
+
+--w[5] is w[5] at PIN_135
+--operation mode is output
+
+w[5] = OUTPUT(GND);
+
+
+--w[4] is w[4] at PIN_112
+--operation mode is output
+
+w[4] = OUTPUT(GND);
+
+
+--w[3] is w[3] at PIN_100
+--operation mode is output
+
+w[3] = OUTPUT(GND);
+
+
+--w[2] is w[2] at PIN_101
+--operation mode is output
+
+w[2] = OUTPUT(GND);
+
+
+--w[1] is w[1] at PIN_92
+--operation mode is output
+
+w[1] = OUTPUT(GND);
+
+
+--w[0] is w[0] at PIN_60
+--operation mode is output
+
+w[0] = OUTPUT(GND);
+
+
+
+
+
