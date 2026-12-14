@@ -335,7 +335,7 @@ applicable agreement for further details.
 	(pt 392 496)
 )
 (connector
-	(text "A3" (rect 408 512 426 528)(font "Courier New" (font_size 10)(bold)))
+	(text "A3" (rect 400 512 418 528)(font "Courier New" (font_size 10)(bold)))
 	(pt 512 528)
 	(pt 392 528)
 )
@@ -631,10 +631,6 @@ applicable agreement for further details.
 	(pt 1080 520)
 	(pt 1112 520)
 )
-(connector
-	(pt 1112 520)
-	(pt 1144 520)
-)
 (junction (pt 392 464))
 (junction (pt 392 496))
 (junction (pt 384 624))
@@ -647,4 +643,3 @@ applicable agreement for further details.
 (junction (pt 800 504))
 (junction (pt 1232 456))
 (junction (pt 1232 472))
-(junction (pt 1112 520))

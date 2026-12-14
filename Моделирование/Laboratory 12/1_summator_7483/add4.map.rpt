@@ -1,5 +1,5 @@
 Analysis & Synthesis report for add4
-Sat Dec 10 04:02:49 2022
+Wed Dec 28 11:55:23 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -40,7 +40,7 @@ applicable agreement for further details.
 +------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                           ;
 +-----------------------------+------------------------------------------+
-; Analysis & Synthesis Status ; Successful - Sat Dec 10 04:02:49 2022    ;
+; Analysis & Synthesis Status ; Successful - Wed Dec 28 11:55:23 2022    ;
 ; Quartus II Version          ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name               ; add4                                     ;
 ; Top-level Entity Name       ; add4                                     ;
@@ -113,36 +113,36 @@ applicable agreement for further details.
 +--------------------------------------------------------------------+--------------+---------------+
 
 
-+------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                 ;
-+----------------------------------+-----------------+------------------------------------+------------------------------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path ;
-+----------------------------------+-----------------+------------------------------------+------------------------------+
-; add4.bdf                         ; yes             ; User Block Diagram/Schematic File  ; C:/dsh/add4/add4.bdf         ;
-; 7483.bdf                         ; yes             ; User Block Diagram/Schematic File  ; C:/dsh/add4/7483.bdf         ;
-+----------------------------------+-----------------+------------------------------------+------------------------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                    ;
++----------------------------------+-----------------+------------------------------------+-----------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                                    ;
++----------------------------------+-----------------+------------------------------------+-----------------------------------------------------------------+
+; add4.bdf                         ; yes             ; User Block Diagram/Schematic File  ; Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.bdf ;
+; 7483.bdf                         ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/others/maxplus2/7483.bdf          ;
++----------------------------------+-----------------+------------------------------------+-----------------------------------------------------------------+
 
 
-+-------------------------------------------------+
-; Analysis & Synthesis Resource Usage Summary     ;
-+---------------------------------+---------------+
-; Resource                        ; Usage         ;
-+---------------------------------+---------------+
-; Total logic elements            ; 10            ;
-; Total combinational functions   ; 10            ;
-;     -- Total 4-input functions  ; 3             ;
-;     -- Total 3-input functions  ; 6             ;
-;     -- Total 2-input functions  ; 1             ;
-;     -- Total 1-input functions  ; 0             ;
-;     -- Total 0-input functions  ; 0             ;
-; Combinational cells for routing ; 0             ;
-; Total registers                 ; 0             ;
-; I/O pins                        ; 14            ;
-; Maximum fan-out node            ; 7483:U1|54~18 ;
-; Maximum fan-out                 ; 3             ;
-; Total fan-out                   ; 37            ;
-; Average fan-out                 ; 1.54          ;
-+---------------------------------+---------------+
++---------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary       ;
++---------------------------------+-----------------+
+; Resource                        ; Usage           ;
++---------------------------------+-----------------+
+; Total logic elements            ; 10              ;
+; Total combinational functions   ; 10              ;
+;     -- Total 4-input functions  ; 3               ;
+;     -- Total 3-input functions  ; 6               ;
+;     -- Total 2-input functions  ; 1               ;
+;     -- Total 1-input functions  ; 0               ;
+;     -- Total 0-input functions  ; 0               ;
+; Combinational cells for routing ; 0               ;
+; Total registers                 ; 0               ;
+; I/O pins                        ; 14              ;
+; Maximum fan-out node            ; 7483:inst|54~18 ;
+; Maximum fan-out                 ; 3               ;
+; Total fan-out                   ; 37              ;
+; Average fan-out                 ; 1.54            ;
++---------------------------------+-----------------+
 
 
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -151,7 +151,7 @@ applicable agreement for further details.
 ; Compilation Hierarchy Node ; Logic Cells ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; DSP 36x36 ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Full Hierarchy Name ;
 +----------------------------+-------------+--------------+-------------+--------------+---------+-----------+-----------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------+
 ; |add4                      ; 10 (0)      ; 0            ; 0           ; 0            ; 0       ; 0         ; 0         ; 14   ; 0            ; 10 (0)       ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |add4               ;
-;    |7483:U1|               ; 10 (10)     ; 0            ; 0           ; 0            ; 0       ; 0         ; 0         ; 0    ; 0            ; 10 (10)      ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |add4|7483:U1       ;
+;    |7483:inst|             ; 10 (10)     ; 0            ; 0           ; 0            ; 0       ; 0         ; 0         ; 0    ; 0            ; 10 (10)      ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |add4|7483:inst     ;
 +----------------------------+-------------+--------------+-------------+--------------+---------+-----------+-----------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -174,7 +174,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +--------------------------------+
 ; Analysis & Synthesis Equations ;
 +--------------------------------+
-The equations can be found in C:/dsh/add4/add4.map.eqn.
+The equations can be found in Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.map.eqn.
 
 
 +-------------------------------+
@@ -183,39 +183,25 @@ The equations can be found in C:/dsh/add4/add4.map.eqn.
 Info: *******************************************************************
 Info: Running Quartus II Analysis & Synthesis
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Copyright (C) 1991-2005 Altera Corporation. All rights reserved.
-    Info: Your use of Altera Corporation's design tools, logic functions 
-    Info: and other software and tools, and its AMPP partner logic       
-    Info: functions, and any output files any of the foregoing           
-    Info: (including device programming or simulation files), and any    
-    Info: associated documentation or information are expressly subject  
-    Info: to the terms and conditions of the Altera Program License      
-    Info: Subscription Agreement, Altera MegaCore Function License       
-    Info: Agreement, or other applicable license agreement, including,   
-    Info: without limitation, that your use is for the sole purpose of   
-    Info: programming logic devices manufactured by Altera and sold by   
-    Info: Altera or its authorized distributors.  Please refer to the    
-    Info: applicable agreement for further details.
-    Info: Processing started: Sat Dec 10 04:02:49 2022
-Info: Command: quartus_map add4
+    Info: Processing started: Wed Dec 28 11:55:22 2022
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off add4 -c add4
 Info: Found 1 design units, including 1 entities, in source file add4.bdf
     Info: Found entity 1: add4
-Warning: Entity "7483" obtained from "C:/dsh/add4/7483.bdf" instead of from Quartus II megafunction library
-Info: Found 1 design units, including 1 entities, in source file 7483.bdf
-    Info: Found entity 1: 7483
 Info: Elaborating entity "add4" for the top level hierarchy
 Warning: No superset bus at connection
 Warning: No superset bus at connection
 Warning: No superset bus at connection
-Info: Elaborating entity "7483" for hierarchy "7483:U1"
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus50/libraries/others/maxplus2/7483.bdf
+    Info: Found entity 1: 7483
+Info: Elaborating entity "7483" for hierarchy "7483:inst"
 Info: Ignored 1 buffer(s)
     Info: Ignored 1 SOFT buffer(s)
 Info: Implemented 24 device resources after synthesis - the final resource count might be different
     Info: Implemented 9 input pins
     Info: Implemented 5 output pins
     Info: Implemented 10 logic cells
-Info: Quartus II Analysis & Synthesis was successful. 0 errors, 4 warnings
-    Info: Processing ended: Sat Dec 10 04:02:49 2022
-    Info: Elapsed time: 00:00:00
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 3 warnings
+    Info: Processing ended: Wed Dec 28 11:55:23 2022
+    Info: Elapsed time: 00:00:01
 
 

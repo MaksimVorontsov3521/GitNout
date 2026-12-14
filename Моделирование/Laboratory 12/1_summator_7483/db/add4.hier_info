@@ -9,10 +9,10 @@ A[0] => 7483:inst.A1
 A[1] => 7483:inst.A2
 A[2] => 7483:inst.A3
 A[3] => 7483:inst.A4
-S[0] <= <GND>
-S[1] <= 7483:inst.S1
-S[2] <= 7483:inst.S2
-S[3] <= 7483:inst.S3
+S[0] <= 7483:inst.S1
+S[1] <= 7483:inst.S2
+S[2] <= 7483:inst.S3
+S[3] <= 7483:inst.S4
 
 
 |add4|7483:inst

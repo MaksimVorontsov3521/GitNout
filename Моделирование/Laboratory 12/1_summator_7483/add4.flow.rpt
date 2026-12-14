@@ -1,5 +1,5 @@
 Flow report for add4
-Sat Dec 10 04:02:51 2022
+Wed Dec 28 11:55:31 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -36,7 +36,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------------+
 ; Flow Summary                                                        ;
 +--------------------------+------------------------------------------+
-; Flow Status              ; Successful - Sat Dec 10 04:02:51 2022    ;
+; Flow Status              ; Successful - Wed Dec 28 11:55:31 2022    ;
 ; Quartus II Version       ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name            ; add4                                     ;
 ; Top-level Entity Name    ; add4                                     ;
@@ -59,7 +59,7 @@ applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/10/2022 04:02:49 ;
+; Start date & time ; 12/28/2022 11:55:23 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; add4                ;
 +-------------------+---------------------+
@@ -70,21 +70,21 @@ applicable agreement for further details.
 +----------------------+--------------+
 ; Module Name          ; Elapsed Time ;
 +----------------------+--------------+
-; Analysis & Synthesis ; 00:00:00     ;
-; Fitter               ; 00:00:01     ;
-; Assembler            ; 00:00:00     ;
-; Timing Analyzer      ; 00:00:00     ;
-; Total                ; 00:00:01     ;
+; Analysis & Synthesis ; 00:00:01     ;
+; Fitter               ; 00:00:02     ;
+; Assembler            ; 00:00:01     ;
+; Timing Analyzer      ; 00:00:01     ;
+; Total                ; 00:00:05     ;
 +----------------------+--------------+
 
 
 ------------
 ; Flow Log ;
 ------------
-quartus_map add4
-quartus_fit add4
-quartus_asm add4
-quartus_tan add4
+quartus_map --read_settings_files=on --write_settings_files=off add4 -c add4
+quartus_fit --read_settings_files=off --write_settings_files=off add4 -c add4
+quartus_asm --read_settings_files=off --write_settings_files=off add4 -c add4
+quartus_tan --read_settings_files=off --write_settings_files=off add4 -c add4 --timing_analysis_only
 
 
 

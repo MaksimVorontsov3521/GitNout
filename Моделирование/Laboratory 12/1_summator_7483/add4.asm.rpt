@@ -1,5 +1,5 @@
 Assembler report for add4
-Sat Dec 10 04:02:51 2022
+Wed Dec 28 11:55:29 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -10,8 +10,8 @@ Version 5.0 Build 148 04/26/2005 SJ Full Version
   2. Assembler Summary
   3. Assembler Settings
   4. Assembler Generated Files
-  5. Assembler Device Options: C:/dsh/add4/add4.sof
-  6. Assembler Device Options: C:/dsh/add4/add4.pof
+  5. Assembler Device Options: Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.sof
+  6. Assembler Device Options: Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.pof
   7. Assembler Messages
 
 
@@ -38,7 +38,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Sat Dec 10 04:02:51 2022 ;
+; Assembler Status      ; Successful - Wed Dec 28 11:55:29 2022 ;
 ; Revision Name         ; add4                                  ;
 ; Top-level Entity Name ; add4                                  ;
 ; Family                ; Stratix                               ;
@@ -78,36 +78,36 @@ applicable agreement for further details.
 +--------------------------------------------------------------------------------+----------+---------------+
 
 
-+---------------------------+
-; Assembler Generated Files ;
-+---------------------------+
-; File Name                 ;
-+---------------------------+
-; C:/dsh/add4/add4.sof      ;
-; C:/dsh/add4/add4.pof      ;
-+---------------------------+
++-----------------------------------------------------------------+
+; Assembler Generated Files                                       ;
++-----------------------------------------------------------------+
+; File Name                                                       ;
++-----------------------------------------------------------------+
+; Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.sof ;
+; Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.pof ;
++-----------------------------------------------------------------+
 
 
-+------------------------------------------------+
-; Assembler Device Options: C:/dsh/add4/add4.sof ;
-+----------------+-------------------------------+
-; Option         ; Setting                       ;
-+----------------+-------------------------------+
-; Device         ; EP1S10F484C5                  ;
-; JTAG usercode  ; 0xFFFFFFFF                    ;
-; Checksum       ; 0x00135169                    ;
-+----------------+-------------------------------+
++-------------------------------------------------------------------------------------------+
+; Assembler Device Options: Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.sof ;
++----------------+--------------------------------------------------------------------------+
+; Option         ; Setting                                                                  ;
++----------------+--------------------------------------------------------------------------+
+; Device         ; EP1S10F484C5                                                             ;
+; JTAG usercode  ; 0xFFFFFFFF                                                               ;
+; Checksum       ; 0x00135169                                                               ;
++----------------+--------------------------------------------------------------------------+
 
 
-+------------------------------------------------+
-; Assembler Device Options: C:/dsh/add4/add4.pof ;
-+----------------+-------------------------------+
-; Option         ; Setting                       ;
-+----------------+-------------------------------+
-; Device         ; EPC4                          ;
-; JTAG usercode  ; 0x00000000                    ;
-; Checksum       ; 0x0632226E                    ;
-+----------------+-------------------------------+
++-------------------------------------------------------------------------------------------+
+; Assembler Device Options: Z:/GitNout/Моделирование/Laboratory 12/1_summator_7483/add4.pof ;
++----------------+--------------------------------------------------------------------------+
+; Option         ; Setting                                                                  ;
++----------------+--------------------------------------------------------------------------+
+; Device         ; EPC4                                                                     ;
+; JTAG usercode  ; 0x00000000                                                               ;
+; Checksum       ; 0x0632226E                                                               ;
++----------------+--------------------------------------------------------------------------+
 
 
 +--------------------+
@@ -116,23 +116,10 @@ applicable agreement for further details.
 Info: *******************************************************************
 Info: Running Quartus II Assembler
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Copyright (C) 1991-2005 Altera Corporation. All rights reserved.
-    Info: Your use of Altera Corporation's design tools, logic functions 
-    Info: and other software and tools, and its AMPP partner logic       
-    Info: functions, and any output files any of the foregoing           
-    Info: (including device programming or simulation files), and any    
-    Info: associated documentation or information are expressly subject  
-    Info: to the terms and conditions of the Altera Program License      
-    Info: Subscription Agreement, Altera MegaCore Function License       
-    Info: Agreement, or other applicable license agreement, including,   
-    Info: without limitation, that your use is for the sole purpose of   
-    Info: programming logic devices manufactured by Altera and sold by   
-    Info: Altera or its authorized distributors.  Please refer to the    
-    Info: applicable agreement for further details.
-    Info: Processing started: Sat Dec 10 04:02:51 2022
-Info: Command: quartus_asm add4
+    Info: Processing started: Wed Dec 28 11:55:28 2022
+Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off add4 -c add4
 Info: Quartus II Assembler was successful. 0 errors, 0 warnings
-    Info: Processing ended: Sat Dec 10 04:02:51 2022
-    Info: Elapsed time: 00:00:00
+    Info: Processing ended: Wed Dec 28 11:55:29 2022
+    Info: Elapsed time: 00:00:01
 
 

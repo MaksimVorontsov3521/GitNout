@@ -18,6 +18,7 @@ A[6] => 74181:inst1.A2N
 A[7] => 74181:inst1.A3N
 M => 74181:inst1.M
 M => 74181:inst.M
+CN => 74182:inst2.CI
 CN => 74181:inst.CN
 S[0] => 74181:inst.S0
 S[0] => 74181:inst1.S0

@@ -761,14 +761,6 @@ applicable agreement for further details.
 	(pt 760 376)
 )
 (connector
-	(pt 760 296)
-	(pt 760 376)
-)
-(connector
-	(pt 704 296)
-	(pt 760 296)
-)
-(connector
 	(pt 904 360)
 	(pt 776 360)
 )
@@ -964,6 +956,14 @@ applicable agreement for further details.
 	(pt 320 200)
 	(pt 352 200)
 	(bus)
+)
+(connector
+	(pt 760 408)
+	(pt 760 376)
+)
+(connector
+	(pt 704 408)
+	(pt 760 408)
 )
 (junction (pt 544 424))
 (junction (pt 544 440))
