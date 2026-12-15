@@ -1,10 +1,3 @@
-/* Лабораторная работа 7, задание 5 (A7.txt, строки 37-38).
-   Механизм перевода числа 16.02 в форматы ПЗ КВ/ДВ/ВВ: двоичные разряды
-   (целая часть делением на 2, дробная умножением на 2), нормализация,
-   смещение порядка, поле мантиссы с округлением, сборка слова и сверка с
-   тем, что положило в память число. Весь расчёт ведётся побитовыми
-   строками - 64-разрядная арифметика для 80-битного ВВ не нужна.
-   Сборка: tcc -B -ms -v -nd:\build lab7_5.c -> lab7_5.EXE */
 
 #include <stdio.h>
 #include <string.h>
@@ -13,11 +6,11 @@
 #include <conio.h>
 #endif
 
-#define NFRAC 90                      /* дробных битов считаем с запасом */
+#define NFRAC 90
 
-static char sb[8 + NFRAC];            /* биты мантиссы: sb[0] - старшая 1 */
-static int nwhole;                    /* битов в целой части (у 16 - пять) */
-static int head, per;                 /* головка и период дробной части */
+static char sb[8 + NFRAC];
+static int nwhole;
+static int head, per;
 
 static void wait_enter(void)
 {
@@ -28,9 +21,6 @@ static void wait_enter(void)
 #endif
 }
 
-/* 16.02 = 801/50 = 16 + 1/50. Целая часть - делением на 2, дробная -
-   умножением на 2: остаток r/50 удваивается, целая часть продукта и есть
-   очередной бит; первый повтор остатка обнажает период. */
 static void gen_bits(void)
 {
     unsigned n = 16u;
@@ -86,8 +76,7 @@ static void put_bits(char *dst, unsigned v, int n)
     for (i = 0; i < n; i++) dst[i] = (char) ('0' + (int) ((v >> (n - 1 - i)) & 1u));
 }
 
-/* поле мантиссы: n бит из sb начиная с s0, округление G/R/S к ближайшему
-   чётному. *pinc - был прирост; возврат 1 - перенос за поле (тогда E+1). */
+
 static int round_field(int s0, int n, char *out, int *pg, int *pr, int *ps, int *pinc)
 {
     int i, inc;
@@ -108,7 +97,7 @@ static int round_field(int s0, int n, char *out, int *pg, int *pr, int *ps, int 
     return 1;
 }
 
-/* сборка байтов в порядке памяти (младший байт первым) */
+
 static void bits_to_bytes(const char *bits, int n, unsigned char *b)
 {
     int i, nb = n / 8;
@@ -142,7 +131,7 @@ int main(void)
     int e_kv, e_dv, e_vv, expo, g, r_, s, inc, ovf;
 
     gen_bits();
-    expo = nwhole - 1;                /* точка влево на 4: 16.02 = 1.x * 2^4 */
+    expo = nwhole - 1;
     e_kv = expo + 127;
     e_dv = expo + 1023;
     e_vv = expo + 16383;

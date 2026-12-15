@@ -1,9 +1,3 @@
-; Лабораторная работа 7, задание 3 (A7.txt, строки 31-32).
-; Прочитать и проанализировать регистры FPU: слово управления (CW)
-; и слово состояния (SW). Значения снимаются командами FSTCW/FSTSW
-; и разбираются по полям; те же числа видны в TD в окне FPU-registers.
-; Сборка: tasm /zi /dNOWAIT ..\lab7_3.asm + tlink /v /t lab7_3 -> lab7_3.COM
-
 .286
 .MODEL TINY
 
@@ -21,51 +15,51 @@ START:
         ShowS MsgHead
         ShowS MsgLegend
 
-        ; --- слово управления после FINIT: маска, PC, RC, IC ---
+        
         fstcw CWv
         ShowS MsgCw
         mov  ax, CWv
         call Phex16
         ShowS MsgMasks
         mov  al, byte ptr CWv
-        and  al, 3Fh                    ; биты 5..0 - маски исключений
+        and  al, 3Fh                    
         call Phex8
         ShowS MsgPc
         mov  ax, CWv
         mov  cl, 8
         shr  ax, cl
-        and  al, 3                      ; биты 9..8 - разрядность мантиссы
+        and  al, 3                      
         mov  dl, al
         call Pnib
         ShowS MsgRc
         mov  ax, CWv
         mov  cl, 10
         shr  ax, cl
-        and  al, 3                      ; биты 11..10 - способ округления
+        and  al, 3                      
         mov  dl, al
         call Pnib
         ShowS MsgIc
         mov  ax, CWv
         mov  cl, 12
         shr  ax, cl
-        and  al, 1                      ; бит 12 - управление бесконечностями
+        and  al, 1                      
         mov  dl, al
         call Pnib
         ShowS MsgCr
 
-        ; --- слово состояния: нулевое, затем в работе ---
+        
         fstsw SWv
         ShowS MsgSw0
         call PrintSW
 
-        ShowS MsgSw1                    ; вершина указателя стека
+        ShowS MsgSw1                    
         fld1
         fild word ptr Two
         fild word ptr Three
         fstsw SWv
         call PrintSW
 
-        faddp                           ; две поправки: 6.0 остаётся в ST(0)
+        faddp                           
         faddp
         fstsw SWv
         ShowS MsgSw2
@@ -74,12 +68,12 @@ START:
         finit
         fld1
         fild word ptr Three
-        fdivp                           ; 1.0/3.0 - неточный результат
+        fdivp                           
         fstsw SWv
         ShowS MsgSw3
         call PrintSW
 
-        fclex                           ; сброс флагов исключений
+        fclex                           
         fstsw SWv
         ShowS MsgSw4
         call PrintSW
@@ -92,9 +86,9 @@ ENDIF
         mov  ax, 4C00h
         int  21h
 
-; ---------------------------------------------------------------------------
-; PrintSW: SWv -> 'XXXXh  TOP=N  флаги bits 0..7'
-; ---------------------------------------------------------------------------
+
+
+
 PrintSW PROC
         mov  ax, SWv
         call Phex16
@@ -102,7 +96,7 @@ PrintSW PROC
         mov  ax, SWv
         mov  cl, 11
         shr  ax, cl
-        and  al, 7                      ; биты 13..11 - указатель вершины
+        and  al, 7                      
         mov  dl, al
         call Pnib
         ShowS MsgTwoSp
@@ -125,7 +119,7 @@ L_fl2:  ShowS MsgCr
         ret
 PrintSW ENDP
 
-Phex16 PROC                             ; AX -> 4 шестнадцатеричные цифры
+Phex16 PROC                             
         push ax bx cx dx
         mov  cx, 4
 L_ph_loop:
@@ -141,7 +135,7 @@ L_ph_loop:
         ret
 Phex16 ENDP
 
-Phex8 PROC                              ; AL -> 2 шестнадцатеричные цифры
+Phex8 PROC                              
         push ax bx cx dx
         mov  bl, al
         shr  al, 4
@@ -153,7 +147,7 @@ Phex8 PROC                              ; AL -> 2 шестнадцатеричн
         ret
 Phex8 ENDP
 
-Pnib PROC                               ; DL -> печать младшего ниббла
+Pnib PROC                               
         and  dl, 0Fh
         add  dl, 30h
         cmp  dl, 39h

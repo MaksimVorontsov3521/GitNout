@@ -1,17 +1,10 @@
-/* Лабораторная работа 7, задание 2 (A7.txt, строка 30).
-   Получить в FPU нечисло (NaN) и показать его.
-   0.0 / 0.0 - недействительная операция; ответ FPU по умолчанию -
-   "real indefinite", тихий NaN. 80-битный образ переменной long double
-   есть слепок регистра ST(0), в котором это значение и родилось.
-   Сборка: tcc -B -ms -v -nd:\build lab7_2.c  ->  lab7_2.EXE */
-
 #include <stdio.h>
 
 #ifndef NOWAIT
 #include <conio.h>
 #endif
 
-/* печать n байтов образа в машинном порядке (младший первым) */
+
 static void pbytes(const char *lbl, const void *p, int n)
 {
     const unsigned char *b = (const unsigned char *) p;
@@ -21,8 +14,7 @@ static void pbytes(const char *lbl, const void *p, int n)
     printf("\n");
 }
 
-/* разбор 80-битного (ВВ) образа по полям: знак, порядок, явный бит J,
-   quiet-бит Q, остальные разряды мантиссы - и класс числа */
+
 static void dec_ext(const char *lbl, const void *p)
 {
     const unsigned char *b = (const unsigned char *) p;
@@ -47,8 +39,8 @@ static void dec_ext(const char *lbl, const void *p)
 int main(void)
 {
     volatile double z = 0.0;
-    volatile double q = z / z;                /* FDIV 0.0/0.0 - особый случай I */
-    volatile long double e = (long double) q; /* слепок регистра ST(0), 80 бит */
+    volatile double q = z / z;
+    volatile long double e = (long double) q; 
 
     printf("--- 2) NaN IN THE FPU: 0.0 / 0.0 ---\n");
     pbytes("  DV (double, 8 byte)  : ", (const void *) &q, 8);
