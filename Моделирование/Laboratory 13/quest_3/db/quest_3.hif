@@ -20,6 +20,9 @@ VHSM_ON
 # storage
 db|quest_3.(1).cnf
 db|quest_3.(1).cnf
+# hierarchies {
+74244:inst8
+}
 # end
 # entity
 74374
@@ -31,6 +34,12 @@ db|quest_3.(1).cnf
 # storage
 db|quest_3.(2).cnf
 db|quest_3.(2).cnf
+# hierarchies {
+74374:inst1
+74374:inst5
+74374:inst6
+74374:inst7
+}
 # end
 # entity
 74155
@@ -47,48 +56,17 @@ db|quest_3.(3).cnf
 }
 # end
 # entity
-74374mod
-# case_insensitive
-# source_file
-74374mod.bdf
-1672271304
-23
-# storage
-db|quest_3.(4).cnf
-db|quest_3.(4).cnf
-# hierarchies {
-74374mod:inst12
-74374mod:inst13
-74374mod:inst14
-74374mod:inst15
-}
-# end
-# entity
 quest_3
 # case_insensitive
 # source_file
 quest_3.bdf
-1672271896
+1672275271
 23
 # storage
 db|quest_3.(0).cnf
 db|quest_3.(0).cnf
 # hierarchies {
 |
-}
-# end
-# entity
-74244mod
-# case_insensitive
-# source_file
-74244mod.bdf
-1672271838
-23
-# storage
-db|quest_3.(5).cnf
-db|quest_3.(5).cnf
-# hierarchies {
-74244mod:inst
 }
 # end
 # complete

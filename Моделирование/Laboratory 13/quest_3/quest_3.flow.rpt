@@ -1,5 +1,5 @@
 Flow report for quest_3
-Thu Dec 29 02:58:30 2022
+Thu Dec 29 03:54:52 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -36,14 +36,14 @@ applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +------------------------------------+------------------------------------------+
-; Flow Status                        ; Successful - Thu Dec 29 02:58:30 2022    ;
+; Flow Status                        ; Successful - Thu Dec 29 03:54:52 2022    ;
 ; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name                      ; quest_3                                  ;
 ; Top-level Entity Name              ; quest_3                                  ;
 ; Family                             ; Cyclone II                               ;
 ; Met timing requirements            ; Yes                                      ;
-; Total logic elements               ; 0 / 4,608 ( 0 % )                        ;
-; Total registers                    ; 0                                        ;
+; Total logic elements               ; 9 / 4,608 ( < 1 % )                      ;
+; Total registers                    ; 8                                        ;
 ; Total pins                         ; 28 / 89 ( 31 % )                         ;
 ; Total virtual pins                 ; 0                                        ;
 ; Total memory bits                  ; 0 / 119,808 ( 0 % )                      ;
@@ -59,7 +59,7 @@ applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/29/2022 02:58:26 ;
+; Start date & time ; 12/29/2022 03:54:46 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; quest_3             ;
 +-------------------+---------------------+
@@ -70,11 +70,11 @@ applicable agreement for further details.
 +----------------------+--------------+
 ; Module Name          ; Elapsed Time ;
 +----------------------+--------------+
-; Analysis & Synthesis ; 00:00:00     ;
-; Fitter               ; 00:00:01     ;
+; Analysis & Synthesis ; 00:00:01     ;
+; Fitter               ; 00:00:03     ;
 ; Assembler            ; 00:00:00     ;
-; Timing Analyzer      ; 00:00:00     ;
-; Total                ; 00:00:01     ;
+; Timing Analyzer      ; 00:00:01     ;
+; Total                ; 00:00:05     ;
 +----------------------+--------------+
 
 

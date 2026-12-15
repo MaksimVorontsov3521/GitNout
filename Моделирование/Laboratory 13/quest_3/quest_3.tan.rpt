@@ -1,5 +1,5 @@
 Timing Analyzer report for quest_3
-Thu Dec 29 02:58:30 2022
+Thu Dec 29 03:54:52 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -7,8 +7,14 @@ Version 5.0 Build 148 04/26/2005 SJ Full Version
 ; Table of Contents ;
 ---------------------
   1. Legal Notice
-  2. Timing Analyzer Settings
-  3. Timing Analyzer Messages
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. tsu
+  6. tco
+  7. tpd
+  8. th
+  9. Timing Analyzer Messages
 
 
 
@@ -29,6 +35,19 @@ programming logic devices manufactured by Altera and sold by
 Altera or its authorized distributors.  Please refer to the    
 applicable agreement for further details.
 
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                     ;
++------------------------------+-------+---------------+-------------+----------------+----------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time ; From           ; To             ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+-------------+----------------+----------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 2.600 ns    ; d[3]           ; 74374:inst1|16 ;            ; wr       ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 7.537 ns    ; 74374:inst1|16 ; q[3]           ; a1         ;          ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 9.059 ns    ; rd             ; q[1]           ;            ;          ; 0            ;
+; Worst-case th                ; N/A   ; None          ; 2.510 ns    ; d[6]           ; 74374:inst1|19 ;            ; a1       ; 0            ;
+; Total number of failed paths ;       ;               ;             ;                ;                ;            ;          ; 0            ;
++------------------------------+-------+---------------+-------------+----------------+----------------+------------+----------+--------------+
 
 
 +------------------------------------------------------------------------------------------------------+
@@ -56,17 +75,220 @@ applicable agreement for further details.
 +-------------------------------------------------------+--------------------+------+----+-------------+
 
 
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; a1              ;                    ; User Pin ; NONE             ; 0.000 ns      ; 0.000 ns     ; NONE     ; N/A                   ; N/A                 ; N/A    ;              ;
+; a0              ;                    ; User Pin ; NONE             ; 0.000 ns      ; 0.000 ns     ; NONE     ; N/A                   ; N/A                 ; N/A    ;              ;
+; wr              ;                    ; User Pin ; NONE             ; 0.000 ns      ; 0.000 ns     ; NONE     ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++----------------------------------------------------------------------+
+; tsu                                                                  ;
++-------+--------------+------------+------+----------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From ; To             ; To Clock ;
++-------+--------------+------------+------+----------------+----------+
+; N/A   ; None         ; 2.600 ns   ; d[3] ; 74374:inst1|16 ; wr       ;
+; N/A   ; None         ; 2.526 ns   ; d[0] ; 74374:inst1|13 ; wr       ;
+; N/A   ; None         ; 2.479 ns   ; d[1] ; 74374:inst1|14 ; wr       ;
+; N/A   ; None         ; 2.394 ns   ; d[3] ; 74374:inst1|16 ; a0       ;
+; N/A   ; None         ; 2.320 ns   ; d[0] ; 74374:inst1|13 ; a0       ;
+; N/A   ; None         ; 2.281 ns   ; d[7] ; 74374:inst1|20 ; wr       ;
+; N/A   ; None         ; 2.278 ns   ; d[3] ; 74374:inst1|16 ; a1       ;
+; N/A   ; None         ; 2.273 ns   ; d[1] ; 74374:inst1|14 ; a0       ;
+; N/A   ; None         ; 2.266 ns   ; d[2] ; 74374:inst1|15 ; wr       ;
+; N/A   ; None         ; 2.204 ns   ; d[0] ; 74374:inst1|13 ; a1       ;
+; N/A   ; None         ; 2.157 ns   ; d[1] ; 74374:inst1|14 ; a1       ;
+; N/A   ; None         ; 2.075 ns   ; d[7] ; 74374:inst1|20 ; a0       ;
+; N/A   ; None         ; 2.060 ns   ; d[2] ; 74374:inst1|15 ; a0       ;
+; N/A   ; None         ; 1.959 ns   ; d[7] ; 74374:inst1|20 ; a1       ;
+; N/A   ; None         ; 1.944 ns   ; d[2] ; 74374:inst1|15 ; a1       ;
+; N/A   ; None         ; -1.496 ns  ; d[4] ; 74374:inst1|17 ; wr       ;
+; N/A   ; None         ; -1.600 ns  ; d[5] ; 74374:inst1|18 ; wr       ;
+; N/A   ; None         ; -1.702 ns  ; d[4] ; 74374:inst1|17 ; a0       ;
+; N/A   ; None         ; -1.806 ns  ; d[5] ; 74374:inst1|18 ; a0       ;
+; N/A   ; None         ; -1.818 ns  ; d[4] ; 74374:inst1|17 ; a1       ;
+; N/A   ; None         ; -1.922 ns  ; d[5] ; 74374:inst1|18 ; a1       ;
+; N/A   ; None         ; -2.054 ns  ; d[6] ; 74374:inst1|19 ; wr       ;
+; N/A   ; None         ; -2.260 ns  ; d[6] ; 74374:inst1|19 ; a0       ;
+; N/A   ; None         ; -2.376 ns  ; d[6] ; 74374:inst1|19 ; a1       ;
++-------+--------------+------------+------+----------------+----------+
+
+
++------------------------------------------------------------------------+
+; tco                                                                    ;
++-------+--------------+------------+----------------+------+------------+
+; Slack ; Required tco ; Actual tco ; From           ; To   ; From Clock ;
++-------+--------------+------------+----------------+------+------------+
+; N/A   ; None         ; 7.537 ns   ; 74374:inst1|16 ; w[3] ; a1         ;
+; N/A   ; None         ; 7.537 ns   ; 74374:inst1|16 ; q[3] ; a1         ;
+; N/A   ; None         ; 7.421 ns   ; 74374:inst1|16 ; w[3] ; a0         ;
+; N/A   ; None         ; 7.421 ns   ; 74374:inst1|16 ; q[3] ; a0         ;
+; N/A   ; None         ; 7.341 ns   ; 74374:inst1|18 ; q[5] ; a1         ;
+; N/A   ; None         ; 7.287 ns   ; 74374:inst1|13 ; w[0] ; a1         ;
+; N/A   ; None         ; 7.287 ns   ; 74374:inst1|13 ; q[0] ; a1         ;
+; N/A   ; None         ; 7.286 ns   ; 74374:inst1|20 ; w[7] ; a1         ;
+; N/A   ; None         ; 7.286 ns   ; 74374:inst1|20 ; q[7] ; a1         ;
+; N/A   ; None         ; 7.278 ns   ; 74374:inst1|15 ; w[2] ; a1         ;
+; N/A   ; None         ; 7.278 ns   ; 74374:inst1|15 ; q[2] ; a1         ;
+; N/A   ; None         ; 7.273 ns   ; 74374:inst1|14 ; w[1] ; a1         ;
+; N/A   ; None         ; 7.273 ns   ; 74374:inst1|14 ; q[1] ; a1         ;
+; N/A   ; None         ; 7.225 ns   ; 74374:inst1|18 ; q[5] ; a0         ;
+; N/A   ; None         ; 7.215 ns   ; 74374:inst1|16 ; w[3] ; wr         ;
+; N/A   ; None         ; 7.215 ns   ; 74374:inst1|16 ; q[3] ; wr         ;
+; N/A   ; None         ; 7.191 ns   ; 74374:inst1|18 ; w[5] ; a1         ;
+; N/A   ; None         ; 7.171 ns   ; 74374:inst1|13 ; w[0] ; a0         ;
+; N/A   ; None         ; 7.171 ns   ; 74374:inst1|13 ; q[0] ; a0         ;
+; N/A   ; None         ; 7.170 ns   ; 74374:inst1|20 ; w[7] ; a0         ;
+; N/A   ; None         ; 7.170 ns   ; 74374:inst1|20 ; q[7] ; a0         ;
+; N/A   ; None         ; 7.167 ns   ; 74374:inst1|19 ; w[6] ; a1         ;
+; N/A   ; None         ; 7.167 ns   ; 74374:inst1|19 ; q[6] ; a1         ;
+; N/A   ; None         ; 7.162 ns   ; 74374:inst1|15 ; w[2] ; a0         ;
+; N/A   ; None         ; 7.162 ns   ; 74374:inst1|15 ; q[2] ; a0         ;
+; N/A   ; None         ; 7.157 ns   ; 74374:inst1|14 ; w[1] ; a0         ;
+; N/A   ; None         ; 7.157 ns   ; 74374:inst1|14 ; q[1] ; a0         ;
+; N/A   ; None         ; 7.075 ns   ; 74374:inst1|18 ; w[5] ; a0         ;
+; N/A   ; None         ; 7.051 ns   ; 74374:inst1|19 ; w[6] ; a0         ;
+; N/A   ; None         ; 7.051 ns   ; 74374:inst1|19 ; q[6] ; a0         ;
+; N/A   ; None         ; 7.026 ns   ; 74374:inst1|17 ; w[4] ; a1         ;
+; N/A   ; None         ; 7.026 ns   ; 74374:inst1|17 ; q[4] ; a1         ;
+; N/A   ; None         ; 7.019 ns   ; 74374:inst1|18 ; q[5] ; wr         ;
+; N/A   ; None         ; 6.965 ns   ; 74374:inst1|13 ; w[0] ; wr         ;
+; N/A   ; None         ; 6.965 ns   ; 74374:inst1|13 ; q[0] ; wr         ;
+; N/A   ; None         ; 6.964 ns   ; 74374:inst1|20 ; w[7] ; wr         ;
+; N/A   ; None         ; 6.964 ns   ; 74374:inst1|20 ; q[7] ; wr         ;
+; N/A   ; None         ; 6.956 ns   ; 74374:inst1|15 ; w[2] ; wr         ;
+; N/A   ; None         ; 6.956 ns   ; 74374:inst1|15 ; q[2] ; wr         ;
+; N/A   ; None         ; 6.951 ns   ; 74374:inst1|14 ; w[1] ; wr         ;
+; N/A   ; None         ; 6.951 ns   ; 74374:inst1|14 ; q[1] ; wr         ;
+; N/A   ; None         ; 6.910 ns   ; 74374:inst1|17 ; w[4] ; a0         ;
+; N/A   ; None         ; 6.910 ns   ; 74374:inst1|17 ; q[4] ; a0         ;
+; N/A   ; None         ; 6.869 ns   ; 74374:inst1|18 ; w[5] ; wr         ;
+; N/A   ; None         ; 6.845 ns   ; 74374:inst1|19 ; w[6] ; wr         ;
+; N/A   ; None         ; 6.845 ns   ; 74374:inst1|19 ; q[6] ; wr         ;
+; N/A   ; None         ; 6.704 ns   ; 74374:inst1|17 ; w[4] ; wr         ;
+; N/A   ; None         ; 6.704 ns   ; 74374:inst1|17 ; q[4] ; wr         ;
++-------+--------------+------------+----------------+------+------------+
+
+
++-----------------------------------------------------------+
+; tpd                                                       ;
++-------+-------------------+-----------------+------+------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From ; To   ;
++-------+-------------------+-----------------+------+------+
+; N/A   ; None              ; 9.059 ns        ; rd   ; q[1] ;
+; N/A   ; None              ; 9.040 ns        ; rd   ; q[3] ;
+; N/A   ; None              ; 9.015 ns        ; rd   ; q[0] ;
+; N/A   ; None              ; 8.888 ns        ; rd   ; q[2] ;
+; N/A   ; None              ; 8.826 ns        ; rd   ; q[7] ;
+; N/A   ; None              ; 8.764 ns        ; rd   ; q[6] ;
+; N/A   ; None              ; 8.578 ns        ; rd   ; q[5] ;
+; N/A   ; None              ; 8.249 ns        ; rd   ; q[4] ;
++-------+-------------------+-----------------+------+------+
+
+
++----------------------------------------------------------------------------+
+; th                                                                         ;
++---------------+-------------+-----------+------+----------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From ; To             ; To Clock ;
++---------------+-------------+-----------+------+----------------+----------+
+; N/A           ; None        ; 2.510 ns  ; d[6] ; 74374:inst1|19 ; a1       ;
+; N/A           ; None        ; 2.394 ns  ; d[6] ; 74374:inst1|19 ; a0       ;
+; N/A           ; None        ; 2.188 ns  ; d[6] ; 74374:inst1|19 ; wr       ;
+; N/A           ; None        ; 2.056 ns  ; d[5] ; 74374:inst1|18 ; a1       ;
+; N/A           ; None        ; 1.952 ns  ; d[4] ; 74374:inst1|17 ; a1       ;
+; N/A           ; None        ; 1.940 ns  ; d[5] ; 74374:inst1|18 ; a0       ;
+; N/A           ; None        ; 1.836 ns  ; d[4] ; 74374:inst1|17 ; a0       ;
+; N/A           ; None        ; 1.734 ns  ; d[5] ; 74374:inst1|18 ; wr       ;
+; N/A           ; None        ; 1.630 ns  ; d[4] ; 74374:inst1|17 ; wr       ;
+; N/A           ; None        ; -1.810 ns ; d[2] ; 74374:inst1|15 ; a1       ;
+; N/A           ; None        ; -1.825 ns ; d[7] ; 74374:inst1|20 ; a1       ;
+; N/A           ; None        ; -1.926 ns ; d[2] ; 74374:inst1|15 ; a0       ;
+; N/A           ; None        ; -1.941 ns ; d[7] ; 74374:inst1|20 ; a0       ;
+; N/A           ; None        ; -2.023 ns ; d[1] ; 74374:inst1|14 ; a1       ;
+; N/A           ; None        ; -2.070 ns ; d[0] ; 74374:inst1|13 ; a1       ;
+; N/A           ; None        ; -2.132 ns ; d[2] ; 74374:inst1|15 ; wr       ;
+; N/A           ; None        ; -2.139 ns ; d[1] ; 74374:inst1|14 ; a0       ;
+; N/A           ; None        ; -2.144 ns ; d[3] ; 74374:inst1|16 ; a1       ;
+; N/A           ; None        ; -2.147 ns ; d[7] ; 74374:inst1|20 ; wr       ;
+; N/A           ; None        ; -2.186 ns ; d[0] ; 74374:inst1|13 ; a0       ;
+; N/A           ; None        ; -2.260 ns ; d[3] ; 74374:inst1|16 ; a0       ;
+; N/A           ; None        ; -2.345 ns ; d[1] ; 74374:inst1|14 ; wr       ;
+; N/A           ; None        ; -2.392 ns ; d[0] ; 74374:inst1|13 ; wr       ;
+; N/A           ; None        ; -2.466 ns ; d[3] ; 74374:inst1|16 ; wr       ;
++---------------+-------------+-----------+------+----------------+----------+
+
+
 +--------------------------+
 ; Timing Analyzer Messages ;
 +--------------------------+
 Info: *******************************************************************
 Info: Running Quartus II Timing Analyzer
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Processing started: Thu Dec 29 02:58:30 2022
+    Info: Processing started: Thu Dec 29 03:54:51 2022
 Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off quest_3 -c quest_3 --timing_analysis_only
-Warning: No paths found for timing analysis
-Info: Quartus II Timing Analyzer was successful. 0 errors, 1 warning
-    Info: Processing ended: Thu Dec 29 02:58:30 2022
-    Info: Elapsed time: 00:00:00
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "a1" is an undefined clock
+    Info: Assuming node "a0" is an undefined clock
+    Info: Assuming node "wr" is an undefined clock
+Warning: Found 1 node(s) in clock paths which may be acting as ripple and/or gated clocks -- node(s) analyzed as buffer(s) resulting in clock skew
+    Info: Detected gated clock "inst2~13" as buffer
+Info: No valid register-to-register data paths exist for clock "a1"
+Info: No valid register-to-register data paths exist for clock "a0"
+Info: No valid register-to-register data paths exist for clock "wr"
+Info: tsu for register "74374:inst1|16" (data pin = "d[3]", clock pin = "wr") is 2.600 ns
+    Info: + Longest pin to register delay is 6.191 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.804 ns) = 0.804 ns; Loc. = PIN_120; Fanout = 1; PIN Node = 'd[3]'
+        Info: 2: + IC(5.014 ns) + CELL(0.373 ns) = 6.191 ns; Loc. = LCFF_X17_Y13_N19; Fanout = 2; REG Node = '74374:inst1|16'
+        Info: Total cell delay = 1.177 ns ( 19.01 % )
+        Info: Total interconnect delay = 5.014 ns ( 80.99 % )
+    Info: + Micro setup delay of destination is -0.036 ns
+    Info: - Shortest clock path from clock "wr" to destination register is 3.555 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.805 ns) = 0.805 ns; Loc. = PIN_25; Fanout = 1; CLK Node = 'wr'
+        Info: 2: + IC(0.651 ns) + CELL(0.153 ns) = 1.609 ns; Loc. = LCCOMB_X1_Y5_N0; Fanout = 1; COMB Node = 'inst2~13'
+        Info: 3: + IC(0.555 ns) + CELL(0.000 ns) = 2.164 ns; Loc. = CLKCTRL_G0; Fanout = 8; COMB Node = 'inst2~13clkctrl'
+        Info: 4: + IC(0.843 ns) + CELL(0.548 ns) = 3.555 ns; Loc. = LCFF_X17_Y13_N19; Fanout = 2; REG Node = '74374:inst1|16'
+        Info: Total cell delay = 1.506 ns ( 42.36 % )
+        Info: Total interconnect delay = 2.049 ns ( 57.64 % )
+Info: tco from clock "a1" to destination pin "w[3]" through register "74374:inst1|16" is 7.537 ns
+    Info: + Longest clock path from clock "a1" to source register is 3.877 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.805 ns) = 0.805 ns; Loc. = PIN_26; Fanout = 1; CLK Node = 'a1'
+        Info: 2: + IC(0.698 ns) + CELL(0.428 ns) = 1.931 ns; Loc. = LCCOMB_X1_Y5_N0; Fanout = 1; COMB Node = 'inst2~13'
+        Info: 3: + IC(0.555 ns) + CELL(0.000 ns) = 2.486 ns; Loc. = CLKCTRL_G0; Fanout = 8; COMB Node = 'inst2~13clkctrl'
+        Info: 4: + IC(0.843 ns) + CELL(0.548 ns) = 3.877 ns; Loc. = LCFF_X17_Y13_N19; Fanout = 2; REG Node = '74374:inst1|16'
+        Info: Total cell delay = 1.781 ns ( 45.94 % )
+        Info: Total interconnect delay = 2.096 ns ( 54.06 % )
+    Info: + Micro clock to output delay of source is 0.255 ns
+    Info: + Longest register to pin delay is 3.405 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X17_Y13_N19; Fanout = 2; REG Node = '74374:inst1|16'
+        Info: 2: + IC(0.867 ns) + CELL(2.538 ns) = 3.405 ns; Loc. = PIN_126; Fanout = 0; PIN Node = 'w[3]'
+        Info: Total cell delay = 2.538 ns ( 74.54 % )
+        Info: Total interconnect delay = 0.867 ns ( 25.46 % )
+Info: Longest tpd from source pin "rd" to destination pin "q[1]" is 9.059 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.804 ns) = 0.804 ns; Loc. = PIN_135; Fanout = 8; PIN Node = 'rd'
+    Info: 2: + IC(5.648 ns) + CELL(2.607 ns) = 9.059 ns; Loc. = PIN_60; Fanout = 0; PIN Node = 'q[1]'
+    Info: Total cell delay = 3.411 ns ( 37.65 % )
+    Info: Total interconnect delay = 5.648 ns ( 62.35 % )
+Info: th for register "74374:inst1|19" (data pin = "d[6]", clock pin = "a1") is 2.510 ns
+    Info: + Longest clock path from clock "a1" to destination register is 3.828 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.805 ns) = 0.805 ns; Loc. = PIN_26; Fanout = 1; CLK Node = 'a1'
+        Info: 2: + IC(0.698 ns) + CELL(0.428 ns) = 1.931 ns; Loc. = LCCOMB_X1_Y5_N0; Fanout = 1; COMB Node = 'inst2~13'
+        Info: 3: + IC(0.555 ns) + CELL(0.000 ns) = 2.486 ns; Loc. = CLKCTRL_G0; Fanout = 8; COMB Node = 'inst2~13clkctrl'
+        Info: 4: + IC(0.794 ns) + CELL(0.548 ns) = 3.828 ns; Loc. = LCFF_X1_Y6_N17; Fanout = 2; REG Node = '74374:inst1|19'
+        Info: Total cell delay = 1.781 ns ( 46.53 % )
+        Info: Total interconnect delay = 2.047 ns ( 53.47 % )
+    Info: + Micro hold delay of destination is 0.170 ns
+    Info: - Shortest pin to register delay is 1.488 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.945 ns) = 0.945 ns; Loc. = PIN_18; Fanout = 1; PIN Node = 'd[6]'
+        Info: 2: + IC(0.304 ns) + CELL(0.153 ns) = 1.402 ns; Loc. = LCCOMB_X1_Y6_N16; Fanout = 1; COMB Node = '74374:inst1|19~feeder'
+        Info: 3: + IC(0.000 ns) + CELL(0.086 ns) = 1.488 ns; Loc. = LCFF_X1_Y6_N17; Fanout = 2; REG Node = '74374:inst1|19'
+        Info: Total cell delay = 1.184 ns ( 79.57 % )
+        Info: Total interconnect delay = 0.304 ns ( 20.43 % )
+Info: Quartus II Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Processing ended: Thu Dec 29 03:54:52 2022
+    Info: Elapsed time: 00:00:01
 
 

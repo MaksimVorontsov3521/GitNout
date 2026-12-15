@@ -1,5 +1,5 @@
 Simulator report for quest_3
-Thu Dec 29 02:58:31 2022
+Thu Dec 29 03:54:53 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -41,9 +41,9 @@ applicable agreement for further details.
 +-----------------------------+--------------+
 ; Simulation Start Time       ; 0 ps         ;
 ; Simulation End Time         ; 500.0 ns     ;
-; Simulation Netlist Size     ; 28 nodes     ;
-; Simulation Coverage         ;       0.00 % ;
-; Total Number of Transitions ; 0            ;
+; Simulation Netlist Size     ; 44 nodes     ;
+; Simulation Coverage         ;      59.09 % ;
+; Total Number of Transitions ; 173          ;
 +-----------------------------+--------------+
 
 
@@ -85,12 +85,20 @@ Please use Quartus II to view the waveform report data.
 Info: *******************************************************************
 Info: Running Quartus II Simulator
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Processing started: Thu Dec 29 02:58:31 2022
+    Info: Processing started: Thu Dec 29 03:54:53 2022
 Info: Command: quartus_sim --read_settings_files=on --write_settings_files=off quest_3 -c quest_3
-Info: Simulation coverage is       0.00 %
-Info: Number of transitions in simulation is 0
-Info: Quartus II Simulator was successful. 0 errors, 0 warnings
-    Info: Processing ended: Thu Dec 29 02:58:31 2022
+Warning: Found clock high time violation at 283.83 ns on register "|quest_3|74374:inst1|19"
+Warning: Found clock high time violation at 283.85 ns on register "|quest_3|74374:inst1|18"
+Warning: Found clock high time violation at 283.85 ns on register "|quest_3|74374:inst1|14"
+Warning: Found clock high time violation at 283.85 ns on register "|quest_3|74374:inst1|15"
+Warning: Found clock high time violation at 283.86 ns on register "|quest_3|74374:inst1|20"
+Warning: Found clock high time violation at 283.86 ns on register "|quest_3|74374:inst1|13"
+Warning: Found clock high time violation at 283.87 ns on register "|quest_3|74374:inst1|17"
+Warning: Found clock high time violation at 283.88 ns on register "|quest_3|74374:inst1|16"
+Info: Simulation coverage is      59.09 %
+Info: Number of transitions in simulation is 173
+Info: Quartus II Simulator was successful. 0 errors, 8 warnings
+    Info: Processing ended: Thu Dec 29 03:54:53 2022
     Info: Elapsed time: 00:00:00
 
 

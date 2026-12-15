@@ -11,10 +11,52 @@
 -- programming logic devices manufactured by Altera and sold by 
 -- Altera or its authorized distributors.  Please refer to the 
 -- applicable agreement for further details.
+--B1_20 is 74374:inst1|20
+B1_20 = DFFEAS(d[7], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_19 is 74374:inst1|19
+B1_19 = DFFEAS(d[6], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_18 is 74374:inst1|18
+B1_18 = DFFEAS(d[5], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_17 is 74374:inst1|17
+B1_17 = DFFEAS(d[4], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_16 is 74374:inst1|16
+B1_16 = DFFEAS(d[3], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_15 is 74374:inst1|15
+B1_15 = DFFEAS(d[2], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_14 is 74374:inst1|14
+B1_14 = DFFEAS(d[1], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_13 is 74374:inst1|13
+B1_13 = DFFEAS(d[0], A1L21,  ,  ,  ,  ,  ,  ,  );
+
+
+--A1L21 is inst2~13
+A1L21 = !a1 & !wr & !a0;
+
+
 --rd is rd
 --operation mode is input
 
 rd = INPUT();
+
+
+--d[7] is d[7]
+--operation mode is input
+
+d[7] = INPUT();
 
 
 --a1 is a1
@@ -23,22 +65,16 @@ rd = INPUT();
 a1 = INPUT();
 
 
---a0 is a0
---operation mode is input
-
-a0 = INPUT();
-
-
 --wr is wr
 --operation mode is input
 
 wr = INPUT();
 
 
---d[7] is d[7]
+--a0 is a0
 --operation mode is input
 
-d[7] = INPUT();
+a0 = INPUT();
 
 
 --d[6] is d[6]
@@ -86,96 +122,104 @@ d[0] = INPUT();
 --q[7] is q[7]
 --operation mode is output
 
-q[7] = OUTPUT(GND);
+q[7]_tri_out = TRI(B1_20, !rd);
+q[7] = OUTPUT(q[7]_tri_out);
 
 
 --q[6] is q[6]
 --operation mode is output
 
-q[6] = OUTPUT(GND);
+q[6]_tri_out = TRI(B1_19, !rd);
+q[6] = OUTPUT(q[6]_tri_out);
 
 
 --q[5] is q[5]
 --operation mode is output
 
-q[5] = OUTPUT(GND);
+q[5]_tri_out = TRI(B1_18, !rd);
+q[5] = OUTPUT(q[5]_tri_out);
 
 
 --q[4] is q[4]
 --operation mode is output
 
-q[4] = OUTPUT(GND);
+q[4]_tri_out = TRI(B1_17, !rd);
+q[4] = OUTPUT(q[4]_tri_out);
 
 
 --q[3] is q[3]
 --operation mode is output
 
-q[3] = OUTPUT(GND);
+q[3]_tri_out = TRI(B1_16, !rd);
+q[3] = OUTPUT(q[3]_tri_out);
 
 
 --q[2] is q[2]
 --operation mode is output
 
-q[2] = OUTPUT(GND);
+q[2]_tri_out = TRI(B1_15, !rd);
+q[2] = OUTPUT(q[2]_tri_out);
 
 
 --q[1] is q[1]
 --operation mode is output
 
-q[1] = OUTPUT(GND);
+q[1]_tri_out = TRI(B1_14, !rd);
+q[1] = OUTPUT(q[1]_tri_out);
 
 
 --q[0] is q[0]
 --operation mode is output
 
-q[0] = OUTPUT(GND);
+q[0]_tri_out = TRI(B1_13, !rd);
+q[0] = OUTPUT(q[0]_tri_out);
 
 
 --w[7] is w[7]
 --operation mode is output
 
-w[7] = OUTPUT(GND);
+w[7] = OUTPUT(B1_20);
 
 
 --w[6] is w[6]
 --operation mode is output
 
-w[6] = OUTPUT(GND);
+w[6] = OUTPUT(B1_19);
 
 
 --w[5] is w[5]
 --operation mode is output
 
-w[5] = OUTPUT(GND);
+w[5] = OUTPUT(B1_18);
 
 
 --w[4] is w[4]
 --operation mode is output
 
-w[4] = OUTPUT(GND);
+w[4] = OUTPUT(B1_17);
 
 
 --w[3] is w[3]
 --operation mode is output
 
-w[3] = OUTPUT(GND);
+w[3] = OUTPUT(B1_16);
 
 
 --w[2] is w[2]
 --operation mode is output
 
-w[2] = OUTPUT(GND);
+w[2] = OUTPUT(B1_15);
 
 
 --w[1] is w[1]
 --operation mode is output
 
-w[1] = OUTPUT(GND);
+w[1] = OUTPUT(B1_14);
 
 
 --w[0] is w[0]
 --operation mode is output
 
-w[0] = OUTPUT(GND);
+w[0] = OUTPUT(B1_13);
 
 

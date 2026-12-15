@@ -1,5 +1,5 @@
 Fitter report for quest_3
-Thu Dec 29 02:58:28 2022
+Thu Dec 29 03:54:50 2022
 Version 5.0 Build 148 04/26/2005 SJ Full Version
 
 
@@ -21,8 +21,16 @@ Version 5.0 Build 148 04/26/2005 SJ Full Version
  13. Fitter Resource Utilization by Entity
  14. Delay Chain Summary
  15. Pad To Core Delay Chain Fanout
- 16. Interconnect Usage Summary
- 17. Fitter Messages
+ 16. Control Signals
+ 17. Global & Other Fast Signals
+ 18. Non-Global High Fan-Out Signals
+ 19. Interconnect Usage Summary
+ 20. LAB Logic Elements
+ 21. LAB-wide Signals
+ 22. LAB Signals Sourced
+ 23. LAB Signals Sourced Out
+ 24. LAB Distinct Inputs
+ 25. Fitter Messages
 
 
 
@@ -48,14 +56,14 @@ applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Fitter Summary                                                                ;
 +------------------------------------+------------------------------------------+
-; Fitter Status                      ; Successful - Thu Dec 29 02:58:28 2022    ;
+; Fitter Status                      ; Successful - Thu Dec 29 03:54:50 2022    ;
 ; Quartus II Version                 ; 5.0 Build 148 04/26/2005 SJ Full Version ;
 ; Revision Name                      ; quest_3                                  ;
 ; Top-level Entity Name              ; quest_3                                  ;
 ; Family                             ; Cyclone II                               ;
 ; Device                             ; EP2C5T144C6                              ;
 ; Timing Models                      ; Preliminary                              ;
-; Total logic elements               ; 0 / 4,608 ( 0 % )                        ;
+; Total logic elements               ; 9 / 4,608 ( < 1 % )                      ;
 ; Total pins                         ; 28 / 89 ( 31 % )                         ;
 ; Total virtual pins                 ; 0                                        ;
 ; Total memory bits                  ; 0 / 119,808 ( 0 % )                      ;
@@ -128,34 +136,38 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 +---------------------------------------------+---------------------+
 ; Resource                                    ; Usage               ;
 +---------------------------------------------+---------------------+
-; Total logic elements                        ; 0 / 4,608 ( 0 % )   ;
-;     -- Combinational with no register       ; 0                   ;
-;     -- Register only                        ; 0                   ;
+; Total logic elements                        ; 9 / 4,608 ( < 1 % ) ;
+;     -- Combinational with no register       ; 1                   ;
+;     -- Register only                        ; 8                   ;
 ;     -- Combinational with a register        ; 0                   ;
 ;                                             ;                     ;
 ; Logic element usage by number of LUT inputs ;                     ;
 ;     -- 4 input functions                    ; 0                   ;
-;     -- 3 input functions                    ; 0                   ;
+;     -- 3 input functions                    ; 1                   ;
 ;     -- <=2 input functions                  ; 0                   ;
-;     -- Register only                        ; 0                   ;
-;         -- Combinational cells for routing  ; 0                   ;
+;     -- Register only                        ; 8                   ;
+;         -- Combinational cells for routing  ; 6                   ;
 ;                                             ;                     ;
 ; Logic elements by mode                      ;                     ;
-;     -- normal mode                          ; 0                   ;
+;     -- normal mode                          ; 1                   ;
 ;     -- arithmetic mode                      ; 0                   ;
 ;                                             ;                     ;
-; Total registers                             ; 0 / 4,608 ( 0 % )   ;
-; Total LABs                                  ; 0 / 288 ( 0 % )     ;
+; Total registers                             ; 8 / 4,608 ( < 1 % ) ;
+; Total LABs                                  ; 9 / 288 ( 3 % )     ;
 ; User inserted logic elements                ; 0                   ;
 ; Virtual pins                                ; 0                   ;
 ; I/O pins                                    ; 28 / 89 ( 31 % )    ;
 ;     -- Clock pins                           ; 2 / 4 ( 50 % )      ;
-; Global signals                              ; 0                   ;
+; Global signals                              ; 1                   ;
 ; M4Ks                                        ; 0 / 26 ( 0 % )      ;
 ; Total memory bits                           ; 0 / 119,808 ( 0 % ) ;
 ; Total RAM block bits                        ; 0 / 119,808 ( 0 % ) ;
 ; Embedded Multiplier 9-bit elements          ; 0 / 26 ( 0 % )      ;
-; Global clocks                               ; 0 / 8 ( 0 % )       ;
+; Global clocks                               ; 1 / 8 ( 12 % )      ;
+; Maximum fan-out node                        ; rd                  ;
+; Maximum fan-out                             ; 8                   ;
+; Total fan-out                               ; 50                  ;
+; Average fan-out                             ; 1.06                ;
 +---------------------------------------------+---------------------+
 
 
@@ -164,18 +176,18 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 +------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
 ; Name ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Cell number ; Combinational Fan-Out ; Registered Fan-Out ; Global ; Input Register ; Power Up High ; PCI I/O Enabled ; Bus Hold ; Weak Pull Up ; I/O Standard ; Termination ; Location assigned by ;
 +------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
-; a0   ; 8     ; 1        ; 0            ; 11           ; 2           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; a1   ; 65    ; 4        ; 21           ; 0            ; 0           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[0] ; 26    ; 1        ; 0            ; 5            ; 2           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[1] ; 25    ; 1        ; 0            ; 5            ; 1           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[2] ; 4     ; 1        ; 0            ; 13           ; 3           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[3] ; 113   ; 2        ; 26           ; 14           ; 1           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[4] ; 22    ; 1        ; 0            ; 6            ; 3           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[5] ; 21    ; 1        ; 0            ; 6            ; 2           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[6] ; 18    ; 1        ; 0            ; 6            ; 1           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; d[7] ; 17    ; 1        ; 0            ; 6            ; 0           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; rd   ; 3     ; 1        ; 0            ; 13           ; 2           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
-; wr   ; 136   ; 2        ; 3            ; 14           ; 1           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; a0   ; 17    ; 1        ; 0            ; 6            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; a1   ; 26    ; 1        ; 0            ; 5            ; 2           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[0] ; 58    ; 4        ; 12           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[1] ; 63    ; 4        ; 19           ; 0            ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[2] ; 44    ; 4        ; 3            ; 0            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[3] ; 120   ; 2        ; 19           ; 14           ; 0           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[4] ; 22    ; 1        ; 0            ; 6            ; 3           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[5] ; 21    ; 1        ; 0            ; 6            ; 2           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[6] ; 18    ; 1        ; 0            ; 6            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; d[7] ; 47    ; 4        ; 5            ; 0            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; rd   ; 135   ; 2        ; 3            ; 14           ; 0           ; 8                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
+; wr   ; 25    ; 1        ; 0            ; 5            ; 1           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; Fitter               ;
 +------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
 
 
@@ -184,22 +196,22 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 +------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+------+
 ; Name ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Cell number ; Output Register ; Output Enable Register ; Power Up High ; PCI I/O Enabled ; Open Drain ; TRI Primitive ; Bus Hold ; Weak Pull Up ; I/O Standard ; Current Strength ; Termination ; Location assigned by ; Load ;
 +------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+------+
-; q[0] ; 94    ; 3        ; 28           ; 9            ; 2           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; q[1] ; 81    ; 3        ; 28           ; 5            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; q[2] ; 104   ; 3        ; 28           ; 12           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; q[3] ; 80    ; 3        ; 28           ; 5            ; 2           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; q[4] ; 93    ; 3        ; 28           ; 8            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; q[5] ; 75    ; 3        ; 28           ; 2            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; q[6] ; 74    ; 3        ; 28           ; 1            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; q[7] ; 73    ; 3        ; 28           ; 1            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[0] ; 60    ; 4        ; 14           ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[1] ; 92    ; 3        ; 28           ; 8            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[2] ; 101   ; 3        ; 28           ; 11           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[3] ; 100   ; 3        ; 28           ; 11           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[4] ; 112   ; 2        ; 26           ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[5] ; 135   ; 2        ; 3            ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[6] ; 103   ; 3        ; 28           ; 12           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
-; w[7] ; 86    ; 3        ; 28           ; 6            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[0] ; 55    ; 4        ; 9            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[1] ; 60    ; 4        ; 14           ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[2] ; 42    ; 4        ; 1            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[3] ; 125   ; 2        ; 14           ; 14           ; 0           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[4] ; 9     ; 1        ; 0            ; 11           ; 3           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[5] ; 31    ; 1        ; 0            ; 2            ; 3           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[6] ; 24    ; 1        ; 0            ; 5            ; 0           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; q[7] ; 48    ; 4        ; 5            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; yes           ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[0] ; 53    ; 4        ; 9            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[1] ; 59    ; 4        ; 14           ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[2] ; 41    ; 4        ; 1            ; 0            ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[3] ; 126   ; 2        ; 14           ; 14           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[4] ; 7     ; 1        ; 0            ; 11           ; 1           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[5] ; 30    ; 1        ; 0            ; 2            ; 2           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[6] ; 27    ; 1        ; 0            ; 5            ; 3           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
+; w[7] ; 45    ; 4        ; 3            ; 0            ; 0           ; no              ; no                     ; no            ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ; 0 pF ;
 +------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+------+
 
 
@@ -208,10 +220,10 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 +----------+------------------+---------------+--------------+
 ; I/O Bank ; Usage            ; VCCIO Voltage ; VREF Voltage ;
 +----------+------------------+---------------+--------------+
-; 1        ; 11 / 19 ( 57 % ) ; 3.3V          ; --           ;
+; 1        ; 14 / 19 ( 73 % ) ; 3.3V          ; --           ;
 ; 2        ; 4 / 23 ( 17 % )  ; 3.3V          ; --           ;
-; 3        ; 14 / 23 ( 60 % ) ; 3.3V          ; --           ;
-; 4        ; 2 / 24 ( 8 % )   ; 3.3V          ; --           ;
+; 3        ; 1 / 23 ( 4 % )   ; 3.3V          ; --           ;
+; 4        ; 12 / 24 ( 50 % ) ; 3.3V          ; --           ;
 +----------+------------------+---------------+--------------+
 
 
@@ -222,13 +234,13 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 +----------+------------+----------+------------------------+--------+--------------+---------+------------+-----------------+
 ; 1        ; 0          ; 1        ; *~ASDO~ / GND*         ; output ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 2        ; 1          ; 1        ; *~nCSO~ / GND*         ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 3        ; 2          ; 1        ; rd                     ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 4        ; 3          ; 1        ; d[2]                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 3        ; 2          ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 4        ; 3          ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 5        ;            ; 1        ; VCCIO1                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 6        ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
-; 7        ; 10         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 8        ; 11         ; 1        ; a0                     ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 9        ; 12         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 7        ; 10         ; 1        ; w[4]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 8        ; 11         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 9        ; 12         ; 1        ; q[4]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 10       ; 13         ; 1        ; #TDO                   ; output ;              ;         ; --         ;                 ;
 ; 11       ; 14         ; 1        ; #TMS                   ; input  ;              ;         ; --         ;                 ;
 ; 12       ; 15         ; 1        ; #TCK                   ; input  ;              ;         ; --         ;                 ;
@@ -236,21 +248,21 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 ; 14       ; 17         ; 1        ; ^DATA0                 ; input  ;              ;         ; --         ;                 ;
 ; 15       ; 18         ; 1        ; ^DCLK                  ;        ;              ;         ; --         ;                 ;
 ; 16       ; 19         ; 1        ; ^nCE                   ;        ;              ;         ; --         ;                 ;
-; 17       ; 20         ; 1        ; d[7]                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 17       ; 20         ; 1        ; a0                     ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 18       ; 21         ; 1        ; d[6]                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 19       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 20       ; 22         ; 1        ; ^nCONFIG               ;        ;              ;         ; --         ;                 ;
 ; 21       ; 23         ; 1        ; d[5]                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 22       ; 24         ; 1        ; d[4]                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 23       ;            ; 1        ; VCCIO1                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 24       ; 25         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 25       ; 26         ; 1        ; d[1]                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 26       ; 27         ; 1        ; d[0]                   ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
-; 27       ; 28         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 24       ; 25         ; 1        ; q[6]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 25       ; 26         ; 1        ; wr                     ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 26       ; 27         ; 1        ; a1                     ; input  ; LVTTL        ;         ; Row I/O    ; N               ;
+; 27       ; 28         ; 1        ; w[6]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 28       ; 32         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 29       ;            ; 1        ; VCCIO1                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 30       ; 40         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 31       ; 41         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 30       ; 40         ; 1        ; w[5]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 31       ; 41         ; 1        ; q[5]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 32       ; 42         ; 1        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 33       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 34       ;            ;          ; GNDD_PLL1              ; gnd    ;              ;         ; --         ;                 ;
@@ -260,31 +272,31 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 ; 38       ;            ;          ; GNDA_PLL1              ; gnd    ;              ;         ; --         ;                 ;
 ; 39       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 40       ; 43         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 41       ; 44         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 42       ; 45         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 41       ; 44         ; 4        ; w[2]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 42       ; 45         ; 4        ; q[2]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 43       ; 46         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 44       ; 47         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 45       ; 48         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 44       ; 47         ; 4        ; d[2]                   ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 45       ; 48         ; 4        ; w[7]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 46       ;            ; 4        ; VCCIO4                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 47       ; 49         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 48       ; 50         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 47       ; 49         ; 4        ; d[7]                   ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 48       ; 50         ; 4        ; q[7]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 49       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 50       ;            ;          ; VCCINT                 ; power  ;              ; 1.2V    ; --         ;                 ;
 ; 51       ; 52         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 52       ; 53         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 53       ; 57         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 53       ; 57         ; 4        ; w[0]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 54       ;            ; 4        ; VCCIO4                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 55       ; 58         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 55       ; 58         ; 4        ; q[0]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 56       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 57       ; 59         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 58       ; 60         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 59       ; 63         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 60       ; 64         ; 4        ; w[0]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 58       ; 60         ; 4        ; d[0]                   ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 59       ; 63         ; 4        ; w[1]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 60       ; 64         ; 4        ; q[1]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 61       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 62       ;            ;          ; VCCINT                 ; power  ;              ; 1.2V    ; --         ;                 ;
-; 63       ; 72         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 63       ; 72         ; 4        ; d[1]                   ; input  ; LVTTL        ;         ; Column I/O ; N               ;
 ; 64       ; 75         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 65       ; 76         ; 4        ; a1                     ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 65       ; 76         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 66       ;            ; 4        ; VCCIO4                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 67       ; 79         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 68       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
@@ -292,38 +304,38 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 ; 70       ; 81         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 71       ; 82         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 72       ; 83         ; 4        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 73       ; 84         ; 3        ; q[7]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 74       ; 85         ; 3        ; q[6]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 75       ; 86         ; 3        ; q[5]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 73       ; 84         ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 74       ; 85         ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 75       ; 86         ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 76       ; 87         ; 3        ; *~LVDS41p/nCEO~ / GND* ; output ; LVTTL        ;         ; Row I/O    ; N               ;
 ; 77       ;            ; 3        ; VCCIO3                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 78       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 79       ; 95         ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 80       ; 97         ; 3        ; q[3]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 81       ; 98         ; 3        ; q[1]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 80       ; 97         ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 81       ; 98         ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 82       ; 99         ; 3        ; ^nSTATUS               ;        ;              ;         ; --         ;                 ;
 ; 83       ; 100        ; 3        ; ^CONF_DONE             ;        ;              ;         ; --         ;                 ;
 ; 84       ; 101        ; 3        ; ^MSEL1                 ;        ;              ;         ; --         ;                 ;
 ; 85       ; 102        ; 3        ; ^MSEL0                 ;        ;              ;         ; --         ;                 ;
-; 86       ; 103        ; 3        ; w[7]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 86       ; 103        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 87       ; 104        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 88       ; 105        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 89       ; 106        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 90       ; 107        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 91       ; 108        ; 3        ; GND+                   ;        ;              ;         ; Row I/O    ;                 ;
-; 92       ; 109        ; 3        ; w[1]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 93       ; 110        ; 3        ; q[4]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 94       ; 111        ; 3        ; q[0]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 92       ; 109        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 93       ; 110        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 94       ; 111        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 95       ;            ; 3        ; VCCIO3                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 96       ; 112        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 97       ; 113        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 98       ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 99       ; 119        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
-; 100      ; 120        ; 3        ; w[3]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 101      ; 121        ; 3        ; w[2]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 100      ; 120        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 101      ; 121        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 102      ;            ; 3        ; VCCIO3                 ; power  ;              ; 3.3V    ; --         ;                 ;
-; 103      ; 125        ; 3        ; w[6]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
-; 104      ; 126        ; 3        ; q[2]                   ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 103      ; 125        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
+; 104      ; 126        ; 3        ; GND*                   ;        ;              ;         ; Row I/O    ;                 ;
 ; 105      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 106      ;            ;          ; GNDD_PLL2              ; gnd    ;              ;         ; --         ;                 ;
 ; 107      ;            ;          ; VCCD_PLL2              ; power  ;              ; 1.2V    ; --         ;                 ;
@@ -331,21 +343,21 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 ; 109      ;            ;          ; VCCA_PLL2              ; power  ;              ; 1.2V    ; --         ;                 ;
 ; 110      ;            ;          ; GNDA_PLL2              ; gnd    ;              ;         ; --         ;                 ;
 ; 111      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
-; 112      ; 127        ; 2        ; w[4]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
-; 113      ; 128        ; 2        ; d[3]                   ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 112      ; 127        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 113      ; 128        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 114      ; 129        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 115      ; 130        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 116      ;            ; 2        ; VCCIO2                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 117      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 118      ; 134        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 119      ; 135        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 120      ; 137        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 120      ; 137        ; 2        ; d[3]                   ; input  ; LVTTL        ;         ; Column I/O ; N               ;
 ; 121      ; 138        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 122      ; 139        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 123      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 124      ;            ;          ; VCCINT                 ; power  ;              ; 1.2V    ; --         ;                 ;
-; 125      ; 144        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 126      ; 145        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
+; 125      ; 144        ; 2        ; q[3]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 126      ; 145        ; 2        ; w[3]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
 ; 127      ;            ; 2        ; VCCIO2                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 128      ;            ;          ; GND                    ; gnd    ;              ;         ; --         ;                 ;
 ; 129      ; 148        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
@@ -354,8 +366,8 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 ; 132      ; 153        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 133      ; 154        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 134      ; 155        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
-; 135      ; 162        ; 2        ; w[5]                   ; output ; LVTTL        ;         ; Column I/O ; N               ;
-; 136      ; 163        ; 2        ; wr                     ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 135      ; 162        ; 2        ; rd                     ; input  ; LVTTL        ;         ; Column I/O ; N               ;
+; 136      ; 163        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 137      ; 164        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
 ; 138      ;            ; 2        ; VCCIO2                 ; power  ;              ; 3.3V    ; --         ;                 ;
 ; 139      ; 165        ; 2        ; GND*                   ;        ;              ;         ; Column I/O ;                 ;
@@ -403,13 +415,14 @@ The pin-out file can be found in C:/altera/quartus50/Laboratory 13/quest_3/quest
 Note: User assignments will override these defaults. The user specified values are listed in the Output Pins and Bidir Pins tables.
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Fitter Resource Utilization by Entity                                                                                                                        ;
-+----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+
-; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name ;
-+----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+
-; |quest_3                   ; 0 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 28   ; 0            ; |quest_3            ;
-+----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fitter Resource Utilization by Entity                                                                                                                         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name  ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------+
+; |quest_3                   ; 1 (1)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 28   ; 0            ; |quest_3             ;
+;    |74374:inst1|           ; 0 (0)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |quest_3|74374:inst1 ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
@@ -418,18 +431,18 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +------+----------+---------------+---------------+-----------------------+-----+
 ; Name ; Pin Type ; Pad to Core 0 ; Pad to Core 1 ; Pad to Input Register ; TCO ;
 +------+----------+---------------+---------------+-----------------------+-----+
-; rd   ; Input    ; 0             ; 0             ; --                    ; --  ;
+; rd   ; Input    ; 6             ; 6             ; --                    ; --  ;
+; d[7] ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; a1   ; Input    ; 0             ; 0             ; --                    ; --  ;
-; a0   ; Input    ; 0             ; 0             ; --                    ; --  ;
 ; wr   ; Input    ; 0             ; 0             ; --                    ; --  ;
-; d[7] ; Input    ; 0             ; 0             ; --                    ; --  ;
+; a0   ; Input    ; 0             ; 0             ; --                    ; --  ;
 ; d[6] ; Input    ; 0             ; 0             ; --                    ; --  ;
 ; d[5] ; Input    ; 0             ; 0             ; --                    ; --  ;
 ; d[4] ; Input    ; 0             ; 0             ; --                    ; --  ;
-; d[3] ; Input    ; 0             ; 0             ; --                    ; --  ;
-; d[2] ; Input    ; 0             ; 0             ; --                    ; --  ;
-; d[1] ; Input    ; 0             ; 0             ; --                    ; --  ;
-; d[0] ; Input    ; 0             ; 0             ; --                    ; --  ;
+; d[3] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; d[2] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; d[1] ; Input    ; 6             ; 6             ; --                    ; --  ;
+; d[0] ; Input    ; 6             ; 6             ; --                    ; --  ;
 ; q[7] ; Output   ; --            ; --            ; --                    ; --  ;
 ; q[6] ; Output   ; --            ; --            ; --                    ; --  ;
 ; q[5] ; Output   ; --            ; --            ; --                    ; --  ;
@@ -449,40 +462,174 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +------+----------+---------------+---------------+-----------------------+-----+
 
 
-+---------------------------------------------------+
-; Pad To Core Delay Chain Fanout                    ;
-+---------------------+-------------------+---------+
-; Source Pin / Fanout ; Pad To Core Index ; Setting ;
-+---------------------+-------------------+---------+
-; rd                  ;                   ;         ;
-; a1                  ;                   ;         ;
-; a0                  ;                   ;         ;
-; wr                  ;                   ;         ;
-; d[7]                ;                   ;         ;
-; d[6]                ;                   ;         ;
-; d[5]                ;                   ;         ;
-; d[4]                ;                   ;         ;
-; d[3]                ;                   ;         ;
-; d[2]                ;                   ;         ;
-; d[1]                ;                   ;         ;
-; d[0]                ;                   ;         ;
-+---------------------+-------------------+---------+
++------------------------------------------------------------+
+; Pad To Core Delay Chain Fanout                             ;
++------------------------------+-------------------+---------+
+; Source Pin / Fanout          ; Pad To Core Index ; Setting ;
++------------------------------+-------------------+---------+
+; rd                           ;                   ;         ;
+;      - q[7]                  ; 1                 ; 6       ;
+;      - q[6]                  ; 1                 ; 6       ;
+;      - q[5]                  ; 1                 ; 6       ;
+;      - q[4]                  ; 1                 ; 6       ;
+;      - q[3]                  ; 1                 ; 6       ;
+;      - q[2]                  ; 1                 ; 6       ;
+;      - q[1]                  ; 1                 ; 6       ;
+;      - q[0]                  ; 1                 ; 6       ;
+; d[7]                         ;                   ;         ;
+;      - 74374:inst1|20~feeder ; 1                 ; 6       ;
+; a1                           ;                   ;         ;
+;      - inst2~13              ; 1                 ; 0       ;
+; wr                           ;                   ;         ;
+;      - inst2~13              ; 0                 ; 0       ;
+; a0                           ;                   ;         ;
+; d[6]                         ;                   ;         ;
+; d[5]                         ;                   ;         ;
+; d[4]                         ;                   ;         ;
+; d[3]                         ;                   ;         ;
+;      - 74374:inst1|16        ; 0                 ; 6       ;
+; d[2]                         ;                   ;         ;
+;      - 74374:inst1|15~feeder ; 0                 ; 6       ;
+; d[1]                         ;                   ;         ;
+;      - 74374:inst1|14~feeder ; 0                 ; 6       ;
+; d[0]                         ;                   ;         ;
+;      - 74374:inst1|13~feeder ; 0                 ; 6       ;
++------------------------------+-------------------+---------+
 
 
-+-------------------------------------------------+
-; Interconnect Usage Summary                      ;
-+----------------------------+--------------------+
-; Interconnect Resource Type ; Usage              ;
-+----------------------------+--------------------+
-; Block interconnects        ; 0 / 15,666 ( 0 % ) ;
-; C16 interconnects          ; 0 / 812 ( 0 % )    ;
-; C4 interconnects           ; 0 / 11,424 ( 0 % ) ;
-; Direct links               ; 0 / 15,666 ( 0 % ) ;
-; Global clocks              ; 0 / 8 ( 0 % )      ;
-; Local interconnects        ; 0 / 4,608 ( 0 % )  ;
-; R24 interconnects          ; 0 / 652 ( 0 % )    ;
-; R4 interconnects           ; 0 / 13,328 ( 0 % ) ;
-+----------------------------+--------------------+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Control Signals                                                                                                                     ;
++----------+-----------------+---------+---------------+--------+----------------------+------------------+---------------------------+
+; Name     ; Location        ; Fan-Out ; Usage         ; Global ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
++----------+-----------------+---------+---------------+--------+----------------------+------------------+---------------------------+
+; inst2~13 ; LCCOMB_X1_Y5_N0 ; 8       ; Clock         ; yes    ; Global clock         ; GCLK0            ; --                        ;
+; rd       ; PIN_135         ; 8       ; Output enable ; no     ; --                   ; --               ; --                        ;
++----------+-----------------+---------+---------------+--------+----------------------+------------------+---------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Global & Other Fast Signals                                                                                ;
++----------+-----------------+---------+----------------------+------------------+---------------------------+
+; Name     ; Location        ; Fan-Out ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
++----------+-----------------+---------+----------------------+------------------+---------------------------+
+; inst2~13 ; LCCOMB_X1_Y5_N0 ; 8       ; Global clock         ; GCLK0            ; --                        ;
++----------+-----------------+---------+----------------------+------------------+---------------------------+
+
+
++---------------------------------+
+; Non-Global High Fan-Out Signals ;
++-----------------------+---------+
+; Name                  ; Fan-Out ;
++-----------------------+---------+
+; rd                    ; 8       ;
+; 74374:inst1|13        ; 2       ;
+; 74374:inst1|14        ; 2       ;
+; 74374:inst1|15        ; 2       ;
+; 74374:inst1|16        ; 2       ;
+; 74374:inst1|17        ; 2       ;
+; 74374:inst1|18        ; 2       ;
+; 74374:inst1|19        ; 2       ;
+; 74374:inst1|20        ; 2       ;
+; 74374:inst1|13~feeder ; 1       ;
+; 74374:inst1|14~feeder ; 1       ;
+; 74374:inst1|15~feeder ; 1       ;
+; 74374:inst1|17~feeder ; 1       ;
+; 74374:inst1|19~feeder ; 1       ;
+; 74374:inst1|20~feeder ; 1       ;
+; d[0]                  ; 1       ;
+; d[1]                  ; 1       ;
+; d[2]                  ; 1       ;
+; d[3]                  ; 1       ;
+; d[4]                  ; 1       ;
+; d[5]                  ; 1       ;
+; d[6]                  ; 1       ;
+; a0                    ; 1       ;
+; wr                    ; 1       ;
+; a1                    ; 1       ;
+; d[7]                  ; 1       ;
++-----------------------+---------+
+
+
++----------------------------------------------------+
+; Interconnect Usage Summary                         ;
++----------------------------+-----------------------+
+; Interconnect Resource Type ; Usage                 ;
++----------------------------+-----------------------+
+; Block interconnects        ; 29 / 15,666 ( < 1 % ) ;
+; C16 interconnects          ; 2 / 812 ( < 1 % )     ;
+; C4 interconnects           ; 22 / 11,424 ( < 1 % ) ;
+; Direct links               ; 1 / 15,666 ( < 1 % )  ;
+; Global clocks              ; 1 / 8 ( 12 % )        ;
+; Local interconnects        ; 0 / 4,608 ( 0 % )     ;
+; R24 interconnects          ; 2 / 652 ( < 1 % )     ;
+; R4 interconnects           ; 12 / 13,328 ( < 1 % ) ;
++----------------------------+-----------------------+
+
+
++--------------------------------------------------------------------------+
+; LAB Logic Elements                                                       ;
++--------------------------------------------+-----------------------------+
+; Number of Logic Elements  (Average = 1.00) ; Number of LABs  (Total = 9) ;
++--------------------------------------------+-----------------------------+
+; 1                                          ; 9                           ;
+; 2                                          ; 0                           ;
+; 3                                          ; 0                           ;
+; 4                                          ; 0                           ;
+; 5                                          ; 0                           ;
+; 6                                          ; 0                           ;
+; 7                                          ; 0                           ;
+; 8                                          ; 0                           ;
+; 9                                          ; 0                           ;
+; 10                                         ; 0                           ;
+; 11                                         ; 0                           ;
+; 12                                         ; 0                           ;
+; 13                                         ; 0                           ;
+; 14                                         ; 0                           ;
+; 15                                         ; 0                           ;
+; 16                                         ; 0                           ;
++--------------------------------------------+-----------------------------+
+
+
++------------------------------------------------------------------+
+; LAB-wide Signals                                                 ;
++------------------------------------+-----------------------------+
+; LAB-wide Signals  (Average = 0.89) ; Number of LABs  (Total = 9) ;
++------------------------------------+-----------------------------+
+; 1 Clock                            ; 8                           ;
++------------------------------------+-----------------------------+
+
+
++---------------------------------------------------------------------------+
+; LAB Signals Sourced                                                       ;
++---------------------------------------------+-----------------------------+
+; Number of Signals Sourced  (Average = 1.67) ; Number of LABs  (Total = 9) ;
++---------------------------------------------+-----------------------------+
+; 0                                           ; 0                           ;
+; 1                                           ; 3                           ;
+; 2                                           ; 6                           ;
++---------------------------------------------+-----------------------------+
+
+
++-------------------------------------------------------------------------------+
+; LAB Signals Sourced Out                                                       ;
++-------------------------------------------------+-----------------------------+
+; Number of Signals Sourced Out  (Average = 1.00) ; Number of LABs  (Total = 9) ;
++-------------------------------------------------+-----------------------------+
+; 0                                               ; 0                           ;
+; 1                                               ; 9                           ;
++-------------------------------------------------+-----------------------------+
+
+
++---------------------------------------------------------------------------+
+; LAB Distinct Inputs                                                       ;
++---------------------------------------------+-----------------------------+
+; Number of Distinct Inputs  (Average = 2.11) ; Number of LABs  (Total = 9) ;
++---------------------------------------------+-----------------------------+
+; 0                                           ; 0                           ;
+; 1                                           ; 0                           ;
+; 2                                           ; 8                           ;
+; 3                                           ; 1                           ;
++---------------------------------------------+-----------------------------+
 
 
 +-----------------+
@@ -491,7 +638,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 Info: *******************************************************************
 Info: Running Quartus II Fitter
     Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
-    Info: Processing started: Thu Dec 29 02:58:27 2022
+    Info: Processing started: Thu Dec 29 03:54:47 2022
 Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off quest_3 -c quest_3
 Info: Auto device selection -- successful I/O standard check for EP2C5T144C6
 Info: Auto device selection -- successful PCI I/O clamp diode check for EP2C5T144C6
@@ -523,10 +670,10 @@ Info: No exact pin location assignment(s) for 28 pins of 28 total pins
     Info: Pin w[1] not assigned to an exact location on the device
     Info: Pin w[0] not assigned to an exact location on the device
     Info: Pin rd not assigned to an exact location on the device
-    Info: Pin a1 not assigned to an exact location on the device
-    Info: Pin a0 not assigned to an exact location on the device
-    Info: Pin wr not assigned to an exact location on the device
     Info: Pin d[7] not assigned to an exact location on the device
+    Info: Pin a1 not assigned to an exact location on the device
+    Info: Pin wr not assigned to an exact location on the device
+    Info: Pin a0 not assigned to an exact location on the device
     Info: Pin d[6] not assigned to an exact location on the device
     Info: Pin d[5] not assigned to an exact location on the device
     Info: Pin d[4] not assigned to an exact location on the device
@@ -534,6 +681,8 @@ Info: No exact pin location assignment(s) for 28 pins of 28 total pins
     Info: Pin d[2] not assigned to an exact location on the device
     Info: Pin d[1] not assigned to an exact location on the device
     Info: Pin d[0] not assigned to an exact location on the device
+Info: Automatically promoted node inst2~13 
+    Info: Automatically promoted destinations to use location or clock signal Global Clock
 Info: Starting register packing
 Info: Performing register packing on registers with non-logic cell location assignments
 Info: Completed register packing on registers with non-logic cell location assignments
@@ -558,6 +707,7 @@ Info: Fitter placement operations beginning
 Info: Fitter placement was successful
 Info: Fitter placement operations ending: elapsed time is 00:00:00
 Info: Fitter routing operations beginning
+Info: Average interconnect usage is 0% of the available device resources. Peak interconnect usage is 0%.
 Info: Fitter routing operations ending: elapsed time is 00:00:00
 Info: Fitter performed an Auto Fit compilation. Optimizations were skipped to reduce compilation time.
 Info: Started post-fitting delay annotation
@@ -580,25 +730,8 @@ Warning: Found 16 output pins without output pin load capacitance assignment
     Warning: Pin "w[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
     Warning: Pin "w[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for timing analysis
 Info: Delay annotation completed successfully
-Warning: The following 16 pins have nothing, GND, or VCC driving datain port -- changes to this connectivity may change fitting results
-    Info: Pin q[7] has GND driving its datain port
-    Info: Pin q[6] has GND driving its datain port
-    Info: Pin q[5] has GND driving its datain port
-    Info: Pin q[4] has GND driving its datain port
-    Info: Pin q[3] has GND driving its datain port
-    Info: Pin q[2] has GND driving its datain port
-    Info: Pin q[1] has GND driving its datain port
-    Info: Pin q[0] has GND driving its datain port
-    Info: Pin w[7] has GND driving its datain port
-    Info: Pin w[6] has GND driving its datain port
-    Info: Pin w[5] has GND driving its datain port
-    Info: Pin w[4] has GND driving its datain port
-    Info: Pin w[3] has GND driving its datain port
-    Info: Pin w[2] has GND driving its datain port
-    Info: Pin w[1] has GND driving its datain port
-    Info: Pin w[0] has GND driving its datain port
-Info: Quartus II Fitter was successful. 0 errors, 19 warnings
-    Info: Processing ended: Thu Dec 29 02:58:28 2022
-    Info: Elapsed time: 00:00:01
+Info: Quartus II Fitter was successful. 0 errors, 18 warnings
+    Info: Processing ended: Thu Dec 29 03:54:50 2022
+    Info: Elapsed time: 00:00:03
 
 

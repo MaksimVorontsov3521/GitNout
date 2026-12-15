@@ -11,34 +11,70 @@
 -- programming logic devices manufactured by Altera and sold by 
 -- Altera or its authorized distributors.  Please refer to the 
 -- applicable agreement for further details.
---rd is rd at PIN_3
+--B1_20 is 74374:inst1|20 at LCFF_X5_Y1_N17
+B1_20 = DFFEAS(B1L41, GLOBAL(A1L31),  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_19 is 74374:inst1|19 at LCFF_X1_Y6_N17
+B1_19 = DFFEAS(B1L21, GLOBAL(A1L31),  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_18 is 74374:inst1|18 at LCFF_X1_Y3_N17
+B1_18 = DFFEAS(UNCONNECTED_DATAIN, GLOBAL(A1L31),  ,  ,  , d[5],  ,  , VCC);
+
+
+--B1_17 is 74374:inst1|17 at LCFF_X1_Y11_N29
+B1_17 = DFFEAS(B1L9, GLOBAL(A1L31),  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_16 is 74374:inst1|16 at LCFF_X17_Y13_N19
+B1_16 = DFFEAS(UNCONNECTED_DATAIN, GLOBAL(A1L31),  ,  ,  , d[3],  ,  , VCC);
+
+
+--B1_15 is 74374:inst1|15 at LCFF_X2_Y1_N17
+B1_15 = DFFEAS(B1L6, GLOBAL(A1L31),  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_14 is 74374:inst1|14 at LCFF_X15_Y1_N17
+B1_14 = DFFEAS(B1L4, GLOBAL(A1L31),  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_13 is 74374:inst1|13 at LCFF_X10_Y1_N1
+B1_13 = DFFEAS(B1L2, GLOBAL(A1L31),  ,  ,  ,  ,  ,  ,  );
+
+
+--A1L21 is inst2~13 at LCCOMB_X1_Y5_N0
+A1L21 = !a1 & !a0 & !wr;
+
+
+--rd is rd at PIN_135
 --operation mode is input
 
 rd = INPUT();
 
 
---a1 is a1 at PIN_65
+--d[7] is d[7] at PIN_47
+--operation mode is input
+
+d[7] = INPUT();
+
+
+--a1 is a1 at PIN_26
 --operation mode is input
 
 a1 = INPUT();
 
 
---a0 is a0 at PIN_8
---operation mode is input
-
-a0 = INPUT();
-
-
---wr is wr at PIN_136
+--wr is wr at PIN_25
 --operation mode is input
 
 wr = INPUT();
 
 
---d[7] is d[7] at PIN_17
+--a0 is a0 at PIN_17
 --operation mode is input
 
-d[7] = INPUT();
+a0 = INPUT();
 
 
 --d[6] is d[6] at PIN_18
@@ -59,126 +95,162 @@ d[5] = INPUT();
 d[4] = INPUT();
 
 
---d[3] is d[3] at PIN_113
+--d[3] is d[3] at PIN_120
 --operation mode is input
 
 d[3] = INPUT();
 
 
---d[2] is d[2] at PIN_4
+--d[2] is d[2] at PIN_44
 --operation mode is input
 
 d[2] = INPUT();
 
 
---d[1] is d[1] at PIN_25
+--d[1] is d[1] at PIN_63
 --operation mode is input
 
 d[1] = INPUT();
 
 
---d[0] is d[0] at PIN_26
+--d[0] is d[0] at PIN_58
 --operation mode is input
 
 d[0] = INPUT();
 
 
---q[7] is q[7] at PIN_73
+--q[7] is q[7] at PIN_48
 --operation mode is output
 
-q[7] = OUTPUT(GND);
+q[7]_tri_out = TRI(B1_20, !rd);
+q[7] = OUTPUT(q[7]_tri_out);
 
 
---q[6] is q[6] at PIN_74
+--q[6] is q[6] at PIN_24
 --operation mode is output
 
-q[6] = OUTPUT(GND);
+q[6]_tri_out = TRI(B1_19, !rd);
+q[6] = OUTPUT(q[6]_tri_out);
 
 
---q[5] is q[5] at PIN_75
+--q[5] is q[5] at PIN_31
 --operation mode is output
 
-q[5] = OUTPUT(GND);
+q[5]_tri_out = TRI(B1_18, !rd);
+q[5] = OUTPUT(q[5]_tri_out);
 
 
---q[4] is q[4] at PIN_93
+--q[4] is q[4] at PIN_9
 --operation mode is output
 
-q[4] = OUTPUT(GND);
+q[4]_tri_out = TRI(B1_17, !rd);
+q[4] = OUTPUT(q[4]_tri_out);
 
 
---q[3] is q[3] at PIN_80
+--q[3] is q[3] at PIN_125
 --operation mode is output
 
-q[3] = OUTPUT(GND);
+q[3]_tri_out = TRI(B1_16, !rd);
+q[3] = OUTPUT(q[3]_tri_out);
 
 
---q[2] is q[2] at PIN_104
+--q[2] is q[2] at PIN_42
 --operation mode is output
 
-q[2] = OUTPUT(GND);
+q[2]_tri_out = TRI(B1_15, !rd);
+q[2] = OUTPUT(q[2]_tri_out);
 
 
---q[1] is q[1] at PIN_81
+--q[1] is q[1] at PIN_60
 --operation mode is output
 
-q[1] = OUTPUT(GND);
+q[1]_tri_out = TRI(B1_14, !rd);
+q[1] = OUTPUT(q[1]_tri_out);
 
 
---q[0] is q[0] at PIN_94
+--q[0] is q[0] at PIN_55
 --operation mode is output
 
-q[0] = OUTPUT(GND);
+q[0]_tri_out = TRI(B1_13, !rd);
+q[0] = OUTPUT(q[0]_tri_out);
 
 
---w[7] is w[7] at PIN_86
+--w[7] is w[7] at PIN_45
 --operation mode is output
 
-w[7] = OUTPUT(GND);
+w[7] = OUTPUT(B1_20);
 
 
---w[6] is w[6] at PIN_103
+--w[6] is w[6] at PIN_27
 --operation mode is output
 
-w[6] = OUTPUT(GND);
+w[6] = OUTPUT(B1_19);
 
 
---w[5] is w[5] at PIN_135
+--w[5] is w[5] at PIN_30
 --operation mode is output
 
-w[5] = OUTPUT(GND);
+w[5] = OUTPUT(B1_18);
 
 
---w[4] is w[4] at PIN_112
+--w[4] is w[4] at PIN_7
 --operation mode is output
 
-w[4] = OUTPUT(GND);
+w[4] = OUTPUT(B1_17);
 
 
---w[3] is w[3] at PIN_100
+--w[3] is w[3] at PIN_126
 --operation mode is output
 
-w[3] = OUTPUT(GND);
+w[3] = OUTPUT(B1_16);
 
 
---w[2] is w[2] at PIN_101
+--w[2] is w[2] at PIN_41
 --operation mode is output
 
-w[2] = OUTPUT(GND);
+w[2] = OUTPUT(B1_15);
 
 
---w[1] is w[1] at PIN_92
+--w[1] is w[1] at PIN_59
 --operation mode is output
 
-w[1] = OUTPUT(GND);
+w[1] = OUTPUT(B1_14);
 
 
---w[0] is w[0] at PIN_60
+--w[0] is w[0] at PIN_53
 --operation mode is output
 
-w[0] = OUTPUT(GND);
+w[0] = OUTPUT(B1_13);
 
 
 
+
+
+--A1L31 is inst2~13clkctrl at CLKCTRL_G0
+A1L31 = cycloneii_clkctrl(.INCLK[0] = A1L21) WITH (clock_type = "Global Clock");
+
+
+--B1L41 is 74374:inst1|20~feeder at LCCOMB_X5_Y1_N16
+B1L41 = d[7];
+
+
+--B1L21 is 74374:inst1|19~feeder at LCCOMB_X1_Y6_N16
+B1L21 = d[6];
+
+
+--B1L9 is 74374:inst1|17~feeder at LCCOMB_X1_Y11_N28
+B1L9 = d[4];
+
+
+--B1L6 is 74374:inst1|15~feeder at LCCOMB_X2_Y1_N16
+B1L6 = d[2];
+
+
+--B1L4 is 74374:inst1|14~feeder at LCCOMB_X15_Y1_N16
+B1L4 = d[1];
+
+
+--B1L2 is 74374:inst1|13~feeder at LCCOMB_X10_Y1_N0
+B1L2 = d[0];
 
 
