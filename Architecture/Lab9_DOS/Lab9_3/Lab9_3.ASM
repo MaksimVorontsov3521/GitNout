@@ -1,10 +1,10 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
-        push 40h                   ; BIOS Data Area
+        push 40h                   
         pop  es
         mov  dx,offset MsgHead
         call PrintStr
@@ -19,18 +19,18 @@ Start:
         mov  LastFlags,al
 
 MainLoop:
-        push 40h                   ; vosstanovit ES (BDA)
+        push 40h                   
         pop  es
         cmp  byte ptr [ExitFlag],0
         je   .Lgo
         jmp  Finish
 .Lgo:
 
-        mov  bx,es:[41Ch]          ; hvost
-        cmp  bx,es:[41Ah]          ; golova
+        mov  bx,es:[41Ch]          
+        cmp  bx,es:[41Ah]          
         jne  HaveKey
 
-        mov  al,es:[17h]           ; bufer pust - smotrim flagi
+        mov  al,es:[17h]           
         cmp  al,LastFlags
         je   NoEvent
         mov  LastFlags,al
@@ -44,7 +44,7 @@ MainLoop:
 HaveKey:
         mov  bx,es:[41Ch]
         mov  [CurAddr],bx
-        mov  ax,es:[bx]            ; AL=ASCII, AH=skan-kod
+        mov  ax,es:[bx]            
         mov  [CurWord],ax
 
         mov  dx,offset MsgAddr
@@ -65,9 +65,9 @@ HaveKey:
         call PrintHexByte
         call PrintFlagsDecode
 
-        add  word ptr es:[41Ch],2      ; prochitali zapis
+        add  word ptr es:[41Ch],2      
         mov  al,byte ptr [CurWord]
-        cmp  al,1Bh                ; Esc
+        cmp  al,1Bh                
         jne  NoEvent
         mov  byte ptr [ExitFlag],1
 
@@ -78,18 +78,18 @@ ENDIF
         jmp  MainLoop
 
 Finish:
-        mov  byte ptr es:[17h],0   ; vernut flagi
-        mov  ax,es:[41Ah]          ; ochistit bufer: hvost = golova
+        mov  byte ptr es:[17h],0   
+        mov  ax,es:[41Ah]          
         mov  es:[41Ch],ax
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; PrintFlagsDecode: AL = bajt flagov 0:0417h
-;-----------------------------------------------------------------------------
+
+
+
 PrintFlagsDecode:
         push ax
         push dx

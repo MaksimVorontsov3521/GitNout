@@ -1,5 +1,5 @@
-        .286
-        .MODEL TINY
+.286
+.MODEL TINY
 .CODE
         ORG 100h
 
@@ -7,7 +7,7 @@ Start:
         mov  dx,offset MsgHead
         call PrintStr
 
-;--- 1) kod komandy int3: chitaem realnye bajty koda ------------------------
+
         mov  dx,offset MsgOp
         call PrintStr
         mov  bx,offset Int3Site
@@ -20,7 +20,7 @@ Start:
         mov  dx,offset MsgEol
         call PrintStr
 
-;--- 2) staryj vector 03h i ustanovka svoego ---------------------------------
+
         mov  ax,3503h
         int  21h
         mov  Old3Ofs,bx
@@ -62,12 +62,12 @@ Start:
         mov  dx,offset MsgEol
         call PrintStr
 
-;--- 4) zapusk otlazhivaemoj programmy ---------------------------------------
+
         xor  ax,ax
         call Debuggee
         mov  ResAX,ax
 
-;--- 5) vernut vector i proverit, chto bajty vosstanovleny -------------------
+
         mov  ax,2503h
         mov  dx,Old3Ofs
         push Old3Seg
@@ -101,8 +101,8 @@ Start:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
-        jmp  ExitDos               ; pauza i vyhod v DOS (ExitDos - posle Debuggee)
-        nop                        ; vyravnivanie: 3+2 = 5 bajt, adresa Bp1 ne sdyigaetsja
+        jmp  ExitDos               
+        nop                        
         nop
 
 BrkHandler:
@@ -119,7 +119,7 @@ BrkHandler:
         mov  ds,ax
 
         inc  BreakCount
-        cmp  BreakCount,6          ; predel - zashchita ot zaciklivanija
+        cmp  BreakCount,6          
         ja   .Abort
 
         mov  dx,offset MsgHit
@@ -128,7 +128,7 @@ BrkHandler:
         call PrintHex16
         mov  dx,offset MsgIp
         call PrintStr
-        mov  ax,[bp+14]            ; IP = adres POSLE CCh
+        mov  ax,[bp+14]            
         call PrintHex16
         mov  dx,offset MsgAx
         call PrintStr
@@ -137,7 +137,7 @@ BrkHandler:
         mov  dx,offset MsgAddr
         call PrintStr
         mov  ax,[bp+14]
-        dec  ax                    ; adres samoj tochki ostanova = IP-1
+        dec  ax                    
         call PrintHex16
         mov  dx,offset MsgEol
         call PrintStr
@@ -148,15 +148,15 @@ BrkHandler:
         je   .Restore1
         cmp  ax,offset Bp2
         je   .Restore2
-        mov  dx,offset MsgStatic   ; staticheskaja int 3 - propuskaem
+        mov  dx,offset MsgStatic   
         call PrintStr
         jmp  .Done
 
 .Restore1:
         mov  bx,offset Bp1
         mov  al,OrigBp1
-        mov  cs:[bx],al            ; vernut zatertyj bajt
-        dec  word ptr [bp+14]      ; povtorit vosstanovlennuju komandu
+        mov  cs:[bx],al            
+        dec  word ptr [bp+14]      
         mov  dx,offset MsgRest
         call PrintStr
         jmp  .Done
@@ -186,23 +186,23 @@ BrkHandler:
         iret
 
 Terminate:
-        jmp  ExitDos               ; obshchij vyhod: pauza + vyhod v DOS
-        nop                        ; vyravnivanie do 5 bajt
+        jmp  ExitDos               
+        nop                        
         nop
 
-;-----------------------------------------------------------------------------
-; Otlazhivaemaja programma s Tochkami Ostanova (ToO)
-;-----------------------------------------------------------------------------
+
+
+
 Debuggee:
         mov  ax,0001h
 Bp1:
-        nop                        ; -> 0CCh: ToO N1
+        nop                        
         add  ax,0010h
 Bp2:
-        nop                        ; -> 0CCh: ToO N2
+        nop                        
         add  ax,0100h
 Int3Site:
-        int  3                     ; staticheskaja ToO (kod 0CCh)
+        int  3                     
         add  ax,1000h
         ret
 
@@ -263,7 +263,7 @@ PrintHex16:
         pop  ax
         ret
 
-PrintHexByte:                      ; AL -> 2 shestnadcaterichnyh cifry
+PrintHexByte:                      
         push ax
         push bx
         push cx

@@ -1,7 +1,7 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
         mov  ax,3509h
@@ -15,7 +15,7 @@ Start:
         call PrintStr
         call ShowVec
 
-        mov  ax,2509h              ; perehvat vektora 09h
+        mov  ax,2509h              
         mov  dx,offset KbdIsr
         int  21h
 
@@ -25,13 +25,13 @@ MainLoop:
         je   CheckExit
         mov  bl,[RingTail]
         xor  bh,bh
-        mov  al,[RingBuf+bx]      ; skan-kod
+        mov  al,[RingBuf+bx]      
         inc  byte ptr [RingTail]
         and  byte ptr [RingTail],0Fh
         mov  dx,offset MsgScan
         call PrintStr
         call PrintHexByte
-        ; flagi, sohranennye vmeste s kodom
+        
         mov  bl,[RingTail]
         xor  bh,bh
         mov  al,[RingBuf+bx]
@@ -55,22 +55,22 @@ IFDEF NOWAIT
         call PrintStr
         mov  al,1Eh
         mov  ah,00h
-        call PutPair                ; "a" bez modifierov
+        call PutPair                
         mov  al,1Eh
         mov  ah,02h
-        call PutPair                ; Left Shift
+        call PutPair                
         mov  al,1Eh
         mov  ah,04h
-        call PutPair                ; Left Ctrl
+        call PutPair                
         mov  al,1Eh
         mov  ah,08h
-        call PutPair                ; Left Alt
+        call PutPair                
         mov  byte ptr [ExitFlag],1
 ENDIF
         jmp  MainLoop
 
 Finish:
-        mov  ax,2509h              ; vernut vektor
+        mov  ax,2509h              
         mov  dx,word ptr [OldVec]
         push word ptr [OldVec+2]
         pop  ds
@@ -82,11 +82,11 @@ Finish:
         call ShowVec
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
-ShowVec:                           ; pechatat tekushhij vektor 09h
+ShowVec:                           
         push ax
         push bx
         push es
@@ -106,7 +106,7 @@ ShowVec:                           ; pechatat tekushhij vektor 09h
         pop  ax
         ret
 
-PutPair:                           ; AL=skan, AH=flagi -> bufer
+PutPair:                           
         push bx
         push ax
         mov  bl,[RingHead]
@@ -142,7 +142,7 @@ KbdIsr:
         mov  bl,[RingHead]
         xor  bh,bh
         push es
-        push 40h                   ; bajt flagov iz BDA 0:0417h
+        push 40h                   
         pop  es
         mov  al,es:[17h]
         pop  es
@@ -153,7 +153,7 @@ KbdIsr:
         pop  ds
         pop  bx
         pop  ax
-        pushf                      ; cepochka: staryj obrabotchik delaet EOI
+        pushf                      
         call dword ptr [OldVec]
         iret
 

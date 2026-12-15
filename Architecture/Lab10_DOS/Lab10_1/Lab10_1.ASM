@@ -1,7 +1,7 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 CTX_IP  EQU 0
 CTX_CS  EQU 2
@@ -22,7 +22,7 @@ Start:
         mov  dx,offset MsgHead
         call PrintStr
 
-        mov  ah,34h                ; adres flaga InDOS
+        mov  ah,34h                
         int  21h
         mov  [InDosOff],bx
         mov  [InDosSeg],es
@@ -32,22 +32,22 @@ IFDEF NOWAIT
 ELSE
         mov  byte ptr [DispVec],09h
 ENDIF
-        mov  al,[DispVec]          ; staryj vektor preryvanija
+        mov  al,[DispVec]          
         mov  ah,35h
         int  21h
         mov  word ptr [OldVec],bx
         mov  word ptr [OldVec+2],es
-        mov  al,[DispVec]          ; postavit svoj obrabotchik
+        mov  al,[DispVec]          
         mov  ah,25h
         mov  dx,offset Isr
         int  21h
 
-        pushf                      ; flagi s IF=1
+        pushf                      
         pop  ax
         or   ax,0200h
         mov  [InitFlags],ax
 
-        mov  si,offset TaskTab     ; nachalnye konteksty trekh zadach
+        mov  si,offset TaskTab     
         mov  di,offset Ctx
         mov  cx,3
 .InitTask:
@@ -66,7 +66,7 @@ ENDIF
         add  di,32
         loop .InitTask
 
-        mov  di,offset Ctx+96     ; slot 3: vyhod v AfterTasks
+        mov  di,offset Ctx+96     
         mov  ax,offset AfterTasks
         mov  [di+CTX_IP],ax
         mov  ax,cs
@@ -78,7 +78,7 @@ ENDIF
         mov  [di+CTX_FL],ax
         mov  [di+CTX_SP],sp
 
-        cli                        ; zadachi eshhe ne zapushcheny: preryvanija ne perekljuchajut
+        cli                        
         mov  byte ptr [Started],1
         mov  word ptr [CurTask],0
         mov  ax,0
@@ -100,22 +100,22 @@ Isr:
         push es
         push cs
         pop  ds
-        push ax                    ; EOI IRQ0: my ne vozvrashchaemsja v obrabotchik BIOS
+        push ax                    
         mov  al,20h
         out  20h,al
         pop  ax
 IFNDEF NOWAIT
-        in   al,60h                ; skan-kod nazhatoj klavishi
+        in   al,60h                
         push ax
-        mov  al,20h                ; EOI: my zamenili obrabotchik BIOS
+        mov  al,20h                
         out  20h,al
         pop  ax
-        cmp  al,01h                ; Esc
+        cmp  al,01h                
         jne  .NoEsc
         mov  byte ptr [ExitFlag],1
 .NoEsc:
 ENDIF
-        mov  si,[CurTask]          ; slot tekushchej zadachi
+        mov  si,[CurTask]          
         shl  si,5
         add  si,offset Ctx
         pop  ax
@@ -142,11 +142,11 @@ ENDIF
         mov  [si+CTX_CS],ax
         pop  ax
         mov  [si+CTX_FL],ax
-        mov  [si+CTX_SP],sp        ; SP i SS momenta preryvanija
+        mov  [si+CTX_SP],sp        
         mov  ax,ss
         mov  [si+CTX_SS],ax
 
-        push ds                    ; ne perekljuchaemsja, poka DOS zanjat
+        push ds                    
         push es
         mov  bx,[InDosOff]
         mov  es,[InDosSeg]
@@ -165,7 +165,7 @@ ENDIF
 
 .Ignore:
 IFNDEF NOWAIT
-        push ax                    ; EOI: my zamenili obrabotchik 09h
+        push ax                    
         mov  al,20h
         out  20h,al
         pop  ax
@@ -203,9 +203,9 @@ LoadCtx:
         pop  es
         iret
 
-;-----------------------------------------------------------------------------
-; NextTask: vybor sledujushchej zadachi; AX = nomer slota
-;-----------------------------------------------------------------------------
+
+
+
 NextTask:
         cmp  byte ptr [ExitFlag],0
         jne  .ExitSlot
@@ -216,13 +216,13 @@ IFDEF NOWAIT
 ENDIF
 .Work:
         inc  word ptr [SwitchCnt]
-        mov  ax,[CurTask]          ; krugovoe planirovanie
+        mov  ax,[CurTask]          
         inc  ax
         cmp  ax,3
         jb   .Count
         xor  ax,ax
 .Count:
-        mov  bx,ax                 ; schet kvanov vybrannoj zadachi
+        mov  bx,ax                 
         add  bx,bx
         inc  word ptr [SliceCnt+bx]
         ret
@@ -230,11 +230,11 @@ ENDIF
         mov  ax,3
         ret
 
-;-----------------------------------------------------------------------------
-; AfterTasks: szdes upravlenie popadaet posle vyhoda iz zadach
-;-----------------------------------------------------------------------------
+
+
+
 AfterTasks:
-        mov  al,[DispVec]          ; vernut staryj vektor
+        mov  al,[DispVec]          
         mov  ah,25h
         mov  dx,word ptr [OldVec]
         push word ptr [OldVec+2]
@@ -274,14 +274,14 @@ AfterTasks:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; Tri zadachi: pechatajut svoj nomer i delajut pauzu
-;-----------------------------------------------------------------------------
-Delay:                             ; pauza, chtoby vyvod ne byl sploshnym
+
+
+
+Delay:                             
         mov  bx,004h
 .Dl:    mov  cx,0FFFFh
 .Di:    loop .Di
@@ -367,10 +367,10 @@ PrintHex16:
         pop  ax
         ret
 
-;-----------------------------------------------------------------------------
-; Dannye
-;-----------------------------------------------------------------------------
-Ctx        DB 4*32 DUP(0)         ; 3 zadachi + slot vyhoda
+
+
+
+Ctx        DB 4*32 DUP(0)         
 CurTask    DW 0
 SwitchCnt  DW 0
 SliceCnt   DW 0,0,0
@@ -389,7 +389,7 @@ Stack2     DB 256 DUP(0)
 Stack3     DB 256 DUP(0)
 TaskTab    DW Task1,Stack1+256, Task2,Stack2+256, Task3,Stack3+256
 
-MsgHead    DB 13,10,"3 tasks, context switch by keypress (int 09h); Esc - exit",13,10,"$"
+MsgHead    DB 13,10,"3 tasks, context switch by keypress (int 09h)
 MsgT1      DB "1$"
 MsgT2      DB "2$"
 MsgT3      DB "3$"

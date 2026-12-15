@@ -1,10 +1,10 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
-        mov  ax,3509h              ; staryj obrabotchik int 09h
+        mov  ax,3509h              
         int  21h
         mov  OldOfs,bx
         mov  OldSeg,es
@@ -57,27 +57,27 @@ IFDEF NOWAIT
         mov  dx,offset MsgInject
         call PrintStr
         mov  al,1Eh
-        call PutScan                ; A  nazhata
+        call PutScan                
         mov  al,9Eh
-        call PutScan                ; A  otpuschena
+        call PutScan                
         mov  al,2Ah
-        call PutScan                ; Left Shift nazhat
+        call PutScan                
         mov  al,0AAh
-        call PutScan                ; Left Shift otpuschen
+        call PutScan                
         mov  al,1Dh
-        call PutScan                ; Left Ctrl nazhat
+        call PutScan                
         mov  al,9Dh
-        call PutScan                ; Left Ctrl otpuschen
+        call PutScan                
         mov  al,38h
-        call PutScan                ; Left Alt nazhat
+        call PutScan                
         mov  al,0B8h
-        call PutScan                ; Left Alt otpuschen
+        call PutScan                
         mov  byte ptr [ExitFlag],1
 ENDIF
         jmp  MainLoop
 
 Finish:
-        mov  ax,2509h              ; vernut staryj vektor
+        mov  ax,2509h              
         mov  dx,OldOfs
         push OldSeg
         pop  ds
@@ -86,7 +86,7 @@ Finish:
         pop  ds
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
@@ -94,14 +94,14 @@ ScanIsr:
         push ax
         push bx
         push ds
-        in   al,60h                ; skan-kod nazhatiya/otpuskaniya
+        in   al,60h                
         push ax
-        mov  al,20h                ; EOI: my zamenili obrabotchik BIOS
+        mov  al,20h                
         out  20h,al
         pop  ax
         mov  bx,cs
         mov  ds,bx
-        cmp  al,01h                ; Esc nazhat
+        cmp  al,01h                
         jne  .Store
         mov  byte ptr [ExitFlag],1
         jmp  .Out
@@ -117,7 +117,7 @@ ScanIsr:
         pop  ax
         iret
 
-PutScan:                            ; AL -> kolcevoj bufer (dlja /dNOWAIT)
+PutScan:                            
         push bx
         push ax
         mov  bl,[RingHead]
@@ -147,7 +147,7 @@ ENDIF
         ret
 PauseEnter ENDP
 
-PrintStr:                          ; DX -> stroka, zakonchennaja $
+PrintStr:                          
         push ax
         mov  ah,09h
         int  21h

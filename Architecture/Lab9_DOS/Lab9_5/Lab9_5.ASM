@@ -1,13 +1,13 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
         mov  dx,offset MsgHead
         call PrintStr
 
-        in   al,21h                ; maska kontrolera preryvanij
+        in   al,21h                
         mov  OldMask,al
         mov  dx,offset MsgMaskBefore
         call PrintStr
@@ -21,7 +21,7 @@ ELSE
         mov  byte ptr [Seconds],10
 ENDIF
 
-        or   al,02h                ; zapretit IRQ1 (klaviatura)
+        or   al,02h                
         out  21h,al
         mov  dx,offset MsgMaskDuring
         call PrintStr
@@ -32,7 +32,7 @@ ENDIF
         mov  dx,offset MsgClock
         call PrintStr
 
-        mov  ah,2Ch                ; vremja DOS: DH = sekundy
+        mov  ah,2Ch                
         int  21h
         mov  LastSec,dh
         mov  byte ptr [SecCount],0
@@ -41,14 +41,14 @@ WaitLoop:
         mov  ah,2Ch
         int  21h
         cmp  dh,LastSec
-        je   WaitLoop              ; sekunda eshhe ne smenilas
+        je   WaitLoop              
         mov  LastSec,dh
         inc  byte ptr [SecCount]
         mov  al,[SecCount]
         cmp  al,[Seconds]
         jb   WaitLoop
 
-        mov  al,OldMask            ; vernut ishodnuju masku
+        mov  al,OldMask            
         out  21h,al
         mov  dx,offset MsgMaskAfter
         call PrintStr
@@ -65,7 +65,7 @@ WaitLoop:
 
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
@@ -74,7 +74,7 @@ Seconds   DB 0
 LastSec   DB 0
 SecCount  DB 0
 
-MsgHead       DB 13,10,"keyboard IRQ1 disabled for N seconds; IRQ0 keeps running",13,10,"$"
+MsgHead       DB 13,10,"keyboard IRQ1 disabled for N seconds
 MsgMaskBefore DB "PIC mask before=$"
 MsgMaskDuring DB "PIC mask during=$"
 MsgMaskAfter  DB "PIC mask after =$"

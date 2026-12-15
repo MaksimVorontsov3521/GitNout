@@ -1,7 +1,7 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
         push 40h
@@ -13,34 +13,34 @@ Start:
 IFDEF NOWAIT
         mov  dx,offset MsgNowait
         call PrintStr
-        mov  al,07h                ; vse tri indikatora vzat
+        mov  al,07h                
         call SetLeds
         call ShowState
-        mov  al,00h                ; vse tri pogasit
+        mov  al,00h                
         call SetLeds
         call ShowState
         jmp  Finish
 ENDIF
 
 MainLoop:
-        push 40h                   ; vosstanovit ES (BDA)
+        push 40h                   
         pop  es
         mov  bx,es:[41Ch]
         cmp  bx,es:[41Ah]
         je   CheckEsc
-        mov  ax,es:[bx]            ; AL=ASCII, AH=skan
+        mov  ax,es:[bx]            
         add  word ptr es:[41Ch],2
-        cmp  al,1Bh                ; Esc
+        cmp  al,1Bh                
         je   Finish
-        cmp  ah,3Bh                ; F1
+        cmp  ah,3Bh                
         jne  .f2
         xor  byte ptr [LedMask],04h
         jmp  .apply
-.f2:    cmp  ah,3Ch                ; F2
+.f2:    cmp  ah,3Ch                
         jne  .f3
         xor  byte ptr [LedMask],02h
         jmp  .apply
-.f3:    cmp  ah,3Dh                ; F3
+.f3:    cmp  ah,3Dh                
         jne  MainLoop
         xor  byte ptr [LedMask],01h
 .apply:
@@ -55,7 +55,7 @@ CheckEsc:
 Finish:
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
@@ -66,15 +66,15 @@ SetLeds:
         mov  byte ptr [AckRes],0
         cli
         mov  cx,0FFFFh
-.in1:   in   al,64h                ; zhdem, poka vhodnoj bufer pust
+.in1:   in   al,64h                
         test al,02h
         jz   .send1
         loop .in1
         jmp  .Out
-.send1: mov  al,0EDh               ; komanda "upravlenie indikatorami"
+.send1: mov  al,0EDh               
         out  60h,al
         mov  cx,0FFFFh
-.out1:  in   al,64h                ; zhdem ACK
+.out1:  in   al,64h                
         test al,01h
         jnz  .ack1
         loop .out1

@@ -1,15 +1,15 @@
-        .286
-        .MODEL TINY
+.286
+.MODEL TINY
 .CODE
         ORG 100h
 
 Start:
-        mov  ax,3501h              ; DS:DX := staryj obrabotchik int 01h
+        mov  ax,3501h              
         int  21h
         mov  OldOfs,bx
         mov  OldSeg,es
 
-        mov  ax,2501h              ; postavit svoj obrabotchik na vector 01h
+        mov  ax,2501h              
         mov  dx,offset Stepper
         int  21h
 
@@ -17,28 +17,28 @@ Start:
         mov  dx,offset MsgHead
         call PrintStr
 
-        xor  ax,ax                 ; AX pered otlazhivaemoj programmoj
+        xor  ax,ax                 
 
-        pushf                      ; flagi dlja popf v Exit
-        push offset Exit           ; adres vozvratа dlja ret v Debuggee
-        pushf                      ; FLAGS dlja Debuggee
+        pushf                      
+        push offset Exit           
+        pushf                      
         pop  dx
-        or   dh,01h                ; TF (bit 8) = 1 - vkljuchit postupennyj rezhim
+        or   dh,01h                
         push dx
         push cs
         push offset Debuggee
-        iret                       ; -> Debuggee s TF=1
+        iret                       
 
-;-----------------------------------------------------------------------------
-; Vozvrat upravlenija posle poslednej komandy Debuggee
-;-----------------------------------------------------------------------------
+
+
+
 Exit:
-        popf                       ; ishodnye flagi (TF=0)
+        popf                       
         mov  ResAX,ax
         mov  ResBX,bx
         mov  ResCX,cx
 
-        mov  ax,2501h              ; vernut staryj vector 01h
+        mov  ax,2501h              
         mov  dx,OldOfs
         push OldSeg
         pop  ds
@@ -66,8 +66,8 @@ Exit:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
-        jmp  PauseExit             ; pauza i vyhod v DOS (PauseExit - posle Debuggee)
-        nop                        ; vyravnivanie: 3+2 = 5 bajt, kak u mov ax,4C00h/int 21h
+        jmp  PauseExit             
+        nop                        
         nop
 
 Stepper:
@@ -83,9 +83,9 @@ Stepper:
         mov  ax,cs
         mov  ds,ax
 
-        mov  ax,[bp+14]            ; IP posle vypolnennoj komandy
+        mov  ax,[bp+14]            
         cmp  ax,offset Exit
-        je   .LastStep             ; eto ret - poslednij shag
+        je   .LastStep             
 
         inc  StepCount
         mov  dx,offset MsgStep
@@ -98,13 +98,13 @@ Stepper:
         call PrintHex16
         mov  dx,offset MsgAx
         call PrintStr
-        mov  ax,[bp+12]            ; AX POSLE vypolnennoj komandy
+        mov  ax,[bp+12]            
         call PrintHex16
         mov  dx,offset MsgEol
         call PrintStr
 
 IFNDEF NOWAIT
-        sti                        ; dla oprosa klaviatury
+        sti                        
         mov  ah,00h
         int  16h
         cli
@@ -112,7 +112,7 @@ ENDIF
         jmp  .Done
 
 .LastStep:
-        and  word ptr [bp+18],0FEFFh   ; sbit TF: posle iret shagi prekratjatsja
+        and  word ptr [bp+18],0FEFFh   
 .Done:
         pop  ds
         pop  bp
@@ -124,16 +124,16 @@ ENDIF
         pop  ax
         iret
 
-;-----------------------------------------------------------------------------
-; OTLazhivaemaja programma: rovno 5 komand
-;-----------------------------------------------------------------------------
+
+
+
 Debuggee:
         mov  ax,0001h
         add  ax,0002h
         mov  bx,ax
         add  ax,0003h
         mov  cx,ax
-        ret                        ; -> Exit, dalee popf snimaet TF
+        ret                        
 
 PauseExit:
         call PauseEnter
@@ -158,17 +158,17 @@ ENDIF
         ret
 PauseEnter ENDP
 
-;-----------------------------------------------------------------------------
-; Pomoshchniki
-;-----------------------------------------------------------------------------
-PrintStr:                          ; DX -> stroka, zakonchennaja $
+
+
+
+PrintStr:                          
         push ax
         mov  ah,09h
         int  21h
         pop  ax
         ret
 
-PrintHex16:                        ; AX -> 4 shestnadcaterichnyh cifry
+PrintHex16:                        
         push ax
         push bx
         push cx
@@ -194,9 +194,9 @@ PrintHex16:                        ; AX -> 4 shestnadcaterichnyh cifry
         pop  ax
         ret
 
-;-----------------------------------------------------------------------------
-; Dannye (posle koda)
-;-----------------------------------------------------------------------------
+
+
+
 StepCount DW 0
 ResAX     DW 0
 ResBX     DW 0

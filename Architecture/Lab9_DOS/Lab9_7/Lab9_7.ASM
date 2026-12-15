@@ -1,7 +1,7 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
         mov  dx,offset MsgHead
@@ -23,7 +23,7 @@ ELSE
         mov  [RateC],al
 ENDIF
 
-        mov  al,[DelayC]           ; parametr = (zaderzhka<<5) | chastota
+        mov  al,[DelayC]           
         and  al,3
         mov  cl,5
         shl  al,cl
@@ -52,7 +52,7 @@ ENDIF
 .prA:    call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
@@ -60,7 +60,7 @@ ReadNum:
         mov  dx,offset InBuf
         mov  ah,0Ah
         int  21h
-        mov  cl,[InBuf+1]          ; skolko simvolov vveli
+        mov  cl,[InBuf+1]          
         xor  ch,ch
         xor  ax,ax
         mov  si,offset InBuf+2

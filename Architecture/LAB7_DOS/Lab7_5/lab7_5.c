@@ -1,774 +1,258 @@
 
 #include <stdio.h>
 #include <string.h>
+
+#ifndef NOWAIT
 #include <conio.h>
+#endif
+
+#define NFRAC 90
+
+static char sb[8 + NFRAC];
+static int nwhole;
+static int head, per;
+
 static void wait_enter(void)
 {
-#ifdef NOWAIT
-    return;
-#else
-    int c;
-    printf("\n--- Press Enter to Continue ---");
-    do { c = getch(); } while (c != 13);
-    printf("\n");                  /* zagolovok razdela - s novoj stroki */
+#ifndef NOWAIT
+    printf("\n>>> Press Enter to continue... ");
+    while (getch() != 13) {}
+    printf("\n");
 #endif
 }
 
-
-#define NW 6
-
-typedef unsigned word_t;
-
-static void w_zero(word_t *a)
+static void gen_bits(void)
 {
-    int i;
-    for (i = 0; i < NW; i++) a[i] = 0u;
-}
+    unsigned n = 16u;
+    char w[16];
+    int seen[50];
+    int i, k, r = 1, prod, bit, found = 0;
 
-static void w_copy(word_t *d, const word_t *s)
-{
-    int i;
-    for (i = 0; i < NW; i++) d[i] = s[i];
-}
-
-static void w_or(word_t *d, const word_t *s)
-{
-    int i;
-    for (i = 0; i < NW; i++) d[i] = (word_t) (d[i] | s[i]);
-}
-
-/* a |= v << pos, где v < 2^16 */
-static void w_or_shl(word_t *a, int pos, unsigned v)
-{
-    int wi, bo;
-    if (v == 0u) return;
-    wi = pos / 16;
-    bo = pos % 16;
-    if (wi >= 0 && wi < NW) a[wi] = (word_t) (a[wi] | (word_t) (v << bo));
-    if (bo != 0 && wi + 1 < NW)
-        a[wi + 1] = (word_t) (a[wi + 1] | (word_t) (v >> (16 - bo)));
-}
-
-/* биты pos..pos+n-1 как 16-битное число (1 <= n <= 16) */
-static unsigned w_bits(const word_t *a, int pos, int n)
-{
-    int wi, bo;
-    unsigned v, mask;
-    wi = pos / 16;
-    bo = pos % 16;
-    v = 0u;
-    if (wi < NW) v = (unsigned) (a[wi] >> bo);
-    if (bo + n > 16 && wi + 1 < NW) v |= (unsigned) (a[wi + 1] << (16 - bo));
-    mask = (n >= 16) ? 0xFFFFu : ((1u << n) - 1u);
-    return (unsigned) (v & mask);
-}
-
-/* сбросить все биты >= pos */
-static void w_clear_ge(word_t *a, int pos)
-{
-    int i, wi, bo;
-    wi = pos / 16;
-    bo = pos % 16;
-    if (wi < NW) {
-        if (bo == 0) a[wi] = 0u;
-        else a[wi] = (word_t) (a[wi] & (word_t) ((1u << bo) - 1u));
-    }
-    for (i = wi + 1; i < NW; i++) a[i] = 0u;
-}
-
-static int w_any_above(const word_t *a, int pos)
-{
-    int i, s;
-    for (i = 0; i < NW; i++) {
-        s = pos - i * 16;
-        if (s <= 0) { if (a[i] != 0u) return 1; }
-        else if (s < 16) { if ((word_t) (a[i] >> s) != 0u) return 1; }
-    }
-    return 0;
-}
-
-static void w_shl(word_t *a, int n)
-{
-    word_t t[NW];
-    int i, wi, bo;
-    w_zero(t);
-    wi = n / 16;
-    bo = n % 16;
-    for (i = 0; i < NW; i++) {
-        if (i + wi < NW) t[i + wi] = (word_t) (t[i + wi] | (word_t) (a[i] << bo));
-        if (bo != 0 && i + wi + 1 < NW)
-            t[i + wi + 1] = (word_t) (t[i + wi + 1] | (word_t) (a[i] >> (16 - bo)));
-    }
-    w_copy(a, t);
-}
-
-/* a *= k; возвращается перенос за старшее слово */
-static unsigned w_mul_k(word_t *a, unsigned k)
-{
-    unsigned long t;
-    unsigned c;
-    int i;
-    c = 0u;
-    for (i = 0; i < NW; i++) {
-        t = (unsigned long) a[i] * (unsigned long) k + (unsigned long) c;
-        a[i] = (word_t) (t & 0xFFFFul);
-        c = (unsigned) (t >> 16);
-    }
-    return c;
-}
-
-static void w_inc(word_t *a)
-{
-    int i;
-    for (i = 0; i < NW; i++) {
-        a[i] = (word_t) (a[i] + 1u);
-        if (a[i] != 0u) break;
-    }
-}
-
-static int w_cmp(const word_t *a, const word_t *b)
-{
-    int i;
-    for (i = NW - 1; i >= 0; i--) {
-        if (a[i] < b[i]) return -1;
-        if (a[i] > b[i]) return 1;
-    }
-    return 0;
-}
-
-/* a -= b; предполагается a >= b */
-static void w_sub(word_t *a, const word_t *b)
-{
-    long t, br;
-    int i;
-    br = 0;
-    for (i = 0; i < NW; i++) {
-        t = (long) a[i] - (long) b[i] - br;
-        if (t < 0L) { t += 65536L; br = 1; } else br = 0;
-        a[i] = (word_t) t;
-    }
-}
-
-/* деление на 10 "в столбик", возвращается остаток */
-static unsigned w_div10(word_t *a)
-{
-    unsigned long t, rem;
-    int i;
-    rem = 0;
-    for (i = NW - 1; i >= 0; i--) {
-        t = (rem << 16) | (unsigned long) a[i];
-        a[i] = (word_t) (t / 10ul);
-        rem = t % 10ul;
-    }
-    return (unsigned) rem;
-}
-
-/*--------------------------------------------------------------
-  Печать битов, HEX и байтов.
-  --------------------------------------------------------------*/
-static const char hexdig[] = "0123456789ABCDEF";
-
-static void p_nib(unsigned v)
-{
-    putchar(hexdig[v & 15u]);
-}
-
-/* шестнадцатеричная запись низших nbit, MSB первым */
-static void p_hexbits(const word_t *a, int nbits)
-{
-    int rem, pos, v;
-    rem = nbits % 4;
-    pos = nbits - rem;
-    if (rem != 0) { v = (int) w_bits(a, pos, rem); p_nib((unsigned) v); }
-    while (pos > 0) { pos -= 4; v = (int) w_bits(a, pos, 4); p_nib((unsigned) v); }
-}
-
-static void p_bin(unsigned v, int n)
-{
-    int i;
-    for (i = n - 1; i >= 0; i--) putchar((char) ('0' + (int) ((v >> i) & 1u)));
-}
-
-static void p_field_bits(const word_t *a, int pos, int n)
-{
-    int i;
-    for (i = n - 1; i >= 0; i--) {
-        putchar((char) ('0' + (int) w_bits(a, pos + i, 1)));
-        if (i > 0 && (i % 4) == 0) putchar('.');
-    }
-}
-
-static void p_field_raw(const word_t *a, int pos, int n)
-{
-    int i;
-    for (i = n - 1; i >= 0; i--) putchar((char) ('0' + (int) w_bits(a, pos + i, 1)));
-}
-
-/* байты расчётного слова в порядке памяти (little-endian) */
-static void p_word_bytes_le(const word_t *a, int nbytes)
-{
-    int i;
-    unsigned b;
-    for (i = 0; i < nbytes; i++) {
-        b = (unsigned) ((a[i >> 1] >> (8 * (i & 1))) & 0xFFu);
-        printf("%02X ", b);
-    }
-}
-
-static void p_bytes_le(const unsigned char *b, int n)
-{
-    int i;
-    for (i = 0; i < n; i++) printf("%02X ", (unsigned) b[i]);
-}
-
-/* десятичная запись целого a (до 96 бит) */
-static void w_print_dec(const word_t *a)
-{
-    word_t t[NW];
-    char s[32];
-    int p, n;
-    w_copy(t, a);
-    p = 0;
-    do {
-        s[p++] = (char) ('0' + (int) w_div10(t));
-    } while (w_any_above(t, 1) || t[0] != 0u);
-    for (n = p - 1; n >= 0; n--) putchar(s[n]);
-}
-
-static void w_digits(const word_t *num, int k, unsigned dsmall, int nd, char *out)
-{
-    word_t t[NW];
-    unsigned h, tot, d, ip;
-    int i, p;
-
-    if (w_any_above(num, k + 16)) { sprintf(out, "<overflow: num >= 2^(k+16)>"); return; }
-    w_copy(t, num);
-    h = w_bits(t, k, 16);                  /* num >> k  (целая часть) */
-    w_clear_ge(t, k);                      /* осталась num mod 2^k    */
-    ip = h / dsmall;
-    h = h - ip * dsmall;
-    p = sprintf(out, "%u.", ip);
-    for (i = 0; i < nd; i++) {
-        w_mul_k(t, 10u);
-        tot = h * 10u + w_bits(t, k, 16);
-        w_clear_ge(t, k);
-        d = tot / dsmall;
-        h = tot - d * dsmall;
-        out[p++] = (char) ('0' + (int) d);
-    }
-    out[p] = '\0';
-}
-
-#define NSF   80
-#define SBLEN (1 + 4 + NSF)                /* 85 */
-#define WIN   36                           /* сколько бит дробной части показываем */
-
-static unsigned char sb[SBLEN];
-static unsigned char fbit[NSF];
-static int whole_bits[8];
-static int n_whole;
-static int period_len, period_first;
-static char period_pat[NSF + 1];
-
-static int expo;
-static unsigned e_kv, e_dv, e_vv;
-
-static word_t t_kv[NW], t_dv[NW], t_vv[NW];            /* поля ДО округления */
-static word_t m_kv[NW], m_dv[NW], m_vv[NW];            /* поля ПОСЛЕ округления */
-static word_t img_kv[NW], img_dv[NW], img_vv[NW];      /* итоговые битовые образы */
-static word_t sig_kv[NW], sig_dv[NW], sig_vv[NW];      /* мантисса как целое */
-static int p_kv, p_dv, p_vv;               /* вес старшего бита мантиссы: 23/52/63 */
-static int k_kv, k_dv, k_vv;               /* знаменатель 2^k итогового значения */
-static int g_kv, r_kv, s_kv, inc_kv, ovfl_kv;
-static int g_dv, r_dv, s_dv, inc_dv, ovfl_dv;
-static int g_vv, r_vv, s_vv, inc_vv, ovfl_vv;
-static int fe_kv, fe_dv, fe_vv;            /* номер первой неверной цифры после точки */
-static word_t exact_num[NW];                   /* 801: 16.02 = 801/50 точно */
-
-static unsigned hw_cw, hw_sw;              /* слова управления и состояния FPU */
-
-static void build_bits(void)
-{
-    unsigned pos[51];
-    unsigned n;
-    int i, j, r, prod, bit, v;
-
-    n = 16u;
+    for (i = 0; i < 50; i++) seen[i] = 0;
     i = 0;
-    while (n > 0u) {                       /* младший бит первым */
-        whole_bits[i++] = (int) (n % 2u);
-        n = n / 2u;
-    }
-    n_whole = i;
-    for (i = 0; i < n_whole / 2; i++) {    /* разворачиваем: MSB первым */
-        v = whole_bits[i];
-        whole_bits[i] = whole_bits[n_whole - 1 - i];
-        whole_bits[n_whole - 1 - i] = v;
-    }
-
-    sb[0] = 1;
-    for (i = 1; i < n_whole; i++) sb[i] = (unsigned char) whole_bits[i];
-
-    for (i = 0; i <= 50; i++) pos[i] = 0u;
-    r = 1;
-    pos[1] = 1u;                           /* остаток 1 был до 1-го бита: счёт 1 */
-    period_len = 0;
-    period_first = 0;
-    for (i = 0; i < NSF; i++) {
+    while (n > 0u) { w[i++] = (char) ('0' + (int) (n % 2u)); n /= 2u; }
+    nwhole = i;                       /* 5: 16 = 10000b */
+    sb[0] = '1';
+    for (k = 1; k < nwhole; k++) sb[k] = w[nwhole - 1 - k];
+    for (i = 0; i < NFRAC; i++) {
         prod = r * 2;
-        bit = (prod >= 50) ? 1 : 0;
+        bit = (prod >= 50);
+        sb[nwhole + i] = (char) ('0' + bit);
         r = prod - bit * 50;
-        fbit[i] = (unsigned char) bit;
-        sb[n_whole + i] = (unsigned char) bit;
-        j = (int) pos[r];
-        if (j == 0) pos[r] = (unsigned) (i + 2);
-        else if (period_len == 0) {
-            period_first = j - 1;          /* 0-based индекс первого бита периода */
-            period_len = (i + 1) - period_first;
+        if (!found && r != 0) {
+            if (seen[r]) { head = seen[r]; per = (i + 1) - seen[r]; found = 1; }
+            else seen[r] = i + 1;
         }
     }
-    for (i = 0; i < period_len && i < NSF; i++)
-        period_pat[i] = (char) ('0' + (int) fbit[period_first + i]);
-    period_pat[period_len] = '\0';
-
-    w_zero(exact_num);
-    w_or_shl(exact_num, 0, 801u);
-    expo = n_whole - 1;                    /* сдвиг точки до вида 1.xxxxx */
-    e_kv = (unsigned) (expo + 127);
-    e_dv = (unsigned) (expo + 1023);
-    e_vv = (unsigned) (expo + 16383);
 }
 
-static void show_frac_steps(int nsteps)
-{
-    int i, r, prod, bit;
-    r = 1;
-    printf("   no.   mnozhimoe  x2   proizvedenie   bit   ostatok\n");
-    printf("   ---- ---------- ---  -------------- ----- ----------\n");
-    for (i = 1; i <= nsteps; i++) {
-        prod = r * 2;
-        bit = (prod >= 50) ? 1 : 0;
-        printf("   %2d    %2d/50     x2     %3d/50         %d     %2d/50\n",
-               i, r, prod, bit, prod - bit * 50);
-        r = prod - bit * 50;
-    }
-}
-
-static void p_ruler(int lo, int hi)
+static void pbits(const char *s, int n)
 {
     int i;
-    char c;
-    for (i = 1; i <= WIN; i++) {
-        c = ' ';
-        if (i == lo) c = '<';
-        else if (i == hi) c = '>';
-        else if (i > lo && i < hi) c = '=';
-        else if (i == hi + 1) c = 'G';
-        else if (i == hi + 2) c = 'R';
-        else if (i > hi + 2) c = 's';
-        putchar(c);
-        if (i % 4 == 0) putchar(' ');
-    }
-    putchar('\n');
+    for (i = 0; i < n; i++) putchar(s[i]);
 }
 
-static void round_field(int start, int width, int lead, word_t *tr, word_t *ou,
-                        int *pg, int *pr_, int *ps, int *pinc, int *povfl)
+static void phexbits(const char *s, int n)
 {
-    int i, gg, rr, ss;
-    w_zero(tr);
-    for (i = 0; i < width; i++)
-        if (sb[start + i]) w_or_shl(tr, width - 1 - i, 1u);
-
-    gg = (start + width < SBLEN)      ? (int) sb[start + width]     : 0;
-    rr = (start + width + 1 < SBLEN)  ? (int) sb[start + width + 1] : 0;
-    ss = 0;
-    for (i = start + width + 2; i < SBLEN; i++) if (sb[i]) ss = 1;
-
-    *pg = gg; *pr_ = rr; *ps = ss;
-    *pinc = 0;
-    if (gg == 1) {
-        if (rr == 1 || ss == 1) *pinc = 1;                 /* больше половины -> вверх */
-        else *pinc = (int) (w_bits(tr, 0, 1) & 1u);        /* ровно 1/2 -> к чётному  */
+    static const char hx[] = "0123456789ABCDEF";
+    int i, v, pos = 0, rem = n % 4;
+    if (rem) {
+        v = 0;
+        for (i = 0; i < rem; i++) v = v * 2 + (s[i] - '0');
+        putchar(hx[v]);
+        pos = rem;
     }
-    w_copy(ou, tr);
-    if (*pinc) w_inc(ou);
-
-    *povfl = w_any_above(ou, width);                   /* выход за старший бит поля */
-    if (*povfl) {
-        w_zero(ou);
-        if (lead) w_or_shl(ou, width - 1, 1u);
-    } else {
-        w_clear_ge(ou, width);
+    while (pos < n) {
+        v = 0;
+        for (i = 0; i < 4; i++) v = v * 2 + (s[pos + i] - '0');
+        putchar(hx[v]);
+        pos += 4;
     }
 }
 
-static void compute_images(void)
+static void put_bits(char *dst, unsigned v, int n)
 {
-    round_field(1, 23, 0, t_kv, m_kv, &g_kv, &r_kv, &s_kv, &inc_kv, &ovfl_kv);
-    round_field(1, 52, 0, t_dv, m_dv, &g_dv, &r_dv, &s_dv, &inc_dv, &ovfl_dv);
-    round_field(0, 64, 1, t_vv, m_vv, &g_vv, &r_vv, &s_vv, &inc_vv, &ovfl_vv);
-    if (ovfl_kv) e_kv++;
-    if (ovfl_dv) e_dv++;
-    if (ovfl_vv) e_vv++;
-
-    w_zero(img_kv);
-    w_or_shl(img_kv, 23, e_kv);
-    w_or(img_kv, m_kv);
-    w_zero(sig_kv); w_copy(sig_kv, m_kv); w_or_shl(sig_kv, 23, 1u);
-    p_kv = 23;  k_kv = p_kv - expo;
-
-    /* DV:  S(1) | E(11) | M(52) */
-    w_zero(img_dv);
-    w_or_shl(img_dv, 52, e_dv);
-    w_or(img_dv, m_dv);
-    w_zero(sig_dv); w_copy(sig_dv, m_dv); w_or_shl(sig_dv, 52, 1u);
-    p_dv = 52;  k_dv = p_dv - expo;
-
-    w_zero(img_vv);
-    w_or_shl(img_vv, 64, e_vv);
-    w_or(img_vv, m_vv);
-    w_zero(sig_vv); w_copy(sig_vv, m_vv);
-    p_vv = 63;  k_vv = p_vv - expo;
+    int i;
+    for (i = 0; i < n; i++) dst[i] = (char) ('0' + (int) ((v >> (n - 1 - i)) & 1u));
 }
 
-/*--------------------------------------------------------------
-  Секция 5: реконструкция значения и точная ошибка.
-  --------------------------------------------------------------*/
-static void report_value(const char *lbl, const word_t *sig, int pp, int kk,
-                         const char *exact_str, int *pfirst_err_digit)
+
+static int round_field(int s0, int n, char *out, int *pg, int *pr, int *ps, int *pinc)
 {
-    word_t t1[NW], t2[NW], err[NW];
-    char buf[96], ebuf[96], vbuf[96];
-    int sgn, common, i, firstnz, found;
-
-    w_copy(t1, sig); w_mul_k(t1, 50u);            /* 50 x SIG   */
-    w_copy(t2, exact_num); w_shl(t2, kk);         /* 801 x 2^k  */
-    sgn = w_cmp(t1, t2);
-    w_copy(err, (sgn >= 0) ? t1 : t2);
-    w_sub(err, (sgn >= 0) ? t2 : t1);
-
-    w_digits(sig, pp, 1u, 24, buf);
-    printf("   %s: SIG = ", lbl); w_print_dec(sig);
-    printf("  / 2^%d\n", pp);
-    printf("        mantissa v [1,2) = %s\n", buf);
-    w_digits(sig, kk, 1u, 24, vbuf);
-    printf("        x 2^%d (pjorjadok e) = SIG/2^%d ->  V = %s\n", expo, kk, vbuf);
-    w_digits(err, kk, 50u, 24, ebuf);
-    printf("        oshibka absolyutnaja V - 16.02 = %s%s\n",
-           (sgn >= 0) ? "+" : "-", ebuf);
-    w_digits(err, kk, 801u, 24, buf);
-    printf("        oshibka otnositel'naja         = %s\n", buf);
-
-    firstnz = 0; found = 0;
-    if (ebuf[0] == '0' && ebuf[1] == '.') {
-        i = 2;
-        while (ebuf[i] != '\0' && ebuf[i] == '0') { i++; firstnz++; }
-        if (ebuf[i] != '\0') { firstnz++; found = 1; }
+    int i, inc;
+    for (i = 0; i < n; i++) out[i] = sb[s0 + i];
+    out[n] = '\0';
+    *pg = sb[s0 + n] - '0';
+    *pr = sb[s0 + n + 1] - '0';
+    *ps = 0;
+    for (i = s0 + n + 2; i < nwhole + NFRAC; i++)
+        if (sb[i] == '1') { *ps = 1; break; }
+    inc = (*pg == 1 && (*pr == 1 || *ps == 1 || out[n - 1] == '1'));
+    *pinc = inc;
+    if (!inc) return 0;
+    for (i = n - 1; i >= 0; i--) {
+        if (out[i] == '0') { out[i] = '1'; return 0; }
+        out[i] = '0';
     }
-    *pfirst_err_digit = found ? firstnz : 25;
-    if (found) {
-        printf("        pervaja nenulevaja cifra - na %d-m znake posle tochki,\n", firstnz);
-        printf("        to est' vernyh cifr posle tochki: %d\n", firstnz - 1);
-    } else {
-        printf("        v 24 znakax posle tochki oshibki ne vidno (ona < 1e-24)\n");
-    }
-
-    common = 0;
-    while (vbuf[common] != '\0' && vbuf[common] == exact_str[common]) common++;
-    printf("        sovpadenie ZAPISI s tochnym 16.02: pervye %d simvola\n", common);
+    return 1;
 }
 
-static void decode_kv_bytes(const unsigned char *b)
+
+static void bits_to_bytes(const char *bits, int n, unsigned char *b)
 {
-    unsigned long mant;
-    unsigned exp;
-    exp  = (unsigned) (((b[3] & 0x7Fu) << 1) | (b[2] >> 7));
-    mant = ((unsigned long) (b[2] & 0x7Fu) << 16) | ((unsigned long) b[1] << 8)
-         | (unsigned long) b[0];
-    printf("        razbor baytov iz pamyati: znak=%d  E=%02Xh (%d)  M=%06lXh\n",
-           (int) (b[3] >> 7), exp, (int) exp, mant);
-    printf("        -> e = %d - 127 = %d,  V = (1 + M/2^23) x 2^%d\n",
-           (int) exp, (int) exp - 127, (int) exp - 127);
+    int i, nb = n / 8;
+    for (i = 0; i < nb; i++) b[i] = 0;
+    for (i = 0; i < n; i++)
+        if (bits[i] == '1') b[nb - 1 - (i >> 3)] |= (unsigned char) (0x80u >> (i & 7));
 }
 
-static void decode_dv_bytes(const unsigned char *b)
+static void pbytes(const unsigned char *b, int n)
 {
-    unsigned long mhi, ml;
-    unsigned exp;
-    exp = (unsigned) (((b[7] & 0x7Fu) << 4) | (b[6] >> 4));
-    mhi = ((unsigned long) (b[6] & 0x0Fu) << 16) | ((unsigned long) b[5] << 8)
-        | (unsigned long) b[4];
-    ml  = ((unsigned long) b[3] << 24) | ((unsigned long) b[2] << 16)
-        | ((unsigned long) b[1] << 8) | (unsigned long) b[0];
-    printf("        razbor baytov iz pamyati: znak=%d  E=%03Xh (%d)\n",
-           (int) (b[7] >> 7), exp, (int) exp);
-    printf("        M = %05lX:%08lXh -> e = %d - 1023 = %d, V = (1 + M/2^52) x 2^%d\n",
-           mhi, ml, (int) exp, (int) exp - 1023, (int) exp - 1023);
+    int i;
+    for (i = 0; i < n; i++) printf("%02X ", b[i]);
+}
+
+static int same(const unsigned char *a, const unsigned char *b, int n)
+{
+    int i;
+    for (i = 0; i < n; i++) if (a[i] != b[i]) return 0;
+    return 1;
 }
 
 int main(void)
 {
-    char buf[96], exact_str[96];
-    word_t t1[NW], expct[NW];
+    char mkv[24], mdv[53], mvv[65];
+    char wkv[33], wdv[65], wvv[81], eb[16];
+    unsigned char bkv[4], bdv[8], bvv[10];
+    unsigned char mk[10];
     float cf;
     double cd;
-    long double cl, cwiden;
-    unsigned char mb[4], md[8], ml[10], mw[10];
-    static const unsigned char ctrl_f[4]  = { 0xF6u, 0x28u, 0x80u, 0x41u };
-    static const unsigned char ctrl_d[8]  = { 0x85u, 0xEBu, 0x51u, 0xB8u,
-                                              0x1Eu, 0x05u, 0x30u, 0x40u };
-    static const unsigned char ctrl_l[10] = { 0xF6u, 0x28u, 0x5Cu, 0x8Fu,
-                                              0xC2u, 0xF5u, 0x28u, 0x80u,
-                                              0x03u, 0x40u };
-    int i;
+    long double cl;
+    int e_kv, e_dv, e_vv, expo, g, r_, s, inc, ovf;
 
+    gen_bits();
+    expo = nwhole - 1;
+    e_kv = expo + 127;
+    e_dv = expo + 1023;
+    e_vv = expo + 16383;
 
-    build_bits();
-    compute_images();
-    w_digits(exact_num, 0, 50u, 24, exact_str);
+    printf("--- 5) MECHANISM: 16.02 INTO FLOATING POINT ---\n");
+    printf("  16.02 = 1602/100 = 801/50 = 16 + 1/50\n\n");
 
-    /*================== SEKCIA 1 ==================*/
-    printf("--- 1) 16.02 -> BITS ---\n");
-    printf("  16.02 = 1602/100 = 801/50 = 16 + 1/50\n");
-
-    printf("  1a) celaja chast' 16 -> dvoinoe, delenie na 2 s ostatkom:\n");
+    printf("  1a) whole part 16, division by 2:\n");
     {
         unsigned n = 16u;
-        i = 0;
         while (n > 0u) {
-            printf("        %3u / 2 = %3u  ostatok %u   ->  bit %d  (ves 2^%d)\n",
-                   n, n / 2u, (unsigned) (n % 2u), (int) (n % 2u), i);
-            n = n / 2u;
-            i++;
+            printf("      %2u / 2 = %2u, remainder %u\n", n, n / 2u, n % 2u);
+            n /= 2u;
         }
+        printf("      remainders bottom-up: 16 = 10000b\n");
     }
-    printf("        bity ot mladshago k starsnemu: ");
-    for (i = n_whole - 1; i >= 0; i--) printf("%d ", whole_bits[i]);
-    printf("\n        16 = ");
-    for (i = 0; i < n_whole; i++) printf("%d", whole_bits[i]);
-    printf("b\n\n");
-
-    printf("  1b) drobnaja chast' 1/50 -> dvoinoe, umnozhenie na 2 (36 shagov):\n");
-    show_frac_steps(36);
-    printf("\n        dvoinye cifry drobi (pervye 32): ");
-    for (i = 0; i < 32; i++) { printf("%d", fbit[i]); if ((i % 4) == 3) putchar(' '); }
-    printf("\n\n");
-    printf("        golovka (bity do perioda) = %d bit(ov), period = %d bitov\n",
-           period_first, period_len);
-    printf("        period: (%s)\n", period_pat);
-    printf("        0.02 = 0.");
-    for (i = 0; i < period_first; i++) printf("%d", fbit[i]);
-    printf("(%s)(%s)...  - beskonechno\n\n", period_pat, period_pat);
-
-
-    /*================== SEKCIA 2 ==================*/
     wait_enter();
-    printf("--- 2) NORMALIZATION ---\n");
-    printf("        ishodnoe:  ");
-    for (i = 0; i < n_whole; i++) printf("%d", whole_bits[i]);
+
+    printf("  1b) fraction 1/50, multiplication by 2:\n");
+    {
+        int rr = 1, i, prod, bit;
+        for (i = 1; i <= head + per; i++) {
+            prod = rr * 2;
+            bit = (prod >= 50);
+            printf("      %2d: %2d/50 x 2 = %3d/50 -> bit %d, remainder %2d/50\n",
+                   i, rr, prod, bit, prod - bit * 50);
+            rr = prod - bit * 50;
+        }
+        printf("      remainder %d/50 repeats (it was after step %d):\n", rr, head);
+        printf("      head %d bit, period %d bits\n", head, per);
+    }
+    printf("  0.02 = 0.");
+    pbits(&sb[nwhole], head);
+    putchar('(');
+    pbits(&sb[nwhole + head], per);
+    printf(")...b  ->  infinite periodic fraction\n");
+    printf("  16.02 = ");
+    pbits(sb, nwhole);
     putchar('.');
-    for (i = 0; i < 20; i++) printf("%d", fbit[i]);
-    printf("...\n");
-    printf("        tochka svinuta na %d mesta vlevo:\n", expo);
-    printf("                     1.");
-    for (i = 1; i < n_whole; i++) printf("%d", whole_bits[i]);
-    for (i = 0; i < 20; i++) printf("%d", fbit[i]);
-    printf("...  x 2^%d\n\n", expo);
-    printf("        znak               S = 0\n");
-    printf("        istinnyj pjorjadok     e = %d\n", expo);
-    printf("        harakteristika      E:\n");
-    printf("          KV (bias 2^7-1  = 127)  : E = %3d + 127   = %3d = ", expo, (int) e_kv);
-    p_bin(e_kv, 8);  printf("b = %02Xh\n", e_kv);
-    printf("          DV (bias 2^10-1 = 1023) : E = %3d + 1023  = %4d = ", expo, (int) e_dv);
-    p_bin(e_dv, 11); printf("b = %03Xh\n", e_dv);
-    printf("          VV (bias 2^14-1 = 16383): E = %3d + 16383 = %5d = ", expo, (int) e_vv);
-    p_bin(e_vv, 15); printf("b = %04Xh\n\n", e_vv);
-
-    /*================== SEKCIA 3 ==================*/
+    pbits(&sb[nwhole], 40);
+    printf("...b\n");
     wait_enter();
-    printf("--- 3) MANTISSA ---\n");
-    printf("\n");
-    printf("        Drob'naja chast' mantissy, bity 1..%d (numeracija s 1):\n", WIN);
-    printf("        bit   : ");
-    for (i = 1; i <= WIN; i++) { putchar((char) ('0' + (int) sb[i])); if ((i % 4) == 0) putchar(' '); }
-    printf("\n        tens  : ");
-    for (i = 1; i <= WIN; i++) { putchar((char) ('0' + (int) ((i / 10) % 10))); if ((i % 4) == 0) putchar(' '); }
-    printf("\n        ones  : ");
-    for (i = 1; i <= WIN; i++) { putchar((char) ('0' + (int) (i % 10))); if ((i % 4) == 0) putchar(' '); }
-    printf("\n        pole KV:\n");
-    p_ruler(1, 23);
-    printf("\n");
 
-    printf("  3a) KV: pole 23 bita\n");
-    printf("        otschyomnye 23 bita : 0x"); p_hexbits(t_kv, 23);
-    printf("   ("); p_field_bits(t_kv, 0, 23); printf(")\n");
-    printf("        otdbrosyvaetsja     : ");
-    for (i = 24; i <= 34; i++) printf("%d", sb[i]);
-    printf("...\n");
-    printf("        G=%d  R=%d  S=%d\n", g_kv, r_kv, s_kv);
-    printf("        priroshchenie = %d,  vykhod za starsnij bit pola = %d\n", inc_kv, ovfl_kv);
-    printf("        itogovoe pole 23 bita: 0x"); p_hexbits(m_kv, 23);
-    printf("   ("); p_field_bits(m_kv, 0, 23); printf(")\n\n");
-
-    printf("  3b) DV: pole 52 bita\n");
-    printf("        otschyomnye 52 bita : 0x"); p_hexbits(t_dv, 52); printf("\n");
-    printf("        (bity 1..52): "); p_field_raw(t_dv, 0, 52); printf("\n");
-    printf("        otdbrosyvaetsja     : ");
-    for (i = 53; i <= 66; i++) printf("%d", sb[i]);
-    printf("...\n");
-    printf("        G=%d  R=%d  S=%d  ->  priroshchenie = %d,  vykhod za pole = %d\n",
-           g_dv, r_dv, s_dv, inc_dv, ovfl_dv);
-    printf("        itogovoe pole 52 bita: 0x"); p_hexbits(m_dv, 52); printf("\n");
-    printf("        (bity 1..52): "); p_field_raw(m_dv, 0, 52); printf("\n\n");
-
-    printf("  3c) VV: pole 64 bita\n");
-    printf("        otschyomnye 64 bita : 0x"); p_hexbits(t_vv, 64); printf("\n");
-    printf("        otdbrosyvaetsja     : ");
-    for (i = 64; i <= 76; i++) printf("%d", sb[i]);
-    printf("...\n");
-    printf("        G=%d  R=%d  S=%d  ->  priroshchenie = %d,  vykhod za pole = %d\n",
-           g_vv, r_vv, s_vv, inc_vv, ovfl_vv);
-    printf("        itogovoe pole 64 bita: 0x"); p_hexbits(m_vv, 64); printf("\n\n");
-
-    /*================== SEKCIA 4 ==================*/
+    printf("\n  2) normalization: point %d places left\n", expo);
+    printf("     16.02 = 1.");
+    pbits(&sb[1], 40);
+    printf("... x 2^%d\n", expo);
+    printf("     S = 0, true exponent e = %d, E = e + bias:\n", expo);
+    put_bits(eb, (unsigned) e_kv, 8);  eb[8]  = '\0';
+    printf("       KV: %d + 127   = %5d = %s = %Xh\n", expo, e_kv, eb, e_kv);
+    put_bits(eb, (unsigned) e_dv, 11); eb[11] = '\0';
+    printf("       DV: %d + 1023  = %5d = %s = %Xh\n", expo, e_dv, eb, e_dv);
+    put_bits(eb, (unsigned) e_vv, 15); eb[15] = '\0';
+    printf("       VV: %d + 16383 = %5d = %s = %Xh\n", expo, e_vv, eb, e_vv);
     wait_enter();
-    printf("--- 4) WORD ASSEMBLY ---\n\n");
-    printf("  4a) KV (32 bita): S(1) | E(8) | M(23)\n");
-    printf("        bit  31      : %d   (znak)\n", (int) w_bits(img_kv, 31, 1));
-    printf("        bity 30..23  : "); p_field_bits(img_kv, 23, 8);
-    printf("  = %02Xh = %d\n", e_kv, (int) e_kv);
-    printf("        bity 22..0   : "); p_field_bits(img_kv, 0, 23);
-    printf("  = 0x"); p_hexbits(m_kv, 23); printf("\n");
-    printf("          S EEEEEEEE MMMMMMMMMMMMMMMMMMMMMMM\n");
-    printf("          ");
-    printf("%d ", (int) w_bits(img_kv, 31, 1));
-    p_field_raw(img_kv, 23, 8); putchar(' ');
-    p_field_raw(img_kv, 0, 23);
-    printf("\n        slovo tselikom : 0x"); p_hexbits(img_kv, 32); printf("\n");
-    printf("        bayty (LE)     : "); p_word_bytes_le(img_kv, 4); printf("\n\n");
 
-    printf("  4b) DV (64 bita): S(1) | E(11) | M(52)\n");
-    printf("        bit  63      : %d   (znak)\n", (int) w_bits(img_dv, 63, 1));
-    printf("        bity 62..52  : "); p_field_bits(img_dv, 52, 11);
-    printf("  = %03Xh = %d\n", e_dv, (int) e_dv);
-    printf("        bity 51..0   : 0x"); p_hexbits(m_dv, 52); printf("\n");
-    printf("          S EEEEEEEEEEE MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n");
-    printf("          ");
-    printf("%d ", (int) w_bits(img_dv, 63, 1));
-    p_field_raw(img_dv, 52, 11); putchar(' ');
-    p_field_raw(img_dv, 0, 52);
-    printf("\n        slovo tselikom : 0x"); p_hexbits(img_dv, 64); printf("\n");
-    printf("        bayty (LE)     : "); p_word_bytes_le(img_dv, 8); printf("\n\n");
+    printf("\n  3) mantissa fields, rounding to nearest even (RC = 00)\n");
+    ovf = round_field(1, 23, mkv, &g, &r_, &s, &inc);
+    if (ovf) { e_kv++; }
+    printf("     KV: 23 bits after the implicit 1\n");
+    printf("       raw     : "); pbits(&sb[1], 23);
+    printf("  G=%d R=%d S=%d -> %s\n", g, r_, s, inc ? "+1" : "keep");
+    printf("       rounded : "); pbits(mkv, 23);
+    printf(" = "); phexbits(mkv, 23); printf("h\n");
+    ovf = round_field(1, 52, mdv, &g, &r_, &s, &inc);
+    if (ovf) { e_dv++; }
+    printf("     DV: 52 bits after the implicit 1\n");
+    printf("       raw     : "); pbits(&sb[1], 52);
+    printf("  G=%d R=%d S=%d -> %s\n", g, r_, s, inc ? "+1" : "keep");
+    printf("       rounded : "); pbits(mdv, 52);
+    printf(" = "); phexbits(mdv, 52); printf("h\n");
+    ovf = round_field(0, 64, mvv, &g, &r_, &s, &inc);
+    if (ovf) { e_vv++; }
+    printf("     VV: 64 bits, the leading 1 is explicit (J)\n");
+    printf("       raw     : "); pbits(sb, 64);
+    printf("  G=%d R=%d S=%d -> %s\n", g, r_, s, inc ? "+1" : "keep");
+    printf("       rounded : "); pbits(mvv, 64);
+    printf(" = "); phexbits(mvv, 64); printf("h\n");
 
-    printf("  4c) VV (80 bitov): S(1) | E(15) | M(64, starsnij bit IZOBRAZHEN)\n");
-    printf("        bit  79      : %d   (znak)\n", (int) w_bits(img_vv, 79, 1));
-    printf("        bity 78..64  : "); p_field_bits(img_vv, 64, 15);
-    printf("  = %04Xh = %d\n", e_vv, (int) e_vv);
-    printf("        bity 63..0   : 0x"); p_hexbits(m_vv, 64); printf("\n");
-    printf("        slovo tselikom : 0x"); p_hexbits(img_vv, 80); printf("\n");
-    printf("        bayty (LE)     : "); p_word_bytes_le(img_vv, 10); printf("\n\n");
-
-    /*================== SEKCIA 5 ==================*/
+    printf("\n  4) assembled words: S | E | M\n");
+    wkv[0] = '0'; put_bits(wkv + 1, (unsigned) e_kv, 8);
+    memcpy(wkv + 9, mkv, 23); wkv[32] = '\0';
+    printf("     KV: "); pbits(wkv, 1); putchar(' '); pbits(wkv + 1, 8);
+    putchar(' '); pbits(wkv + 9, 23);
+    printf("\n         word = "); phexbits(wkv, 32); printf("h\n         bytes = ");
+    bits_to_bytes(wkv, 32, bkv); pbytes(bkv, 4); printf("\n");
+    wdv[0] = '0'; put_bits(wdv + 1, (unsigned) e_dv, 11);
+    memcpy(wdv + 12, mdv, 52); wdv[64] = '\0';
+    printf("     DV: "); pbits(wdv, 1); putchar(' '); pbits(wdv + 1, 11);
+    putchar(' '); pbits(wdv + 12, 52);
+    printf("\n         word = "); phexbits(wdv, 64); printf("h\n         bytes = ");
+    bits_to_bytes(wdv, 64, bdv); pbytes(bdv, 8); printf("\n");
+    wvv[0] = '0'; put_bits(wvv + 1, (unsigned) e_vv, 15);
+    memcpy(wvv + 16, mvv, 64); wvv[80] = '\0';
+    printf("     VV: "); pbits(wvv, 1); putchar(' '); pbits(wvv + 1, 15);
+    putchar(' '); pbits(wvv + 16, 64);
+    printf("\n         word = "); phexbits(wvv, 80); printf("h\n         bytes = ");
+    bits_to_bytes(wvv, 80, bvv); pbytes(bvv, 10); printf("\n");
     wait_enter();
-    printf("--- 5) RECONSTRUCTION ---\n\n");
 
-    printf("  5a) pervye 12 slagaemyh drobnoj chasti mantissy (tochnye desjatichnye):\n");
-    for (i = 1; i <= 12; i++) {
-        w_zero(t1);
-        w_or_shl(t1, 20 - i, 1u);
-        w_digits(t1, 20, 1u, i, buf);
-        printf("        M_%2d = %d   x   2^-%2d = %-14s  %s\n", i, (int) sb[i], i, buf,
-               sb[i] ? "uchastvuet" : "nol'");
-    }
-
-    printf("\n  5b) rekonstrukcija i oshibka po kazhdomu formatu:\n");
-    printf("        tochnoe 16.02 = 801/50 = %s\n", exact_str);
-    report_value("KV", sig_kv, p_kv, k_kv, exact_str, &fe_kv);
-    putchar('\n');
-    report_value("DV", sig_dv, p_dv, k_dv, exact_str, &fe_dv);
-    putchar('\n');
-    report_value("VV", sig_vv, p_vv, k_vv, exact_str, &fe_vv);
-    putchar('\n');
-
-    /*================== SEKCIA 6 ==================*/
-    wait_enter();
-    printf("--- 6) BYTES VS COMPILER ---\n\n");
+    printf("\n  5) check against the compiler's own images\n");
     cf = 16.02f;
+    memcpy(mk, &cf, 4);
+    printf("     float       : "); pbytes(bkv, 4);
+    printf("| memory "); pbytes(mk, 4);
+    printf("-> %s\n", same(bkv, mk, 4) ? "OK" : "DIFFER");
     cd = 16.02;
-    cl = (long double) 16.02;
-    cwiden = cd;                            /* rashirenie double -> 80 bit v FPU */
-    memcpy(mb, &cf, 4);
-    memcpy(md, &cd, 8);
-    memcpy(ml, &cl, 10);
-    memcpy(mw, &cwiden, 10);
-
-    printf("        razmery v etom kompilyatore: sizeof float=%u  double=%u\n",
-           (unsigned) sizeof(float), (unsigned) sizeof(double));
-    printf("        sizeof long double=%u\n\n", (unsigned) sizeof(long double));
-
-    printf("  6a) KV\n");
-    printf("        raschet (sekciya 4a) : "); p_word_bytes_le(img_kv, 4); printf("\n");
-    printf("        iz pamjati (float)   : "); p_bytes_le(mb, 4); printf("\n");
-    printf("        kontrol'nyi progon   : "); p_bytes_le(ctrl_f, 4); printf("\n");
-    decode_kv_bytes(mb);
-    printf("        verdit raschet-vs-pamyat'  : %s\n",
-           (memcmp(mb, img_kv, 4) == 0) ? "OK" : "RAZNICHA");
-    printf("        verdit raschet-vs-kontrol' : %s\n",
-           (memcmp(mb, ctrl_f, 4) == 0) ? "OK" : "RAZNICHA");
-    printf("        tot zhe float cherez printf: %%.8f -> %.8f\n\n", cf);
-
-    printf("  6b) DV\n");
-    printf("        raschet (sekciya 4b) : "); p_word_bytes_le(img_dv, 8); printf("\n");
-    printf("        iz pamjati (double)  : "); p_bytes_le(md, 8); printf("\n");
-    printf("        kontrol'nyi progon   : "); p_bytes_le(ctrl_d, 8); printf("\n");
-    decode_dv_bytes(md);
-    printf("        verdit raschet-vs-pamyat'  : %s\n",
-           (memcmp(md, img_dv, 8) == 0) ? "OK" : "RAZNICHA");
-    printf("        verdit raschet-vs-kontrol' : %s\n",
-           (memcmp(md, ctrl_d, 8) == 0) ? "OK" : "RAZNICHA");
-    printf("        tot zhe double cherez printf: %%.8lf -> %.8lf\n\n", cd);
-
-    printf("  6c) VV (80 bit)\n");
-    printf("        raschet (sekciya 4c) : "); p_word_bytes_le(img_vv, 10); printf("\n");
-    printf("        iz pamjati, (long double)16.02 : "); p_bytes_le(ml, 10); printf("\n");
-    printf("        kontrol'nyi progon             : "); p_bytes_le(ctrl_l, 10); printf("\n");
-    printf("        verdit raschet-vs-pamyat'      : %s\n",
-           (memcmp(ml, img_vv, 10) == 0) ? "OK" : "RAZNICHA");
-    printf("        verdit raschet-vs-kontrol'     : %s\n",
-           (memcmp(ml, ctrl_l, 10) == 0) ? "OK" : "RAZNICHA");
-    printf("\n");
-
-    printf("  6d) double -> 80 bit\n");
-    printf("        iz pamjati (cwiden = cd) : "); p_bytes_le(mw, 10); printf("\n");
-    w_zero(expct);
-    w_copy(expct, m_dv);
-    w_or_shl(expct, 52, 1u);                /* 53-bitnaya sigmantra 2^52 + M52 */
-    w_shl(expct, 11);                       /* ona zhe kak 64-bitnaya mantissa VV */
-    w_or_shl(expct, 64, e_vv);              /* tot ze e, no bias 16383 (ne 1023) */
-    printf("        raschet (53 bita -> 64, mladshie 11 bitov = 0):\n");
-    printf("           mantissa 64 bita: 0x"); p_hexbits(expct, 64);
-    printf("   pjorjadok: %04Xh\n", e_vv);
-    printf("        verdit tol'ko po mantisse (bayty 0..7): %s\n\n",
-           (memcmp(mw, expct, 8) == 0) ? "OK" : "RAZNICHA");
-
-
-    asm finit
-    asm fstcw hw_cw
-    asm fstsw hw_sw
-    printf("  6e) FPU CONTROL WORD:\n");
-    printf("        CW = %04Xh   SW = %04Xh\n", hw_cw, hw_sw);
-    printf("        bity 11..10 (RC, okruglenie) = ");
-    p_bin((hw_cw >> 10) & 3u, 2);
-    printf("\n");
-    printf("        bity  9..8  (PC, tochnost')  = ");
-    p_bin((hw_cw >> 8) & 3u, 2);
-    printf("\n");
-    printf("        maski iskluchenij (bity 5..0) = %02Xh\n\n", (unsigned) (hw_cw & 0x3Fu));
-
-    /*================== SEKCIA 7 ==================*/
+    memcpy(mk, &cd, 8);
+    printf("     double      : "); pbytes(bdv, 8);
+    printf("| memory "); pbytes(mk, 8);
+    printf("-> %s\n", same(bdv, mk, 8) ? "OK" : "DIFFER");
+    cl = 16.02;
+    memcpy(mk, &cl, 10);
+    printf("     long double : "); pbytes(bvv, 10);
+    printf("| memory "); pbytes(mk, 10);
+    printf("-> %s\n", same(bvv, mk, 10) ? "OK" : "DIFFER");
+    printf("     printf: float %%.8f = %.8f\n", cf);
+    printf("             double %%.8lf = %.8lf\n", cd);
 #ifndef NOWAIT
-    getch();   /* конвенция HOWTO §2: интерактивная задача ждёт клавишу */
+    printf("\n>>> Press any key to finish... ");
+    getch();
 #endif
     return 0;
 }
