@@ -2,59 +2,42 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Compile and Run (TASM -> DOSBox)",
+            "label": "Build & Run Lab8_2",
             "type": "shell",
             "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
             "args": [
-                "mount c \"D:\\Desktop\\NF\\GitNout\\Architecture\\C\"",
-                "mount d \"${workspaceFolder}\"",
-                "d:",
-                "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
-                "cd build",
-                "tasm /zi ..\\Lab8_2.ASM",
-                "tlink /v /t Lab8_2",
-                "Lab8_2"
+                "-c", "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
+                "-c", "mount d ${workspaceFolder}",
+                "-c", "d:",
+                "-c", "set PATH=%PATH%;C:\\NTA;C:\\TCC\\TC",
+                "-c", "cd build",
+                "-c", "tasm /zi ..\\Lab8_2.ASM",
+                "-c", "tlink /v /t Lab8_2.OBJ",
+                "-c", "Lab8_2.COM",
+                "-c", "pause",
+                "-c", "exit"
             ],
-            "problemMatcher": [],
             "group": {
                 "kind": "build",
                 "isDefault": true
-            }
-        },
-        {
-            "label": "Compile and Debug in TD (DOSBox)",
-            "type": "shell",
-            "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
-            "args": [
-                "mount c \"D:\\Desktop\\NF\\GitNout\\Architecture\\C\"",
-                "mount d \"${workspaceFolder}\"",
-                "d:",
-                "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
-                "cd build",
-                "tasm /zi ..\\Lab8_2.ASM",
-                "tlink /v /t Lab8_2",
-                "td Lab8_2"
-            ],
+            },
             "problemMatcher": []
         },
         {
-            "label": "Selftest: capture output (DOSBox -> build\\run.txt)",
+            "label": "Debug Lab8_2 in TD",
             "type": "shell",
-            "command": "powershell",
+            "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
             "args": [
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}\\..\\autotest.ps1",
-                "-Only",
-                "${workspaceFolder}"
+                "-c", "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
+                "-c", "mount d ${workspaceFolder}",
+                "-c", "d:",
+                "-c", "set PATH=%PATH%;C:\\NTA;C:\\TCC\\TC",
+                "-c", "cd build",
+                "-c", "tasm /zi ..\\Lab8_2.ASM",
+                "-c", "tlink /v /t Lab8_2.OBJ",
+                "-c", "td Lab8_2.COM"
             ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "problemMatcher": [],
-            "detail": "Перехват вывода программы в build\\run.txt через autotest.ps1: сборка + запуск в DOSBox без ожидания клавиши (/dNOWAIT)."
+            "problemMatcher": []
         }
     ]
 }
