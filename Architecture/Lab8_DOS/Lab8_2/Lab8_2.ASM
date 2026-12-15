@@ -1,15 +1,15 @@
-        .286
-        .MODEL TINY
+.286
+.MODEL TINY
 .CODE
         ORG 100h
 
 Start:
-        mov  ax,3501h              ; 1. staryj obrabotchik vectora 01h
+        mov  ax,3501h              
         int  21h
         mov  OldOfs,bx
         mov  OldSeg,es
 
-        mov  ax,2501h              ; 1. ustanovka svoego obrabotchika
+        mov  ax,2501h              
         mov  dx,offset DbgHandler
         int  21h
 
@@ -17,23 +17,23 @@ Start:
         mov  dx,offset MsgHead
         call PrintStr
 
-        xor  ax,ax                 ; AX = 0 pered otladkoj
+        xor  ax,ax                 
 
-        pushf                      ; flagi dlja popf v Finish
+        pushf                      
         push offset Finish
-        pushf                      ; push #fl s TF=1
+        pushf                      
         pop  dx
-        or   dh,01h                ; TF = 1
+        or   dh,01h                
         push dx
-        push cs                    ; push #cs
-        push offset Thread         ; push #ip
-        iret                       ; 3. perehod v otlazhivaemuju programmu
+        push cs                    
+        push offset Thread         
+        iret                       
 
 Finish:
-        popf                       ; TF=0
+        popf                       
         mov  ResAX,ax
 
-        mov  ax,2501h              ; vernut staryj vector
+        mov  ax,2501h              
         mov  dx,OldOfs
         push OldSeg
         pop  ds
@@ -53,7 +53,7 @@ Finish:
         call PrintStr
         mov  dx,offset MsgDone
         call PrintStr
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
 
         mov  ax,4C00h
         int  21h
@@ -71,20 +71,20 @@ DbgHandler:
         mov  ax,cs
         mov  ds,ax
 
-        mov  ax,[bp+14]            ; IP posle komandy
+        mov  ax,[bp+14]            
         cmp  ax,offset Finish
-        je   .Stop                 ; ret - konec otladki
+        je   .Stop                 
 
         inc  StepCount
-        mov  dx,offset MsgAx       ; "AX=$"
+        mov  dx,offset MsgAx       
         call PrintStr
-        mov  ax,[bp+12]            ; AX posle komandy
+        mov  ax,[bp+12]            
         call PrintHex16
         mov  dx,offset MsgEol
         call PrintStr
 
 IFNDEF NOWAIT
-        sti                        ; zhdat nazhatija klavishi
+        sti                        
         mov  ah,00h
         int  16h
         cli
@@ -92,7 +92,7 @@ ENDIF
         jmp  .Done
 
 .Stop:
-        and  word ptr [bp+18],0FEFFh   ; TF=0 - posle iret shagov bolshe ne budet
+        and  word ptr [bp+18],0FEFFh   
 .Done:
         pop  ds
         pop  bp
@@ -104,13 +104,13 @@ ENDIF
         pop  ax
         iret
 
-;-----------------------------------------------------------------------------
-; Otlazhivaemaja programma iz zadanija: add ax,1 / add ax,2
-;-----------------------------------------------------------------------------
+
+
+
 Thread:
         add  ax,1
         add  ax,2
-        ret                        ; -> Finish, dalee popf snimaet TF
+        ret                        
 
 PauseEnter PROC
 IFNDEF NOWAIT
@@ -173,7 +173,7 @@ MsgAx    DB "AX=$"
 MsgEol   DB 13,10,"$"
 MsgSum   DB 13,10,"--- summary ---",13,10,"Steps = $"
 MsgAxIs  DB "  AX=$"
-MsgCheck DB 13,10,"Check: add ax,1 -> AX=0001; add ax,2 -> AX=0003",13,10,"$"
+MsgCheck DB 13,10,"Check: add ax,1 -> AX=0001
 MsgDone  DB "DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 

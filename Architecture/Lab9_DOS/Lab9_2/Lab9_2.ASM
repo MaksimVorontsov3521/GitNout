@@ -1,10 +1,10 @@
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
-        push 40h                   ; segment BIOS Data Area
+        push 40h                   
         pop  es
         mov  dx,offset MsgHead
         call PrintStr
@@ -22,23 +22,23 @@ Start:
         call ShowPtrs
 
 IFDEF NOWAIT
-        mov  ax,1E41h              ; AH=1Eh (A), AL=41h ("A")
+        mov  ax,1E41h              
         call Inject
-        mov  ax,3062h              ; AH=30h (b), AL=62h ("b")
+        mov  ax,3062h              
         call Inject
-        mov  ax,1C0Dh              ; AH=1Ch (Enter), AL=0Dh (CR)
+        mov  ax,1C0Dh              
         call Inject
 ENDIF
 
 MainLoop:
-        push 40h                   ; vosstanovit ES (BDA)
+        push 40h                   
         pop  es
-        mov  bx,es:[41Ch]          ; hvost
-        cmp  bx,es:[41Ah]          ; sravnit s golovoj
+        mov  bx,es:[41Ch]          
+        cmp  bx,es:[41Ah]          
         je   Empty
 
         mov  [CurAddr],bx
-        mov  ax,es:[bx]            ; AL=ASCII, AH=skan-kod
+        mov  ax,es:[bx]            
         mov  [CurWord],ax
 
         mov  dx,offset MsgAddr
@@ -47,11 +47,11 @@ MainLoop:
         call PrintHex16
         mov  dx,offset MsgScan
         call PrintStr
-        mov  al,byte ptr [CurWord+1]        ; AH = skan-kod
+        mov  al,byte ptr [CurWord+1]        
         call PrintHexByte
         mov  dx,offset MsgAscii
         call PrintStr
-        mov  al,byte ptr [CurWord]          ; AL = ASCII
+        mov  al,byte ptr [CurWord]          
         call PrintHexByte
         mov  dx,offset MsgChar
         call PrintStr
@@ -65,11 +65,11 @@ MainLoop:
         int  21h
         jmp  .Ptrs
 .Dot:
-        mov  dl,2Eh                ; "."
+        mov  dl,2Eh                
         mov  ah,02h
         int  21h
 .Ptrs:
-        add  word ptr es:[41Ch],2      ; prochitali - sdvinuli hvost
+        add  word ptr es:[41Ch],2      
         mov  dx,offset MsgTailNow
         call PrintStr
         call ShowPtrs
@@ -81,11 +81,11 @@ Empty:
         mov  dx,offset MsgAfter
         call PrintStr
         call ShowPtrs
-        call PauseEnter            ; pauza pered vyhodom v DOS
+        call PauseEnter            
         mov  ax,4C00h
         int  21h
 
-Inject:                            ; AX -> bufer (pishem kak BIOS: v golovu)
+Inject:                            
         push bx
         mov  bx,es:[41Ah]
         mov  es:[bx],ax
@@ -93,8 +93,8 @@ Inject:                            ; AX -> bufer (pishem kak BIOS: v golovu)
         pop  bx
         ret
 
-ShowPtrs:                          ; "head=xxxx tail=xxxx"
-        push 40h                   ; vosstanovit ES (DOS mog isportit)
+ShowPtrs:                          
+        push 40h                   
         pop  es
         push ax
         push dx

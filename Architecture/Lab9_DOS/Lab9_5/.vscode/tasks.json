@@ -6,13 +6,16 @@
             "type": "shell",
             "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
             "args": [
-                "mount c \"D:\\Desktop\\NF\\GitNout\\Architecture\\C\"",
-                "mount d \"${workspaceFolder}\"",
-                "d:",
-                "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
-                "cd build",
-                "tasm /zi ..\\Lab9_5.ASM",
-                "tlink /v /t Lab9_5"
+                "-c", "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
+                "-c", "mount d ${workspaceFolder}",
+                "-c", "d:",
+                "-c", "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
+                "-c", "cd build",
+                "-c", "tasm /zi ..\\Lab9_5.ASM",
+                "-c", "tlink /v /t Lab9_5",
+                "-c", "Lab9_5",
+                "-c", "pause",
+                "-c", "exit"
             ],
             "problemMatcher": [],
             "group": {
@@ -25,14 +28,14 @@
             "type": "shell",
             "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
             "args": [
-                "mount c \"D:\\Desktop\\NF\\GitNout\\Architecture\\C\"",
-                "mount d \"${workspaceFolder}\"",
-                "d:",
-                "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
-                "cd build",
-                "tasm /zi ..\\Lab9_5.ASM",
-                "tlink /v /t Lab9_5",
-                "td Lab9_5"
+                "-c", "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
+                "-c", "mount d ${workspaceFolder}",
+                "-c", "d:",
+                "-c", "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
+                "-c", "cd build",
+                "-c", "tasm /zi ..\\Lab9_5.ASM",
+                "-c", "tlink /v /t Lab9_5",
+                "-c", "td Lab9_5"
             ],
             "problemMatcher": []
         },
