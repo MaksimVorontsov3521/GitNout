@@ -384,6 +384,7 @@ I_loop:
         ShowS MenuI
         lea  si, CmdBuf
         call ReadLine
+        ShowS CrLf
         mov  al, byte ptr [si+2]
         cmp  al, '2'
         jne  I_type
@@ -398,14 +399,17 @@ I_nof:  ShowS ErrF
         ShowS CrLf
         jmp  I_loop
 I_type:
+        ShowS AskTxt
         lea  si, TxtBuf
         call ReadLine
+        ShowS CrLf
         mov  word ptr OB, offset TxtBuf + 2
         mov  word ptr OL, cx
 I_txtok:
         ShowS AskPat
         lea  si, PatBuf
         call ReadLine
+        ShowS CrLf
         mov  word ptr PB, offset PatBuf + 2
         mov  word ptr PPL, cx
         cmp  cx, 0
@@ -416,6 +420,7 @@ I_txtok:
 I_cas:  ShowS AskCase
         lea  si, CasBuf
         call ReadLine
+        ShowS CrLf
         mov  word ptr CaseF, 0
         mov  al, byte ptr [si+2]
         cmp  al, 'y'
@@ -480,6 +485,7 @@ I_again:
         ShowS AskAgain
         lea  si, AgnBuf
         call ReadLine
+        ShowS CrLf
         mov  al, byte ptr [si+2]
         cmp  al, 'y'
         je   I_go
@@ -493,20 +499,13 @@ I_bye:  ShowS Bye
         int  21h
 
 ReadLine:
-        push ax bx cx dx si di
+        push ax bx dx si di               ; cx NE sohranjaetsja: dlina uhodit v CX
         mov  dx, si
         mov  ah, 0Ah
         int  21h
         xor  ch, ch
-        mov  cl, byte ptr [si+1]
-        cmp  cx, 0
-        je   Rd_f
-        mov  di, si
-        add  di, cx
-        cmp  byte ptr [di+1], 13
-        jne  Rd_f
-        dec  cx
-Rd_f:   pop  di si cx dx bx ax
+        mov  cl, byte ptr [si+1]          ; real length: 0Ah does not include CR
+        pop  di si dx bx ax
         ret
 
 HitCnt  DW 0
@@ -558,6 +557,7 @@ FName   DB 'd:\text.txt',0
 HeadI   DB 'KR7_2: poisk obrazca v tekste (interaktivnyj rezhim Find)$'
 MenuI   DB 'Istochnik teksta: 1 = vvesti s klaviatury, 2 = fajl d:\text.txt -> $'
 AskPat  DB 'Vvedite obrazec: $'
+AskTxt  DB 'Vvedite tekst: $'
 AskCase DB "Uchytyvat' registr? (y/n): $"
 AskAgain DB 'Esche raz? (y/n): $'
 FoundHdr DB 'Vhozhdenija (stroka:stolbec, ofset v baitah):$'
