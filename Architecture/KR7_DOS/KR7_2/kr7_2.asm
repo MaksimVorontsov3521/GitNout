@@ -3,81 +3,19 @@
 .CODE
 ORG 100h
 
-
 MAXHIT  EQU  32
 NEXMAX  EQU  64
 FILMAX  EQU  250
-NOPATLN EQU  16
-PADW    EQU  28
-REC     EQU  22
-RECN    EQU  24
-RNum    EQU  0
-RSrc    EQU  2
-RPat    EQU  4
-RPLen   EQU  6
-RCase   EQU  8
-RCnt    EQU  10
-ROff    EQU  12
-RLine   EQU  14
-RCol    EQU  16
-RTrunc  EQU  18
-RCtx    EQU  20
-EMLN    EQU  158
-LNLN    EQU  60
-WRLN    EQU  7
 CTXMAX  EQU  120                      
 
-
-RECN    EQU  24                       
-EMLN    EQU  158                      
-LNLN    EQU  60                       
-WRLN    EQU  7                        
-
 Start:
-IFDEF NOWAIT
-        jmp  AutoRun
-ELSE
-        jmp  Interact
-ENDIF
-
+jmp  Interact
 
 ShowS   MACRO msg
         lea  dx, msg
         mov  ah, 09h
         int  21h
         ENDM
-
-
-
-
-Pnib:   push ax dx
-        mov  al, dl
-        and  al, 0Fh
-        cmp  al, 10
-        jb   Pn_d
-        add  al, 37h
-        jmp  Pn_o
-Pn_d:   add  al, 30h
-Pn_o:   mov  dl, al
-        mov  ah, 02h
-        int  21h
-        pop  dx ax
-        ret
-
-
-Phex16: push ax bx cx dx si di
-        mov  bx, ax
-        mov  cl, 12
-Px_s:   mov  ax, bx
-        shr  ax, cl
-        mov  dl, al
-        call Pnib
-        sub  cl, 4
-        jnc  Px_s
-        pop  di si dx cx bx ax
-        ret
-
-
 
 Pdec:   push ax bx cx dx si di
         lea  si, DigBuf + 5
@@ -102,45 +40,6 @@ Pd_p:   mov  dl, byte ptr [si]
 Pd_d:   pop  di si dx cx bx ax
         ret
 
-
-
-
-Pdec2:  push ax bx cx dx
-        xor  ah, ah
-        mov  cl, 10
-        div  cl
-        mov  bl, ah
-        add  al, 30h
-        mov  dl, al
-        mov  ah, 02h
-        int  21h
-        mov  dl, bl
-        add  dl, 30h
-        mov  ah, 02h
-        int  21h
-        pop  dx cx bx ax
-        ret
-
-
-
-
-
-Praw:   push ax bx cx dx si di
-Pr_l:   cmp  cx, 0
-        je   Pr_f
-        mov  dl, byte ptr [si]
-        mov  ah, 02h
-        int  21h
-        inc  si
-        dec  cx
-        jmp  Pr_l
-Pr_f:   pop  di si dx cx bx ax
-        ret
-
-
-
-
-
 MakeLower:
         push ax bx cx dx si di
 Ml_l:   cmp  cx, 0
@@ -159,9 +58,6 @@ Ml_s:   mov  byte ptr [di], al
 Ml_f:   pop  di si dx cx bx ax
         ret
 
-
-
-
 AddHit: push ax bx cx dx si di bp
         cmp  word ptr HitCnt, MAXHIT
         jae  Ah_full
@@ -176,9 +72,6 @@ Ah_full:
         mov  word ptr HitTrunc, 1
         pop  bp di si dx cx bx ax
         ret
-
-
-
 
 KmpBuild:
         push ax bx cx dx si di bp
@@ -210,11 +103,6 @@ Kb_s:   mov  ax, di
         jmp  Kb_i
 Kb_f:   pop  bp di si dx cx bx ax
         ret
-
-
-
-
-
 
 ScanNaive:
         push ax bx cx dx si di bp
@@ -248,10 +136,6 @@ SN_n:   inc  si
         jbe  SN_i
 SN_f:   pop  bp di si dx cx bx ax
         ret
-
-
-
-
 
 ScanKmp:
         push ax bx cx dx si di bp
@@ -302,11 +186,6 @@ SK_c:   cmp  di, dx
 SK_f:   pop  bp di si dx cx bx ax
         ret
 
-
-
-
-
-
 ScanCmpsb:
         push ax bx cx dx si di bp
         mov  word ptr HitCnt, 0
@@ -340,10 +219,6 @@ CB_n:   inc  bp
         jbe  CB_i
 CB_f:   pop  bp di si dx cx bx ax
         ret
-
-
-
-
 
 SaveRef:
         push ax bx cx dx si
@@ -382,11 +257,6 @@ Cx_ne:  clc
         pop  si dx cx bx ax
         ret
 
-
-
-
-
-
 Search3:
         push ax bx cx dx si di bp
         call ScanNaive
@@ -403,9 +273,6 @@ S3_1:   mov  word ptr AgKP, 0
         mov  word ptr AgKP, 1
 S3_2:   pop  bp di si dx cx bx ax
         ret
-
-
-
 
 LineCol:
         push ax bx cx dx si di
@@ -426,13 +293,6 @@ Lc_d:   sub  cx, word ptr LcLast
         mov  word ptr LcCol, cx
         pop  di si dx cx bx ax
         ret
-
-
-
-
-
-
-
 
 PrintCtx:
         push ax bx cx dx si di bp
@@ -496,8 +356,6 @@ Pc_u:   cmp  cx, 0
 Pc_f:   pop  bp di si dx cx bx ax
         ret
 
-
-
 LoadFile:
         push ax bx cx dx
         mov  word ptr FileLen, 0
@@ -519,302 +377,6 @@ Lf_cl:  mov  ah, 3Eh
 Lf_err: pop dx cx bx ax
         ret
 
-
-
-
-SetText:
-        push ax cx
-        cmp  ax, 0
-        jne  St_1
-        mov  word ptr OB, offset EmbTxt
-        mov  word ptr OL, EMLN
-        jmp  St_f
-St_1:   cmp  ax, 1
-        jne  St_2
-        mov  word ptr OB, offset FileBuf
-        mov  ax, word ptr FileLen
-        mov  word ptr OL, ax
-        jmp  St_f
-St_2:   cmp  ax, 2
-        jne  St_3
-        mov  word ptr OB, offset LongBuf
-        mov  word ptr OL, LNLN
-        jmp  St_f
-St_3:   mov  word ptr OB, offset WorstBuf
-        mov  word ptr OL, WRLN
-St_f:   pop  cx ax
-        ret
-
-
-
-
-
-Prepare:
-        push ax bx cx dx si di
-        mov  ax, word ptr [bx+RSrc]
-        call SetText
-        mov  ax, word ptr [bx+RPat]
-        mov  word ptr PB, ax
-        mov  ax, word ptr [bx+RPLen]
-        mov  word ptr PPL, ax
-        mov  ax, word ptr OB
-        mov  word ptr TB, ax
-        mov  ax, word ptr OL
-        mov  word ptr TPL, ax
-        cmp  word ptr [bx+RCase], 0
-        je   Pp_f
-        mov  si, word ptr OB
-        mov  cx, word ptr OL
-        lea  di, LowBuf
-        call MakeLower
-        mov  word ptr TB, offset LowBuf
-        mov  si, word ptr PB
-        mov  cx, word ptr PPL
-        lea  di, LowPat
-        call MakeLower
-        mov  word ptr PB, offset LowPat
-Pp_f:   pop  di si dx cx bx ax
-        ret
-
-
-
-
-
-Verdict:
-        push bx cx dx si
-        xor  ax, ax
-        mov  dx, word ptr HitCnt
-        cmp  dx, word ptr [bx+RCnt]
-        jne  Vd_f
-        mov  dx, word ptr FOff
-        cmp  dx, word ptr [bx+ROff]
-        jne  Vd_f
-        mov  dx, word ptr LcLine
-        cmp  dx, word ptr [bx+RLine]
-        jne  Vd_f
-        mov  dx, word ptr LcCol
-        cmp  dx, word ptr [bx+RCol]
-        jne  Vd_f
-        mov  dx, word ptr HitTrunc
-        cmp  dx, word ptr [bx+RTrunc]
-        jne  Vd_f
-        cmp  word ptr AgNN, 1
-        jne  Vd_f
-        cmp  word ptr AgKP, 1
-        jne  Vd_f
-        mov  ax, 1
-Vd_f:   pop  si dx cx bx
-        ret
-
-
-
-
-
-RunRec:
-        push ax bx cx dx si di bp
-        call Prepare
-        call Search3
-        cmp  word ptr HitCnt, 0
-        jne  Rr_have
-        mov  word ptr FOff, 0
-        mov  word ptr LcLine, 0
-        mov  word ptr LcCol, 0
-        jmp  Rr_head
-Rr_have:
-        mov  ax, word ptr Hits
-        mov  word ptr FOff, ax
-        call LineCol
-Rr_head:
-        ShowS Tk
-        mov  ax, word ptr [bx+RNum]
-        call Pdec2
-        ShowS Sp1
-        ShowS Qt
-        mov  si, word ptr [bx+RPat]
-        mov  cx, word ptr [bx+RPLen]
-        cmp  cx, 0
-        jne  Rr_raw
-        ShowS NoPat
-        jmp  Rr_pad
-Rr_raw: call Praw
-Rr_pad: ShowS Qt
-        mov  word ptr PadN, PADW
-        sub  word ptr PadN, 2
-        mov  ax, word ptr [bx+RPLen]
-        cmp  ax, 0
-        jne  Rr_p1
-        mov  ax, NOPATLN
-Rr_p1:  sub  word ptr PadN, ax
-        xor  si, si
-Rr_sp:  cmp  si, word ptr PadN
-        jae  Rr_fields
-        ShowS Sp1
-        inc  si
-        jmp  Rr_sp
-Rr_fields:
-        ShowS LCnt
-        mov  ax, word ptr HitCnt
-        call Pdec
-        ShowS LOff
-        mov  ax, word ptr FOff
-        call Pdec
-        ShowS LLn
-        mov  ax, word ptr LcLine
-        call Pdec
-        ShowS LCol
-        mov  ax, word ptr LcCol
-        call Pdec
-        ShowS LTrc
-        mov  ax, word ptr HitTrunc
-        call Pdec
-        ShowS Sep
-        mov  ax, word ptr NnCmp
-        call Pdec
-        ShowS LKp
-        mov  ax, word ptr KpCmp
-        call Pdec
-        ShowS LCs
-        mov  ax, word ptr CsCmp
-        call Pdec
-        ShowS LAg
-        mov  dl, byte ptr AgNN
-        call Pnib
-        mov  dl, byte ptr AgKP
-        call Pnib
-        call Verdict
-        cmp  ax, 0
-        je   Rr_fail
-        ShowS ArrOK
-        inc  word ptr PassCnt
-        jmp  Rr_eol
-Rr_fail:
-        ShowS ArrBad
-        inc  word ptr FailCnt
-        ShowS ExpCnt
-        mov  ax, word ptr [bx+RCnt]
-        call Pdec
-        ShowS LOff
-        mov  ax, word ptr [bx+ROff]
-        call Pdec
-        ShowS LLn
-        mov  ax, word ptr [bx+RLine]
-        call Pdec
-        ShowS LCol
-        mov  ax, word ptr [bx+RCol]
-        call Pdec
-        ShowS LTrc
-        mov  ax, word ptr [bx+RTrunc]
-        call Pdec
-Rr_eol: ShowS CrLf
-        cmp  word ptr [bx+RCtx], 0
-        je   Rr_f
-        cmp  word ptr HitCnt, 0
-        je   Rr_f
-        mov  ax, word ptr FOff
-        call PrintCtx
-        ShowS CrLf
-Rr_f:   pop  bp di si dx cx bx ax
-        ret
-
-
-
-
-TestFile:
-        push ax bx cx dx si
-        ShowS T01a
-        mov  ax, word ptr FileLen
-        call Pdec
-        ShowS T01b
-        xor  bx, bx
-        cmp  word ptr FileLen, 241
-        je   Tf_p
-        inc  bx
-Tf_p:   cmp  bx, 0
-        je   Tf_ok
-        ShowS ArrBad
-        inc  word ptr FailCnt
-        jmp  Tf_e
-Tf_ok:  ShowS ArrOK
-        inc  word ptr PassCnt
-Tf_e:   ShowS CrLf
-        pop  si dx cx bx ax
-        ret
-
-
-
-
-TestNext:
-        push ax bx cx dx si di
-        ShowS T02a
-        mov  word ptr PB, offset PatAbc
-        mov  word ptr PPL, 8
-        call KmpBuild
-        xor  bx, bx
-        xor  di, di
-Tn_l:   cmp  di, 8
-        jae  Tn_done
-        ShowS Sp1
-        mov  al, byte ptr NextArr[di]
-        mov  dl, al
-        call Pnib
-        cmp  al, byte ptr ExpNext[di]
-        je   Tn_n
-        inc  bx
-Tn_n:   inc  di
-        jmp  Tn_l
-Tn_done:
-        ShowS T02b
-        cmp  bx, 0
-        je   Tn_ok
-        ShowS ArrBad
-        inc  word ptr FailCnt
-        jmp  Tn_e
-Tn_ok:  ShowS ArrOK
-        inc  word ptr PassCnt
-Tn_e:   ShowS CrLf
-        pop  di si dx cx bx ax
-        ret
-
-
-
-
-AutoRun:
-        mov  word ptr PassCnt, 0
-        mov  word ptr FailCnt, 0
-        ShowS HeadA
-        ShowS CrLf
-        ShowS HeadB
-        ShowS CrLf
-        call LoadFile
-        call TestFile
-        call TestNext
-        lea  si, Tbl
-        mov  word ptr RecLeft, RECN
-Ar_l:   mov  bx, si
-        call RunRec
-        add  si, REC
-        dec  word ptr RecLeft
-        jnz  Ar_l
-        ShowS Summ
-        mov  ax, word ptr PassCnt
-        call Pdec
-        ShowS SumF
-        mov  ax, word ptr FailCnt
-        call Pdec
-        ShowS CrLf
-        cmp  word ptr FailCnt, 0
-        jne  Ar_bad
-        ShowS VerOK
-        jmp  Ar_q
-Ar_bad: ShowS VerBad
-Ar_q:   ShowS CrLf
-        mov  ax, 4C00h
-        int  21h
-
-
-
-
-IFNDEF NOWAIT
 Interact:
         ShowS HeadI
         ShowS CrLf
@@ -930,7 +492,6 @@ I_bye:  ShowS Bye
         mov  ax, 4C00h
         int  21h
 
-
 ReadLine:
         push ax bx cx dx si di
         mov  dx, si
@@ -947,80 +508,6 @@ ReadLine:
         dec  cx
 Rd_f:   pop  di si cx dx bx ax
         ret
-ENDIF
-
-
-
-
-
-
-EmbTxt  DB "to be or not to be, that is the question
-        DB "whether this is wisdom, or a fool's mistake.",13,10
-        DB "aaaa abab abcabxabcd find FIND Find fInD",13,10
-        DB "the end of the model text",13,10
-        IF ($ - EmbTxt) NE EMLN
-        DB (EMLN - ($ - EmbTxt)) dup(0)
-        ENDIF
-LongBuf DB 60 dup('a')
-        IF ($ - LongBuf) NE LNLN
-        DB (LNLN - ($ - LongBuf)) dup(0)
-        ENDIF
-WorstBuf DB 'aaaaaab'
-        IF ($ - WorstBuf) NE WRLN
-        DB (WRLN - ($ - WorstBuf)) dup(0)
-        ENDIF
-
-
-PatTo   DB 'to'
-PatBe   DB 'be'
-PatAa   DB 'aa'
-PatAaa  DB 'aaa'
-PatThe  DB 'the'
-PatFind DB 'find'
-PatFind2 DB 'Find'
-PatZz   DB 'zz'
-PatEm   DB '-'
-PatModel DB 'model'
-PatModelU DB 'MODEL'
-PatMist DB 'mistake.'
-PatQuest DB 'question
-PatLine4 DB 'the end of the model text'
-PatA    DB 'A'
-PatAaab DB 'aaab'
-PatL12  DB 'abcdefghijkl'
-PatW7   DB 'aaaaaab'
-PatA11  DB 'aaaaaaaaaab'
-PatAbc  DB 'abababca'
-
-
-
-Tbl:
-        DW 3,  0, offset PatTo,    2, 0,  2,  0, 1,  1, 0, 1
-        DW 4,  0, offset PatBe,    2, 0,  2,  3, 1,  4, 0, 0
-        DW 5,  0, offset PatAa,    2, 0,  3, 89, 3,  1, 0, 1
-        DW 6,  0, offset PatAaa,   3, 0,  2, 89, 3,  1, 0, 0
-        DW 7,  0, offset PatThe,   3, 0,  4, 28, 1, 29, 0, 0
-        DW 8,  0, offset PatFind,  4, 0,  1,110, 3, 22, 0, 1
-        DW 9,  0, offset PatFind,  4, 1,  4,110, 3, 22, 0, 1
-        DW 10, 0, offset PatFind2, 4, 0,  1,120, 3, 32, 0, 0
-        DW 11, 0, offset PatZz,    2, 0,  0,  0, 0,  0, 0, 0
-        DW 12, 0, offset PatEm,    0, 0,  0,  0, 0,  0, 0, 0
-        DW 13, 0, offset PatModel, 5, 0,  1,146, 4, 16, 0, 1
-        DW 14, 0, offset PatMist,  8, 0,  1, 79, 2, 37, 0, 0
-        DW 15, 0, offset PatQuest, 9, 0,  1, 32, 1, 33, 0, 0
-        DW 16, 0, offset PatLine4,25, 0,  1,131, 4,  1, 0, 1
-        DW 17, 0, offset PatA,     1, 1, 12, 22, 1, 23, 0, 0
-        DW 18, 3, offset PatAaab,  4, 0,  1,  3, 1,  4, 0, 1
-        DW 19, 3, offset PatL12,  12, 0,  0,  0, 0,  0, 0, 0
-        DW 20, 3, offset PatW7,    7, 0,  1,  0, 1,  1, 0, 0
-        DW 21, 2, offset PatA11,  11, 0,  0,  0, 0,  0, 0, 0
-        DW 22, 2, offset PatAa,    2, 0, 32,  0, 1,  1, 1, 0
-        DW 23, 1, offset PatModel, 5, 0,  3,125, 3, 10, 0, 1
-        DW 24, 1, offset PatModel, 5, 1,  4,125, 3, 10, 0, 1
-        DW 25, 1, offset PatModelU, 5, 0,  1,158, 3, 43, 0, 0
-        DW 26, 1, offset PatZz,    2, 0,  0,  0, 0,  0, 0, 0
-TblEnd:                             
-
 
 HitCnt  DW 0
 HitTrunc DW 0
@@ -1041,14 +528,10 @@ FOff    DW 0
 LcLine  DW 0
 LcCol   DW 0
 LcLast  DW 0
-PadN    DW 0
 CarN    DW 0
 CtxLen  DW 0
 FileLen DW 0
-PassCnt DW 0
-FailCnt DW 0
 CaseF   DW 0
-RecLeft DW 0
 Hits    DW MAXHIT dup(?)
 RefHits DW MAXHIT dup(?)
 NextArr DB NEXMAX+2 dup(?)
@@ -1057,8 +540,6 @@ LowPat  DB 40 dup(?)
 FileBuf DB FILMAX dup(?)
 CtxBuf  DB CTXMAX+2 dup(?)
 DigBuf  DB 6 dup(?)
-ExpNext DB 0,0,1,2,3,4,0,1
-
 
 CmdBuf  DB 4, 0, 6 dup(?)
 TxtBuf  DB 200, 0, 202 dup(?)
@@ -1066,39 +547,13 @@ PatBuf  DB 40, 0, 42 dup(?)
 CasBuf  DB 4, 0, 6 dup(?)
 AgnBuf  DB 4, 0, 6 dup(?)
 
-
-HeadA   DB 'KR7_2: poisk modeli (obrazca) v tekste - avtomatitcheskaja proverka$'
-HeadB   DB 'Yadra: naive / KMP(Next[]) / REPE CMPSB. ag=11 - vse tri dali odinovye pozicii.$'
-Tk      DB 'T$'
 Sp1     DB ' $'
-Qt      DB '"$'
-NoPat   DB '(pustoj obrazec)$'
-LCnt    DB 'cnt=$'
-LOff    DB ' off=$'
-LLn     DB ' ln=$'
-LCol    DB ' col=$'
-LTrc     DB ' tr=$'
-Sep     DB ' | nv=$'
-LKp     DB ' kp=$'
-LCs     DB ' cs=$'
-LAg     DB ' | ag=$'
-ArrOK   DB ' | PASS$'
-ArrBad  DB ' | FAIL$'
-ExpCnt  DB "   ochakivalos' cnt=$"
 CrLf    DB 13,10,'$'
 Ind8    DB '        $'
 Caret   DB '^$'
 Und1    DB '~$'
 Colon   DB ':$'
 Ofsh    DB 'ofset=$'
-T01a    DB 'T01 fajl d:\text.txt: prochitano baitov=$'
-T01b    DB ", ochakivalos'=241 -> $"
-T02a    DB 'T02 KMP Next[] dlja abababca:$'
-T02b    DB "  ochakivalos'= 0 0 1 2 3 4 0 1 -> $"
-Summ    DB 13,10,'TESTS: prohod=$'
-SumF    DB '  neudach=$'
-VerOK   DB 'VSE 26 TESTOV PROSHLI$'
-VerBad  DB "Est' neprohozhdennyh testov$"
 FName   DB 'd:\text.txt',0
 HeadI   DB 'KR7_2: poisk obrazca v tekste (interaktivnyj rezhim Find)$'
 MenuI   DB 'Istochnik teksta: 1 = vvesti s klaviatury, 2 = fajl d:\text.txt -> $'

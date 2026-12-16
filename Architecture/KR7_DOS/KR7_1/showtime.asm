@@ -1,11 +1,10 @@
-; showtime.asm — вывод текущего времени DOS (ЧЧ:ММ:СС)
 .model tiny
 .code
 org 100h
 start:
-    mov  ah, 2Ch          ; функция DOS: получить время
+    mov  ah, 2Ch          
     int  21h
-    ; CH = часы, CL = минуты, DH = секунды
+    
 
     mov  al, ch
     call print_dec
@@ -25,9 +24,9 @@ start:
     mov  ax, 4C00h
     int  21h
 
-; Печать AL в десятичном виде (00..59)
+
 print_dec:
-    aam                   ; AL/10 -> AH=десятки, AL=единицы
+    aam                   
     add  ax, 3030h
     push ax
     mov  dl, ah

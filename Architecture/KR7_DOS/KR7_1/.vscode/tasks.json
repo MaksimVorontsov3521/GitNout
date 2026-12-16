@@ -15,19 +15,24 @@
                 "-c",
                 "set PATH=%PATH%;c:\\TCC\\TC;c:\\NTA",
                 "-c",
+                "tasm showtime.asm",
+                "-c",
+                "tlink /t showtime",
+                "-c",
+                "showtime",
+                "-c",
                 "tasm /zi kr7.asm",
                 "-c",
                 "tlink /v /t kr7",
                 "-c",
                 "kr7"
-
             ],
             "problemMatcher": [],
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Интерактивно: без /dNOWAIT программа устанавливается резидентно (INT 21h/31h)."
+            "detail": "Интерактивно: проверка времени (showtime), затем резидентная установка kr7 (INT 21h/31h)."
         },
         {
             "label": "Selftest: capture output (DOSBox -> build\\run.txt)",
@@ -65,6 +70,12 @@
                 "-c",
                 "set PATH=%PATH%;c:\\TCC\\TC;c:\\NTA",
                 "-c",
+                "tasm showtime.asm",
+                "-c",
+                "tlink /t showtime",
+                "-c",
+                "showtime",
+                "-c",
                 "tasm /zi kr7.asm",
                 "-c",
                 "tlink /v /t kr7",
@@ -72,7 +83,7 @@
                 "td kr7"
             ],
             "problemMatcher": [],
-            "detail": "Отладка в Turbo Debugger."
+            "detail": "Проверка времени и отладка kr7 в Turbo Debugger."
         }
     ]
 }
