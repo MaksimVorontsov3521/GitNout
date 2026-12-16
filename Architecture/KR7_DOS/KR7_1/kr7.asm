@@ -1,22 +1,8 @@
-;=============================================================================
-; KR7 (kontrolnaya rabota 7). Podmena klavish i zamedlenie chasov.
-;
-; 1) Perehvat INT 09h: skan-kod A (1Eh) zamenjaetsja na B (30h) VNUTRI odnogo
-;    vyzova preryvanija: slovo (scan<<8|ascii) vstavljaetsja v kolco BIOS samo,
-;    poetomu INT 16h vidit nastojashhij skan-kod 30h. Otpuskanie 9Eh i 0B0h
-;    pogloshhajutsja.
-; 2) Perehvat INT 08h: 99 tikov iz 100 gasjatsja (s EOI), kazhdyj 100-j
-;    peredaetsja staromu obrabotchiku -> sistemnye chasy idut v 100 raz
-;    medlennee. PIT ne pereprogrammiruetsja.
-;
-; Rezhimy: /dNOWAIT - avtoproverka (vektory vosstanavlivajutsja, vyhod 4Ch),
-;          bez nego  - rezidentnaja programma (INT 21h/31h).
-; SBORKA: tasm /zi /dNOWAIT kr7.asm ; tlink /v /t kr7
-;=============================================================================
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
 Start:
 IFDEF NOWAIT
@@ -25,32 +11,26 @@ ELSE
         jmp  Interact
 ENDIF
 
-;-----------------------------------------------------------------------------
-; SubCore: jadro podmeny. Vhod: AL = skan-kod, DS = 0040h.
-; Vyhod: CF=1 - sobytie obrabotano (slovo vstavleno ili pogloshheno),
-;        CF=0 - chuzhaja klavisha, peredat BIOS.
-; DOS ne vyzyvaet, ne pechataet - bezopasno iz preryvanija.
-;-----------------------------------------------------------------------------
 SubCore:
-        cmp  al,1Eh                ; nazhata A
+        cmp  al,1Eh                
         jne  .scNotA
-        mov  al,30h                ; -> B
+        mov  al,30h                
         jmp  .scMakeB
 .scNotA:
-        cmp  al,9Eh                ; otpuskanie A
+        cmp  al,9Eh                
         jne  .scNotRelA
         stc
         ret
 .scNotRelA:
-        cmp  al,30h                ; nazhata B (v tom chisle nasha)
+        cmp  al,30h                
         jne  .scNotB
 .scMakeB:
-        call BuildWord             ; AX = 30xx po flagam
-        call RingPut               ; vstavit v kolco BIOS
+        call BuildWord             
+        call RingPut               
         stc
         ret
 .scNotB:
-        cmp  al,0B0h               ; otpuskanie B
+        cmp  al,0B0h               
         jne  .scForeign
         stc
         ret
@@ -58,41 +38,37 @@ SubCore:
         clc
         ret
 
-;-----------------------------------------------------------------------------
-; BuildWord: AX = (30h<<8) | ASCII dlya B po flagam 0040:0017h
-;-----------------------------------------------------------------------------
+
+
 BuildWord:
         push bx
         mov  bl,ds:[17h]
-        mov  al,62h                ; b
-        test bl,08h                ; Alt
+        mov  al,62h                
+        test bl,08h                
         jz   .bwNotAlt
         mov  al,00h
         jmp  .bwDone
 .bwNotAlt:
-        test bl,04h                ; Ctrl
+        test bl,04h                
         jz   .bwNotCtrl
         mov  al,02h
         jmp  .bwDone
 .bwNotCtrl:
         mov  ah,bl
-        and  ah,41h                ; Shift (01h) XOR Caps (40h)
+        and  ah,41h                
         cmp  ah,40h
         je   .bwUpper
         cmp  ah,01h
         je   .bwUpper
         jmp  .bwDone
 .bwUpper:
-        mov  al,42h                ; B
+        mov  al,42h                
 .bwDone:
         mov  ah,30h
         pop  bx
         ret
 
-;-----------------------------------------------------------------------------
-; RingPut: vstavit AX v kolco BIOS (head 001Ah, tail 001Ch). DS = 0040h.
-; Polnyj bufer - slovo otbrasyvaetsja, ukazateli ne menjajutsja.
-;-----------------------------------------------------------------------------
+
 RingPut:
         push bx
         push si
@@ -112,10 +88,7 @@ RingPut:
         pop  bx
         ret
 
-;-----------------------------------------------------------------------------
-; New09: obrabotchik IRQ1. Chitaem skan-kod, podmenjaem; svoe - EOI + iret,
-; chuzhoe - hvostovoj perehod v BIOS (EOI delaet BIOS).
-;-----------------------------------------------------------------------------
+
 New09:
         push ax
         push ds
@@ -129,14 +102,11 @@ New09:
         jmp  dword ptr cs:[Old09]
 .n9Handled:
         mov  al,20h
-        out  20h,al                ; EOI: BIOS my ne vyzyvaem
+        out  20h,al                
         pop  ax
         iret
 
-;-----------------------------------------------------------------------------
-; New08: obrabotchik IRQ0. Prorezhivanie: 1 tik iz 100 - staromu obrabotchiku,
-; ostalnye 99 - gasim s objazatelnym EOI.
-;-----------------------------------------------------------------------------
+
 New08:
         inc  word ptr cs:[TotalTicks]
         inc  word ptr cs:[EntryCnt]
@@ -144,26 +114,26 @@ New08:
         jb   .n8Suppress
         mov  word ptr cs:[EntryCnt],0
         inc  word ptr cs:[PassCnt]
-        jmp  dword ptr cs:[Old08]  ; hvost: EOI i schetchik delaet BIOS
+        jmp  dword ptr cs:[Old08]  
 .n8Suppress:
         push ax
         mov  al,20h
-        out  20h,al                ; EOI objazatelen, inache IRQ0 vstanet
+        out  20h,al                
         pop  ax
         iret
 
-;-----------------------------------------------------------------------------
-; Rezidentnye dannye obrabotchikov (dolzhny byt do ResidentEnd)
-;-----------------------------------------------------------------------------
+
+
+
 Old08      DD 0
 Old09      DD 0
 EntryCnt   DW 0
 TotalTicks DW 0
 PassCnt    DW 0
 
-;-----------------------------------------------------------------------------
-; Install / Restore: obmen vektorami 08h i 09h (CLI vokrug obmena)
-;-----------------------------------------------------------------------------
+
+
+
 Install:
         cli
         mov  ax,3508h
@@ -204,18 +174,16 @@ Restore:
 
 ResidentEnd:
 
-;=============================================================================
-; Nerezidentnaja chast
-;=============================================================================
+
+
 IFDEF NOWAIT
 
-;-----------------------------------------------------------------------------
-; AutoRun: polnyj avtoprognon. Vektory vosstanavlivajutsja, vyhod 4Ch.
-;-----------------------------------------------------------------------------
+
+
 AutoRun:
         mov  dx,offset M_Head
         call PrintStr
-        mov  ax,3508h              ; zapomnit ishodnye vektory dlya T12
+        mov  ax,3508h              
         int  21h
         mov  word ptr [Iv08],bx
         mov  word ptr [Iv08+2],es
@@ -244,9 +212,8 @@ AutoRun:
         mov  ax,4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; CheckVectors: vektory 08h/09h ukazyvajut na nashi obrabotchiki
-;-----------------------------------------------------------------------------
+
+
 CheckVectors:
         mov  dx,offset M_T00
         call PrintStr
@@ -293,9 +260,8 @@ VecOk:
         stc
         ret
 
-;-----------------------------------------------------------------------------
-; RingSnap / RingReset: sohranit i vosstanovit oblast BDA 0017h..003Dh
-;-----------------------------------------------------------------------------
+
+
 RingSnap:
         push ax
         push cx
@@ -344,9 +310,9 @@ RingReset:
         pop  ax
         ret
 
-;-----------------------------------------------------------------------------
-; RunTest: odin test jadra po parametram T*; pechataet Tnn PASS/FAIL i fakt
-;-----------------------------------------------------------------------------
+
+
+
 RunTest:
         push ax
         push bx
@@ -466,9 +432,9 @@ RunTest:
         pop  ax
         ret
 
-;-----------------------------------------------------------------------------
-; TestRing: T01..T10 po tablitse TestTab
-;-----------------------------------------------------------------------------
+
+
+
 TestRing:
         call RingSnap
         mov  si,offset TestTab
@@ -501,9 +467,9 @@ TestRing:
         loop .trLoop
         ret
 
-;-----------------------------------------------------------------------------
-; TestKey16: posle podmeny INT 16h dolzhen vernut AH=30h (skan-kod B)
-;-----------------------------------------------------------------------------
+
+
+
 TestKey16:
         call RingReset
         push 40h
@@ -539,9 +505,9 @@ TestKey16:
         call PrintStr
         ret
 
-;-----------------------------------------------------------------------------
-; TestRepeat: dve podmeny podrjad - v bufore dva slova 3062h (avtopovtor)
-;-----------------------------------------------------------------------------
+
+
+
 TestRepeat:
         call RingReset
         push 40h
@@ -591,10 +557,9 @@ TestRepeat:
         call PrintStr
         ret
 
-;-----------------------------------------------------------------------------
-; TestTimer (T11): prorezhivanie. Zhdem 200 tikov: v staryj obrabotchik
-; dolzhny projti rovno 2 (1/100). Pechataem takzhe 046Ch i DOS-chasy.
-;-----------------------------------------------------------------------------
+
+
+
 TestTimer:
         mov  dx,offset M_T11
         call PrintStr
@@ -602,7 +567,7 @@ TestTimer:
         pop  es
         mov  ax,es:[46Ch]
         mov  [Tick0],ax
-        mov  ah,2Ch                ; DOS-chasy: sekundy
+        mov  ah,2Ch                
         int  21h
         mov  [Sec0],dh
         mov  cx,0FFFFh
@@ -662,9 +627,8 @@ TestTimer:
         call PrintStr
         ret
 
-;-----------------------------------------------------------------------------
-; TestIVT (T12): posle Restore vektory 08h/09h ravny ishodnym
-;-----------------------------------------------------------------------------
+
+
 TestIVT:
         mov  dx,offset M_T12
         call PrintStr
@@ -697,9 +661,9 @@ TestIVT:
 
 ELSE
 
-;-----------------------------------------------------------------------------
-; Interact: rezidentnaja versija (chelovek, cherez VS Code)
-;-----------------------------------------------------------------------------
+
+
+
 Interact:
         mov  dx,offset M_HeadI
         call PrintStr
@@ -712,15 +676,15 @@ Interact:
         call PrintStr
         mov  dx,offset ResidentEnd
         add  dx,15
-        shr  dx,4                  ; DX = paragraphy rezidenta
+        shr  dx,4                  
         mov  ax,3100h
         int  21h
 
 ENDIF
 
-;-----------------------------------------------------------------------------
-; Pomoshchnye procedury
-;-----------------------------------------------------------------------------
+
+
+
 PrintStr:
         push ax
         mov  ah,09h
@@ -755,9 +719,9 @@ PrintHex16:
         ret
 
 
-;-----------------------------------------------------------------------------
-; Dannye avtoproverki (nerezidentnye)
-;-----------------------------------------------------------------------------
+
+
+
 IFDEF NOWAIT
 RecPass:
         inc  word ptr [TotalPass]
@@ -791,9 +755,9 @@ TestOK     DB 1
 TotalPass  DW 0
 TotalFail  DW 0
 
-; tablica testov: 14 bajt na zapis
-;   +0 name, +2 scan, +3 flags, +4 expword, +6 expcf, +7 tailmode,
-;   +8 settail, +10 setfull
+
+
+
 TestTab:
         DW  offset N01
         DB  1Eh, 00h
@@ -877,9 +841,9 @@ TestTab:
         DB  0
 ENDIF
 
-;-----------------------------------------------------------------------------
-; Soobshhenija (ASCII, odin $ na stroku)
-;-----------------------------------------------------------------------------
+
+
+
 IFDEF NOWAIT
 M_Head   DB "KR7: A->B substitution + clock slowed 100x",13,10,"$"
 M_T00    DB "T00 hook: int09 -> New09:$"

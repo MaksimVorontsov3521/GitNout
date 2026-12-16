@@ -1,41 +1,9 @@
-;=============================================================================
-; KR7_2 (kontrolnaja rabota 7, zadanie 2). Poisk modeli (obrazca) v tekste.
-;
-; Citata zarjada: «Razrabotajt' programmu poiska modeli v tekste (sm. ljuboj
-; tekstovyj redaktor)». Traktovka: «model'» = obrazec-stroka (pattern), poisk
-; kak «Find» v redaktore: najti VSE vhozhdenija (v tom chisle perekryvajushhiesja),
-; soobshit' ih koordinaty stroka:stolbec, vydelit' ih v kontekste, umet rezhim
-; s uchyom registra i bez nego.
-;
-; Otdel'no proveryaetsja arhitektura: jadro poiska realizovano TREMY sposobami,
-; a vyvod vsegda odin i tot ze - eto i est' glavnaja avtoproverka (ag=11):
-;   1) ScanNaive  - sdvig okna na 1, sravnenie posimvol'no do raschozhdenija;
-;   2) ScanKmp    - prefiks-funkcija Next[], linejnyj prohod, otkat bez sravnenija;
-;   3) ScanCmpsb  - tot zhe sdvig okna, no sravnenie apparatnoj strokovoj
-;                   komandoj REPE CMPSB (DS:SI protiv ES:DI).
-; Schetchiki sravnenij (nv/kp/cs) pokazyvajut cenu algoritma na hrudshem tekste:
-; T=60 x 'a', P='aaaaaaaaaab' -> naive 550, KMP 110; P='aa' -> 118 protiv 60.
-;
-; Istochniki teksta - kak v redaktore:
-;   - vstroennyj fragment EmbTxt (158 baitov, CRLF);
-;   - fajl d:\text.txt cherez INT 21h/3Dh,3Fh,3Eh (241 bait);
-;   - dva special'nyh bufera dlya hrudshego sluchaja (60 x 'a' i 'aaaaaab');
-;   - v interaktivnom rezhime - vvedennyj s klaviatury (INT 21h/0Ah).
-;
-; Rezhimy: /dNOWAIT  - avtomatrica T01..T26 i vyhod INT 21h/4Ch;
-;          bez nego  - dialog «Find» (cykl s voprosom «Esche raz?»).
-; SBORKA: tasm /zi /dNOWAIT kr7_2.asm ; tlink /v /t kr7_2
-;=============================================================================
-        .286
-        .MODEL TINY
-        .CODE
-        ORG 100h
+.286
+.MODEL TINY
+.CODE
+ORG 100h
 
-;-----------------------------------------------------------------------------
-; Konstanty DO koda: TASM 4.1 ne dopuskaet vperyod ssylok na EQU, a dannye v
-; .MODEL TINY ne mogut idti ranshe koda. Dliny fragmentov zadyty chislitel'no
-; i proveryajutsja assertom v segm. dannyh (nizhe).
-;-----------------------------------------------------------------------------
+
 MAXHIT  EQU  32
 NEXMAX  EQU  64
 FILMAX  EQU  250
@@ -57,16 +25,13 @@ RCtx    EQU  20
 EMLN    EQU  158
 LNLN    EQU  60
 WRLN    EQU  7
-CTXMAX  EQU  120                      ; predel kopii stroki konteksta
+CTXMAX  EQU  120                      
 
-;-----------------------------------------------------------------------------
-; Konstanty. VSE oni opredeleny DO koda: TASM 4.1 ne dopuskaet vperyod
-; ssylok na EQU, a dannye v .MODEL TINY ne mogut stat' ranshe koda.
-;-----------------------------------------------------------------------------
-RECN    EQU  24                       ; chislo zapeisej v tablice
-EMLN    EQU  158                      ; dulina EmbTxt (poschitana otdel'nym skriptom,
-LNLN    EQU  60                       ;  doliny proveryajutsja samoproverkoj nizhe i
-WRLN    EQU  7                        ;  vsemi testami T03..T26)
+
+RECN    EQU  24                       
+EMLN    EQU  158                      
+LNLN    EQU  60                       
+WRLN    EQU  7                        
 
 Start:
 IFDEF NOWAIT
@@ -75,18 +40,16 @@ ELSE
         jmp  Interact
 ENDIF
 
-;-----------------------------------------------------------------------------
-; ShowS msg - pechat' stroki, zakanivajushhejsja na '$'
-;-----------------------------------------------------------------------------
+
 ShowS   MACRO msg
         lea  dx, msg
         mov  ah, 09h
         int  21h
         ENDM
 
-;-----------------------------------------------------------------------------
-; Pnib: DL = 0..15 -> odna shestnadcatrichnaja cifra. Vsjo sohranjaet.
-;-----------------------------------------------------------------------------
+
+
+
 Pnib:   push ax dx
         mov  al, dl
         and  al, 0Fh
@@ -101,9 +64,7 @@ Pn_o:   mov  dl, al
         pop  dx ax
         ret
 
-;-----------------------------------------------------------------------------
-; Phex16: AX -> 4 shestnadcatrichnyh cifry
-;-----------------------------------------------------------------------------
+
 Phex16: push ax bx cx dx si di
         mov  bx, ax
         mov  cl, 12
@@ -116,9 +77,8 @@ Px_s:   mov  ax, bx
         pop  di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; Pdec: AX (bezznak.) -> desjatichnaja bez voidushhih nulej. Vsjo sohranjaet.
-;-----------------------------------------------------------------------------
+
+
 Pdec:   push ax bx cx dx si di
         lea  si, DigBuf + 5
         mov  bx, ax
@@ -142,9 +102,9 @@ Pd_p:   mov  dl, byte ptr [si]
 Pd_d:   pop  di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; Pdec2: AX = 0..99 -> rovno dve cifry (nomera testov)
-;-----------------------------------------------------------------------------
+
+
+
 Pdec2:  push ax bx cx dx
         xor  ah, ah
         mov  cl, 10
@@ -161,10 +121,10 @@ Pdec2:  push ax bx cx dx
         pop  dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; Praw: DS:SI = bufer, CX = dlina -> pechat' kak jestvo baitov (bez '$').
-; Sohranjaet vsjo, v tom chisle SI i CX.
-;-----------------------------------------------------------------------------
+
+
+
+
 Praw:   push ax bx cx dx si di
 Pr_l:   cmp  cx, 0
         je   Pr_f
@@ -177,10 +137,10 @@ Pr_l:   cmp  cx, 0
 Pr_f:   pop  di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; MakeLower: DS:SI -> ES:DI, CX = dlina. A..Z -> a..z, ostal'noe bez izmenenij.
-; Dlina sohranjaetsja, znachit smeshhenija v kopii i v originale odinakovie.
-;-----------------------------------------------------------------------------
+
+
+
+
 MakeLower:
         push ax bx cx dx si di
 Ml_l:   cmp  cx, 0
@@ -199,9 +159,9 @@ Ml_s:   mov  byte ptr [di], al
 Ml_f:   pop  di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; AddHit: VHOD AX = smeshchenie -> Hits[HitCnt]; cap MAXHIT -> HitTrunc=1
-;-----------------------------------------------------------------------------
+
+
+
 AddHit: push ax bx cx dx si di bp
         cmp  word ptr HitCnt, MAXHIT
         jae  Ah_full
@@ -217,9 +177,9 @@ Ah_full:
         pop  bp di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; KmpBuild: PB/PPL -> NextArr[] (prefiks-funkcija, bajty)
-;-----------------------------------------------------------------------------
+
+
+
 KmpBuild:
         push ax bx cx dx si di bp
         mov  bp, word ptr PB
@@ -251,11 +211,11 @@ Kb_s:   mov  ax, di
 Kb_f:   pop  bp di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; ScanNaive: sdvig okna na 1, sravnenie do pervogo raschozhdenija.
-; Vhod: TB/TPL, PB/PPL. Vyhod: Hits/HitCnt/HitTrunc, NnCmp.
-; DX = dlina obrazca (schet sravnenij stoit MEZHDU dvumja cmp, ne portit ZF).
-;-----------------------------------------------------------------------------
+
+
+
+
+
 ScanNaive:
         push ax bx cx dx si di bp
         mov  word ptr HitCnt, 0
@@ -265,8 +225,8 @@ ScanNaive:
         je   SN_f
         mov  ax, word ptr TPL
         sub  ax, word ptr PPL
-        jc   SN_f                       ; m > n -> vhozhdenij net
-        mov  cx, ax                     ; maksimal'nyj sdvig okna
+        jc   SN_f                       
+        mov  cx, ax                     
         mov  bp, word ptr PB
         mov  dx, word ptr PPL
         xor  si, si
@@ -274,7 +234,7 @@ SN_i:   mov  bx, word ptr TB
         add  bx, si
         xor  di, di
 SN_j:   cmp  di, dx
-        jae  SN_hit                     ; ves' obrazec sovpal
+        jae  SN_hit                     
         inc  word ptr NnCmp
         mov  al, byte ptr [bx+di]
         cmp  al, byte ptr [bp+di]
@@ -289,10 +249,10 @@ SN_n:   inc  si
 SN_f:   pop  bp di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; ScanKmp: linejnyj prohod po prefiks-funkcii. KpCmp - chislo sravnenij
-; (otkat po Next[] sravneniem ne schitaetsja) -> ocenka <= 2n.
-;-----------------------------------------------------------------------------
+
+
+
+
 ScanKmp:
         push ax bx cx dx si di bp
         mov  word ptr HitCnt, 0
@@ -303,15 +263,15 @@ ScanKmp:
         je   SK_f
         mov  ax, word ptr TPL
         sub  ax, word ptr PPL
-        jc   SK_f                       ; m > n -> vhozhdenij net
+        jc   SK_f                       
         cmp  word ptr PPL, NEXMAX
-        ja   SK_f                       ; za predely NextArr ne zahodim
+        ja   SK_f                       
         call KmpBuild
         mov  bx, word ptr TB
         mov  bp, word ptr PB
         mov  dx, word ptr PPL
-        xor  si, si                     ; i
-        xor  di, di                     ; j
+        xor  si, si                     
+        xor  di, di                     
 SK_l:   cmp  si, word ptr TPL
         jae  SK_f
         inc  word ptr KpCmp
@@ -342,11 +302,11 @@ SK_c:   cmp  di, dx
 SK_f:   pop  bp di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; ScanCmpsb: tot zhe sdvig okna, no sravnenie komandoj REPE CMPSB.
-; POSLE repe: CX = nesravnennye ostalis', ZF=1 esli vso sovpalo.
-; Sravnenij na okne = PPL - CX. Flaga proveryajutsja srazu za repe.
-;-----------------------------------------------------------------------------
+
+
+
+
+
 ScanCmpsb:
         push ax bx cx dx si di bp
         mov  word ptr HitCnt, 0
@@ -381,10 +341,10 @@ CB_n:   inc  bp
 CB_f:   pop  bp di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; SaveRef: snimat' massiva Hits -> RefHits/RefCnt
-; CmpRef: CF=1 esli tekushij Hits/HitCnt sovpal s RefHits/RefCnt
-;-----------------------------------------------------------------------------
+
+
+
+
 SaveRef:
         push ax bx cx dx si
         mov  ax, word ptr HitCnt
@@ -422,11 +382,11 @@ Cx_ne:  clc
         pop  si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; Search3: tri yadra na odnom i tom ze tekste + ih vzaimnaja proverka.
-; Vyhod: AgNN=1 esli naive i REPE CMPSB dali odinovye massivy, AgKP=1 esli KMP.
-; ITOGOVYE pozicii - iz prohodja KMP (poslednego), esli on soglasovan.
-;-----------------------------------------------------------------------------
+
+
+
+
+
 Search3:
         push ax bx cx dx si di bp
         call ScanNaive
@@ -444,9 +404,9 @@ S3_1:   mov  word ptr AgKP, 0
 S3_2:   pop  bp di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; LineCol: AX = smeshchenie v OB/OL -> LcLine, LcCol (1-based, LF = konec stroki)
-;-----------------------------------------------------------------------------
+
+
+
 LineCol:
         push ax bx cx dx si di
         mov  bx, word ptr OB
@@ -467,13 +427,13 @@ Lc_d:   sub  cx, word ptr LcLast
         pop  di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-;-----------------------------------------------------------------------------
-; PrintCtx: AX = smeshchenie -> stroka konteksta i «karetka» s podsvetkoj
-; (to zhe, chto videol by pol'zovatel v redaktore pri nahozhdenii).
-; Kontekst kopiruetся v CtxBuf i pechataetsja INT 21h/09h s '$' – tak programma
-; ne mozhet pechat' za predely bufera. Otsyupka schitaetsja po CarN, ne po AX.
-;-----------------------------------------------------------------------------
+
+
+
+
+
+
+
 PrintCtx:
         push ax bx cx dx si di bp
         mov  bx, word ptr OB
@@ -516,7 +476,7 @@ Pc_e:   mov  byte ptr [bp], '$'
         jne  Pc_ok0
         mov  ax, 1
 Pc_ok0: dec  ax
-        mov  word ptr CarN, ax      ; predel V PAMYATI: INT 21h/09h menuet AX i AH
+        mov  word ptr CarN, ax      
         xor  bx, bx
 Pc_sp:  cmp  bx, word ptr CarN
         jae  Pc_car
@@ -536,8 +496,8 @@ Pc_u:   cmp  cx, 0
 Pc_f:   pop  bp di si dx cx bx ax
         ret
 
-; LoadFile: d:\text.txt -> FileBuf/FileLen (INT 21h/3Dh,3Fh,3Eh)
-;-----------------------------------------------------------------------------
+
+
 LoadFile:
         push ax bx cx dx
         mov  word ptr FileLen, 0
@@ -559,9 +519,9 @@ Lf_cl:  mov  ah, 3Eh
 Lf_err: pop dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; SetText: AX = kod istochnika (0 emb, 1 fajl, 2 long60, 3 worst7) -> OB/OL
-;-----------------------------------------------------------------------------
+
+
+
 SetText:
         push ax cx
         cmp  ax, 0
@@ -585,10 +545,10 @@ St_3:   mov  word ptr OB, offset WorstBuf
 St_f:   pop  cx ax
         ret
 
-;-----------------------------------------------------------------------------
-; Prepare: BX = zapis' tablicy -> OB/OL/TB/TPL/PB/PPL (s ponizeniem registra,
-; esli v zapisi trefiruet rezhim «bez uchyta registra»)
-;-----------------------------------------------------------------------------
+
+
+
+
 Prepare:
         push ax bx cx dx si di
         mov  ax, word ptr [bx+RSrc]
@@ -616,10 +576,10 @@ Prepare:
 Pp_f:   pop  di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; Verdict: sravnenie fakt/ochkanie (5 polej + 2 flaga soglasija)
-; -> AX = 1 (PASS) / 0 (FAIL). BX = zapis' tablicy.
-;-----------------------------------------------------------------------------
+
+
+
+
 Verdict:
         push bx cx dx si
         xor  ax, ax
@@ -646,10 +606,10 @@ Verdict:
 Vd_f:   pop  si dx cx bx
         ret
 
-;-----------------------------------------------------------------------------
-; RunRec: BX = offset zapisi tablicy (REC bajt) -> stroka rezultata, proverka,
-; PassCnt/FailCnt. BX sohranjaetsja vsema podprogramami.
-;-----------------------------------------------------------------------------
+
+
+
+
 RunRec:
         push ax bx cx dx si di bp
         call Prepare
@@ -756,9 +716,9 @@ Rr_eol: ShowS CrLf
 Rr_f:   pop  bp di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; TestFile (T01): fajl prochitan celikom
-;-----------------------------------------------------------------------------
+
+
+
 TestFile:
         push ax bx cx dx si
         ShowS T01a
@@ -780,9 +740,9 @@ Tf_e:   ShowS CrLf
         pop  si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; TestNext (T02): prefiks-funkcija dlja abababca = 0 0 1 2 3 4 0 1
-;-----------------------------------------------------------------------------
+
+
+
 TestNext:
         push ax bx cx dx si di
         ShowS T02a
@@ -815,9 +775,9 @@ Tn_e:   ShowS CrLf
         pop  di si dx cx bx ax
         ret
 
-;-----------------------------------------------------------------------------
-; AutoRun: avtomatrica T01..T26
-;-----------------------------------------------------------------------------
+
+
+
 AutoRun:
         mov  word ptr PassCnt, 0
         mov  word ptr FailCnt, 0
@@ -851,9 +811,9 @@ Ar_q:   ShowS CrLf
         mov  ax, 4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
-; Interact: ruchevoj «Find» - tekst s klaviatury ili fajl, pechat' vseh vhozhdenij
-;-----------------------------------------------------------------------------
+
+
+
 IFNDEF NOWAIT
 Interact:
         ShowS HeadI
@@ -963,14 +923,14 @@ I_again:
         je   I_go
         cmp  al, 'Y'
         jne  I_bye
-I_go:   push offset I_loop                ; perehod nazad dalshe 127 baitov
-        ret                               ; -> ekvivalent jmp I_loop
+I_go:   push offset I_loop                
+        ret                               
 I_bye:  ShowS Bye
         ShowS CrLf
         mov  ax, 4C00h
         int  21h
 
-;-----------------------------------------------------------------------------
+
 ReadLine:
         push ax bx cx dx si di
         mov  dx, si
@@ -989,12 +949,12 @@ Rd_f:   pop  di si cx dx bx ax
         ret
 ENDIF
 
-;=============================================================================
-; Dannye (v .MODEL TINY - posle koda)
-;=============================================================================
 
-;--- teksty ---
-EmbTxt  DB "to be or not to be, that is the question;",13,10
+
+
+
+
+EmbTxt  DB "to be or not to be, that is the question
         DB "whether this is wisdom, or a fool's mistake.",13,10
         DB "aaaa abab abcabxabcd find FIND Find fInD",13,10
         DB "the end of the model text",13,10
@@ -1010,7 +970,7 @@ WorstBuf DB 'aaaaaab'
         DB (WRLN - ($ - WorstBuf)) dup(0)
         ENDIF
 
-;--- obrazcy ---
+
 PatTo   DB 'to'
 PatBe   DB 'be'
 PatAa   DB 'aa'
@@ -1023,7 +983,7 @@ PatEm   DB '-'
 PatModel DB 'model'
 PatModelU DB 'MODEL'
 PatMist DB 'mistake.'
-PatQuest DB 'question;'
+PatQuest DB 'question
 PatLine4 DB 'the end of the model text'
 PatA    DB 'A'
 PatAaab DB 'aaab'
@@ -1032,8 +992,8 @@ PatW7   DB 'aaaaaab'
 PatA11  DB 'aaaaaaaaaab'
 PatAbc  DB 'abababca'
 
-;--- tablica testov: num, src, pat, plen, case, cnt, off, line, col, trunc, ctx ---
-;     ochakaniya poschitany otdel'nyim nezavisimym skriptom (sm. ZADANIE.txt)
+
+
 Tbl:
         DW 3,  0, offset PatTo,    2, 0,  2,  0, 1,  1, 0, 1
         DW 4,  0, offset PatBe,    2, 0,  2,  3, 1,  4, 0, 0
@@ -1059,9 +1019,9 @@ Tbl:
         DW 24, 1, offset PatModel, 5, 1,  4,125, 3, 10, 0, 1
         DW 25, 1, offset PatModelU, 5, 0,  1,158, 3, 43, 0, 0
         DW 26, 1, offset PatZz,    2, 0,  0,  0, 0,  0, 0, 0
-TblEnd:                             ; konec tablicy (spravochno)
+TblEnd:                             
 
-;--- rabchie peremennye ---
+
 HitCnt  DW 0
 HitTrunc DW 0
 NnCmp   DW 0
@@ -1099,14 +1059,14 @@ CtxBuf  DB CTXMAX+2 dup(?)
 DigBuf  DB 6 dup(?)
 ExpNext DB 0,0,1,2,3,4,0,1
 
-;--- bufery vvoda (tol'ko interaktivnyj rezhim) ---
+
 CmdBuf  DB 4, 0, 6 dup(?)
 TxtBuf  DB 200, 0, 202 dup(?)
 PatBuf  DB 40, 0, 42 dup(?)
 CasBuf  DB 4, 0, 6 dup(?)
 AgnBuf  DB 4, 0, 6 dup(?)
 
-;--- soobshchenija (ASCII: vyvod v konsoli cp866, kirilica v nikh ne kladetsja) ---
+
 HeadA   DB 'KR7_2: poisk modeli (obrazca) v tekste - avtomatitcheskaja proverka$'
 HeadB   DB 'Yadra: naive / KMP(Next[]) / REPE CMPSB. ag=11 - vse tri dali odinovye pozicii.$'
 Tk      DB 'T$'
