@@ -83,12 +83,10 @@ DbgHandler:
         mov  dx,offset MsgEol
         call PrintStr
 
-IFNDEF NOWAIT
         sti                        
         mov  ah,00h
         int  16h
         cli
-ENDIF
         jmp  .Done
 
 .Stop:
@@ -104,16 +102,12 @@ ENDIF
         pop  ax
         iret
 
-
-
-
 Thread:
         add  ax,1
         add  ax,2
         ret                        
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -126,7 +120,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -178,3 +171,4 @@ MsgDone  DB "DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
         END Start
+

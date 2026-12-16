@@ -15,11 +15,7 @@ Start:
         mov  dx,offset MsgEol
         call PrintStr
 
-IFDEF NOWAIT
-        mov  byte ptr [Seconds],1
-ELSE
         mov  byte ptr [Seconds],10
-ENDIF
 
         or   al,02h                
         out  21h,al
@@ -85,7 +81,6 @@ MsgEol        DB 13,10,"$"
 MsgDone       DB "keyboard IRQ1 enabled again, DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -98,7 +93,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -109,7 +103,6 @@ PrintStr:
         pop  ax
         ret
 
-PrintHex16:
         push ax
         push bx
         push cx
@@ -162,3 +155,4 @@ PrintHexByte:
         ret
 
         END Start
+

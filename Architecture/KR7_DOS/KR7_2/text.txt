@@ -1,4 +1,4 @@
-KR7_2 sample document for the pattern search program.
+IKR7_2 sample document for the pattern search program.
 It is read from disk through INT 21h functions 3Dh and 3Fh.
 The word model appears here: a model, THE MODEL, and a model.
 External text proves the same search kernel works on a file.

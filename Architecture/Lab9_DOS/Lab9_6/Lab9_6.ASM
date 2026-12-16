@@ -10,18 +10,6 @@ Start:
         call PrintStr
         mov  byte ptr [LedMask],0
 
-IFDEF NOWAIT
-        mov  dx,offset MsgNowait
-        call PrintStr
-        mov  al,07h                
-        call SetLeds
-        call ShowState
-        mov  al,00h                
-        call SetLeds
-        call ShowState
-        jmp  Finish
-ENDIF
-
 MainLoop:
         push 40h                   
         pop  es
@@ -129,7 +117,6 @@ LedMask DB 0
 AckRes  DB 0
 
 MsgHead    DB 13,10,"LED control: command 0EDh + mask (Caps=04,Num=02,Scroll=01)",13,10,"$"
-MsgNowait  DB "[NOWAIT] all on, then all off:",13,10,"$"
 MsgMask    DB "mask=$"
 MsgAck     DB "  ACK=$"
 MsgAckOk   DB "0FAh (ok)",13,10,"$"
@@ -138,7 +125,6 @@ MsgDone    DB 13,10,"DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -151,7 +137,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -162,7 +147,6 @@ PrintStr:
         pop  ax
         ret
 
-PrintHex16:
         push ax
         push bx
         push cx
@@ -214,3 +198,4 @@ PrintHexByte:
         pop  ax
         ret
 END Start
+

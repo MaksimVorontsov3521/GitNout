@@ -6,16 +6,26 @@
             "type": "shell",
             "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
             "args": [
-                "-c", "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
-                "-c", "mount d ${workspaceFolder}",
-                "-c", "d:",
-                "-c", "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
-                "-c", "cd build",
-                "-c", "tasm /zi ..\\Lab10_3.ASM",
-                "-c", "tlink /v /t Lab10_3",
-                "-c", "Lab10_3",
-                "-c", "pause",
-                "-c", "exit"
+                "-c",
+                "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
+                "-c",
+                "mount d ${workspaceFolder}",
+                "-c",
+                "d:",
+                "-c",
+                "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
+                "-c",
+                "cd build",
+                "-c",
+                "tasm /zi ..\\Lab10_3.ASM",
+                "-c",
+                "tlink /v /t Lab10_3",
+                "-c",
+                "Lab10_3",
+                "-c",
+                "pause",
+                "-c",
+                "exit"
             ],
             "problemMatcher": [],
             "group": {
@@ -28,35 +38,24 @@
             "type": "shell",
             "command": "D:\\Desktop\\NF\\GitNout\\Architecture\\DOSBox\\DOSBox.exe",
             "args": [
-                "-c", "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
-                "-c", "mount d ${workspaceFolder}",
-                "-c", "d:",
-                "-c", "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
-                "-c", "cd build",
-                "-c", "tasm /zi ..\\Lab10_3.ASM",
-                "-c", "tlink /v /t Lab10_3",
-                "-c", "td Lab10_3"
+                "-c",
+                "mount c D:\\Desktop\\NF\\GitNout\\Architecture\\C",
+                "-c",
+                "mount d ${workspaceFolder}",
+                "-c",
+                "d:",
+                "-c",
+                "set PATH=%PATH%;c:\\NTA;c:\\TCC\\TC",
+                "-c",
+                "cd build",
+                "-c",
+                "tasm /zi ..\\Lab10_3.ASM",
+                "-c",
+                "tlink /v /t Lab10_3",
+                "-c",
+                "td Lab10_3"
             ],
             "problemMatcher": []
-        },
-        {
-            "label": "Selftest: capture output (DOSBox -> build\\run.txt)",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}\\..\\autotest.ps1",
-                "-Only",
-                "${workspaceFolder}"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "problemMatcher": [],
-            "detail": "Перехват вывода в build\\run.txt (autotest.ps1, сборка с /dNOWAIT)."
         }
     ]
 }

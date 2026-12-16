@@ -2,9 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#ifndef NOWAIT
 #include <conio.h>
-#endif
 
 #define NFRAC 90
 
@@ -14,11 +12,9 @@ static int head, per;
 
 static void wait_enter(void)
 {
-#ifndef NOWAIT
     printf("\n>>> Press Enter to continue... ");
     while (getch() != 13) {}
     printf("\n");
-#endif
 }
 
 static void gen_bits(void)
@@ -76,7 +72,6 @@ static void put_bits(char *dst, unsigned v, int n)
     for (i = 0; i < n; i++) dst[i] = (char) ('0' + (int) ((v >> (n - 1 - i)) & 1u));
 }
 
-
 static int round_field(int s0, int n, char *out, int *pg, int *pr, int *ps, int *pinc)
 {
     int i, inc;
@@ -96,7 +91,6 @@ static int round_field(int s0, int n, char *out, int *pg, int *pr, int *ps, int 
     }
     return 1;
 }
-
 
 static void bits_to_bytes(const char *bits, int n, unsigned char *b)
 {
@@ -250,9 +244,8 @@ int main(void)
     printf("-> %s\n", same(bvv, mk, 10) ? "OK" : "DIFFER");
     printf("     printf: float %%.8f = %.8f\n", cf);
     printf("             double %%.8lf = %.8lf\n", cd);
-#ifndef NOWAIT
     printf("\n>>> Press any key to finish... ");
     getch();
-#endif
     return 0;
 }
+

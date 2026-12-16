@@ -31,7 +31,7 @@ MainLoop:
         mov  dx,offset MsgScan
         call PrintStr
         call PrintHexByte
-        
+
         mov  bl,[RingTail]
         xor  bh,bh
         mov  al,[RingBuf+bx]
@@ -47,26 +47,6 @@ MainLoop:
 CheckExit:
         cmp  byte ptr [ExitFlag],0
         jne  Finish
-IFDEF NOWAIT
-        cmp  byte ptr [Injected],0
-        jne  MainLoop
-        mov  byte ptr [Injected],1
-        mov  dx,offset MsgInject
-        call PrintStr
-        mov  al,1Eh
-        mov  ah,00h
-        call PutPair                
-        mov  al,1Eh
-        mov  ah,02h
-        call PutPair                
-        mov  al,1Eh
-        mov  ah,04h
-        call PutPair                
-        mov  al,1Eh
-        mov  ah,08h
-        call PutPair                
-        mov  byte ptr [ExitFlag],1
-ENDIF
         jmp  MainLoop
 
 Finish:
@@ -106,7 +86,6 @@ ShowVec:
         pop  ax
         ret
 
-PutPair:                           
         push bx
         push ax
         mov  bl,[RingHead]
@@ -160,7 +139,6 @@ KbdIsr:
 RingHead  DB 0
 RingTail  DB 0
 ExitFlag  DB 0
-Injected  DB 0
 ShiftFlags DB 0
 RingBuf   DB 16 DUP(0)
 OldVec    DD 0
@@ -170,13 +148,11 @@ MsgVecBefore  DB "vector 09h before=$"
 MsgVecAfter   DB "vector 09h after =$"
 MsgScan       DB "IRQ1: scan=$"
 MsgFlags      DB "  flags=$"
-MsgInject     DB 13,10,"[NOWAIT] synthetic IRQ1 events:",13,10,"$"
 MsgEol        DB 13,10,"$"
 MsgDone       DB 13,10,"vector 09h restored, DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -189,7 +165,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -252,3 +227,4 @@ PrintHexByte:
         pop  ax
         ret
 END Start
+

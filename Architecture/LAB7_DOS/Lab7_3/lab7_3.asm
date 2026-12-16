@@ -15,7 +15,6 @@ START:
         ShowS MsgHead
         ShowS MsgLegend
 
-        
         fstcw CWv
         ShowS MsgCw
         mov  ax, CWv
@@ -47,7 +46,6 @@ START:
         call Pnib
         ShowS MsgCr
 
-        
         fstsw SWv
         ShowS MsgSw0
         call PrintSW
@@ -78,16 +76,11 @@ START:
         ShowS MsgSw4
         call PrintSW
 
-IFNDEF NOWAIT
         ShowS MsgPause
         mov  ah, 00h
         int  16h
-ENDIF
         mov  ax, 4C00h
         int  21h
-
-
-
 
 PrintSW PROC
         mov  ax, SWv
@@ -182,3 +175,4 @@ MsgCr     DB 13,10,'$'
 MsgPause  DB 13,10,'>>> Press any key to finish... ','$'
 
 END START
+

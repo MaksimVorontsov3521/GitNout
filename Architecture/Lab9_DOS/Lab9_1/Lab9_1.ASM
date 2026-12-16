@@ -50,30 +50,6 @@ MainLoop:
 CheckExit:
         cmp  byte ptr [ExitFlag],0
         jne  Finish
-IFDEF NOWAIT
-        cmp  byte ptr [Injected],0
-        jne  MainLoop
-        mov  byte ptr [Injected],1
-        mov  dx,offset MsgInject
-        call PrintStr
-        mov  al,1Eh
-        call PutScan                
-        mov  al,9Eh
-        call PutScan                
-        mov  al,2Ah
-        call PutScan                
-        mov  al,0AAh
-        call PutScan                
-        mov  al,1Dh
-        call PutScan                
-        mov  al,9Dh
-        call PutScan                
-        mov  al,38h
-        call PutScan                
-        mov  al,0B8h
-        call PutScan                
-        mov  byte ptr [ExitFlag],1
-ENDIF
         jmp  MainLoop
 
 Finish:
@@ -117,7 +93,6 @@ ScanIsr:
         pop  ax
         iret
 
-PutScan:                            
         push bx
         push ax
         mov  bl,[RingHead]
@@ -130,7 +105,6 @@ PutScan:
         ret
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -143,7 +117,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -154,7 +127,6 @@ PrintStr:
         pop  ax
         ret
 
-PrintHex16:
         push ax
         push bx
         push cx
@@ -209,7 +181,6 @@ PrintHexByte:
 RingHead  DB 0
 RingTail  DB 0
 ExitFlag  DB 0
-Injected  DB 0
 LastScan  DB 0
 RingBuf   DB 16 DUP(0)
 OldOfs    DW 0
@@ -220,7 +191,7 @@ MsgScan   DB "scan=$"
 MsgDown   DB "  PRESS   (bit7=0)$"
 MsgUp     DB "  RELEASE (bit7=1)$"
 MsgEol    DB 13,10,"$"
-MsgInject DB 13,10,"[NOWAIT] synthetic scan codes:",13,10,"$"
 MsgDone   DB 13,10,"vector 09h restored, DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 END Start
+

@@ -29,9 +29,6 @@ Start:
         push offset Debuggee
         iret                       
 
-
-
-
 Exit:
         popf                       
         mov  ResAX,ax
@@ -103,12 +100,10 @@ Stepper:
         mov  dx,offset MsgEol
         call PrintStr
 
-IFNDEF NOWAIT
         sti                        
         mov  ah,00h
         int  16h
         cli
-ENDIF
         jmp  .Done
 
 .LastStep:
@@ -124,9 +119,6 @@ ENDIF
         pop  ax
         iret
 
-
-
-
 Debuggee:
         mov  ax,0001h
         add  ax,0002h
@@ -141,7 +133,6 @@ PauseExit:
         int  21h
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -154,12 +145,8 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
-
-
-
 
 PrintStr:                          
         push ax
@@ -194,9 +181,6 @@ PrintHex16:
         pop  ax
         ret
 
-
-
-
 StepCount DW 0
 ResAX     DW 0
 ResBX     DW 0
@@ -218,3 +202,4 @@ MsgDone  DB "DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
         END Start
+

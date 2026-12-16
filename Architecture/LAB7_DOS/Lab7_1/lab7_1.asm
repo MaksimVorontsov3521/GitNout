@@ -15,38 +15,13 @@ START:
         finit
         ShowS MsgHead
 
-IFDEF NOWAIT                    
-        lea  dx, FName
-        mov  ax, 3D00h          
-        int  21h
-        jc   L_useDefault
-        mov  bx, ax
-        lea  dx, Line + 2
-        mov  ah, 3Fh
-        mov  cx, 80
-        int  21h
-        mov  byte ptr Line + 1, al      
-        mov  ah, 3Eh
-        int  21h                        
-        mov  byte ptr Line, 80
-        jmp  L_close_line
-L_useDefault:                           
-        lea  si, DefLine
-        lea  di, Line + 2
-        mov  cx, DefLen
-        rep  movsb
-        mov  byte ptr Line, 80
-        mov  byte ptr Line + 1, DefLen
-ELSE
         ShowS MsgPrompt
         mov  byte ptr Line, 80
         mov  byte ptr Line + 1, 0
         lea  dx, Line
         mov  ah, 0Ah
         int  21h
-ENDIF
 
-L_close_line:
         lea  si, Line + 2
         mov  al, Line + 1
         mov  ah, 0
@@ -55,7 +30,6 @@ L_close_line:
         mov  EndPtr, si
         lea  si, Line + 2
 
-        
         call ParseNum
         fstp tbyte ptr NumA
         ShowS MsgA
@@ -72,8 +46,6 @@ L_close_line:
         fld  tbyte ptr NumC
         call Pfloat
 
-        
-        
         finit
         fld  tbyte ptr NumA
         fld  tbyte ptr NumB
@@ -96,23 +68,17 @@ L_close_line:
         call Pfloat
         ShowS MsgCr
 
-        
         ShowS MsgHead2
         mov  word ptr CWt, 007Fh        
         call MantPC
         mov  word ptr CWt, 037Fh        
         call MantPC
 
-IFNDEF NOWAIT
         ShowS MsgPause
         mov  ah, 00h
         int  16h
-ENDIF
         mov  ax, 4C00h
         int  21h
-
-
-
 
 MantPC PROC
         fldcw CWt
@@ -140,10 +106,6 @@ MantPC PROC
         ShowS MsgCr
         ret
 MantPC ENDP
-
-
-
-
 
 ParseNum PROC
         mov  word ptr SignFlag, 0
@@ -243,11 +205,6 @@ L_pn_build:
 L_pn_ret:
         ret
 ParseNum ENDP
-
-
-
-
-
 
 Pfloat PROC
         push si                         
@@ -356,9 +313,6 @@ L_nib_ok:
         ret
 Pnib ENDP
 
-
-
-
 NumA      DB  10 DUP(?)         
 NumB      DB  10 DUP(?)
 NumC      DB  10 DUP(?)
@@ -375,9 +329,6 @@ OneI      DW  1
 CentI     DW  100
 Line      DB  84 DUP(?)         
 EndPtr    DW  ?
-DefLen    EQU 16
-DefLine   DB  16h, 2Eh, 30h, 32h, 20h, 33h, 2Eh, 35h, 20h, 2Dh, 30h, 2Eh, 31h, 32h, 35h, 0Dh
-FName     DB  64h, 3Ah, 5Ch, 69h, 6Eh, 2Eh, 74h, 78h, 74h, 0    
 
 MsgHead   DB  '--- 1) THREE NUMBERS INTO FPU, SUM ---',13,10,'$'
 MsgPrompt DB  '  enter three numbers separated by spaces: ','$'
@@ -395,3 +346,4 @@ MsgCr     DB  13,10,'$'
 MsgPause  DB  13,10,'>>> Press any key to finish... ','$'
 
 END START
+

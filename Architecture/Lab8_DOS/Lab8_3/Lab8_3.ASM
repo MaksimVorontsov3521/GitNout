@@ -7,7 +7,6 @@ Start:
         mov  dx,offset MsgHead
         call PrintStr
 
-
         mov  dx,offset MsgOp
         call PrintStr
         mov  bx,offset Int3Site
@@ -19,7 +18,6 @@ Start:
         call PrintHexByte
         mov  dx,offset MsgEol
         call PrintStr
-
 
         mov  ax,3503h
         int  21h
@@ -62,11 +60,9 @@ Start:
         mov  dx,offset MsgEol
         call PrintStr
 
-
         xor  ax,ax
         call Debuggee
         mov  ResAX,ax
-
 
         mov  ax,2503h
         mov  dx,Old3Ofs
@@ -190,9 +186,6 @@ Terminate:
         nop                        
         nop
 
-
-
-
 Debuggee:
         mov  ax,0001h
 Bp1:
@@ -212,7 +205,6 @@ ExitDos:
         int  21h
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -225,7 +217,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -321,3 +312,4 @@ MsgDone   DB "DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
         END Start
+

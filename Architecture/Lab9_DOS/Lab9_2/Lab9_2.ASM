@@ -21,15 +21,6 @@ Start:
         call PrintStr
         call ShowPtrs
 
-IFDEF NOWAIT
-        mov  ax,1E41h              
-        call Inject
-        mov  ax,3062h              
-        call Inject
-        mov  ax,1C0Dh              
-        call Inject
-ENDIF
-
 MainLoop:
         push 40h                   
         pop  es
@@ -85,7 +76,6 @@ Empty:
         mov  ax,4C00h
         int  21h
 
-Inject:                            
         push bx
         mov  bx,es:[41Ah]
         mov  es:[bx],ax
@@ -122,7 +112,6 @@ ShowPtrs:
         pop  ax
         ret
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -135,7 +124,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -214,3 +202,4 @@ MsgAfter  DB "end:   $"
 MsgEol    DB 13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 END Start
+

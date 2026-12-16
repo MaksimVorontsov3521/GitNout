@@ -7,12 +7,6 @@ Start:
         mov  dx,offset MsgHead
         call PrintStr
 
-IFDEF NOWAIT
-        mov  byte ptr [DelayC],0
-        mov  byte ptr [RateC],0
-        mov  dx,offset MsgNowait
-        call PrintStr
-ELSE
         mov  dx,offset MsgAskDelay
         call PrintStr
         call ReadNum
@@ -21,7 +15,6 @@ ELSE
         call PrintStr
         call ReadNum
         mov  [RateC],al
-ENDIF
 
         mov  al,[DelayC]           
         and  al,3
@@ -131,7 +124,6 @@ Param   DB 0
 AckRes  DB 0
 
 MsgHead     DB 13,10,"autorepeat: command 0F3h + (delay<<5)|rate",13,10,"$"
-MsgNowait   DB "[NOWAIT] default: delay code 0 (250 ms), rate code 0 (30/s)",13,10,"$"
 MsgAskDelay DB 13,10,"delay code 0..3 (0=250ms,1=500,2=750,3=1000): $"
 MsgAskRate  DB 13,10,"rate code 0..31 (0=30/s ... 31=2/s): $"
 MsgParam    DB "param byte=$"
@@ -143,7 +135,6 @@ MsgDone     DB "DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -156,7 +147,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -167,7 +157,6 @@ PrintStr:
         pop  ax
         ret
 
-PrintHex16:
         push ax
         push bx
         push cx
@@ -219,3 +208,4 @@ PrintHexByte:
         pop  ax
         ret
 END Start
+

@@ -72,9 +72,6 @@ HaveKey:
         mov  byte ptr [ExitFlag],1
 
 NoEvent:
-IFDEF NOWAIT
-        call NextScenario
-ENDIF
         jmp  MainLoop
 
 Finish:
@@ -86,9 +83,6 @@ Finish:
         call PauseEnter            
         mov  ax,4C00h
         int  21h
-
-
-
 
 PrintFlagsDecode:
         push ax
@@ -130,41 +124,7 @@ PrintFlagsDecode:
         pop  ax
         ret
 
-IFDEF NOWAIT
-NextScenario:
-        push ax
-        push bx
-        push cx
-        mov  al,[ScenIdx]
-        cmp  al,6
-        jae  .End
-        mov  bl,al
-        xor  bh,bh
-        mov  al,[ScenFlags+bx]
-        mov  es:[17h],al
-        mov  al,[ScenAscii+bx]
-        cmp  al,0FFh
-        je   .Skip
-        mov  ah,[ScenScan+bx]
-        push di
-        mov  di,es:[41Ah]
-        mov  es:[di],ax
-        pop  di
-        add  word ptr es:[41Ah],2
-.Skip:
-        inc  byte ptr [ScenIdx]
-        jmp  .Out
-.End:
-        mov  byte ptr [ExitFlag],1
-.Out:
-        pop  cx
-        pop  bx
-        pop  ax
-        ret
-ENDIF
-
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -177,7 +137,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -245,10 +204,6 @@ CurWord   DW 0
 LastFlags DB 0
 TmpF      DB 0
 ExitFlag  DB 0
-ScenIdx   DB 0
-ScenAscii DB 61h,41h,01h,00h,0FFh,0FFh
-ScenScan  DB 1Eh,1Eh,1Eh,1Eh,00h,00h
-ScenFlags DB 00h,02h,04h,08h,02h,00h
 
 MsgHead     DB 13,10,"read buffer without DOS/BIOS calls: 0040:041Ah/041Ch/0417h",13,10,"$"
 MsgModifier DB "MODIFIER: flags=$"
@@ -265,3 +220,4 @@ NmCaps      DB " CAPS$"
 MsgDone     DB 13,10,"buffer cleared, DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
 END Start
+

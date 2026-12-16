@@ -1,7 +1,7 @@
 
  Start  Stop   Length Name               Class
 
- 00000H 007F3H 007F4H _TEXT              CODE
- 007F4H 007F4H 00000H _DATA              DATA
+ 00000H 007F1H 007F2H _TEXT              CODE
+ 007F2H 007F2H 00000H _DATA              DATA
 
 

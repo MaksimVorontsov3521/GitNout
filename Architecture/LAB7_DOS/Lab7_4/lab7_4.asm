@@ -15,7 +15,6 @@ START:
         ShowS MsgHead
         ShowS MsgLegend
 
-        
         mov  al, 75h
         mov  ah, 35h                    
         int  21h
@@ -33,7 +32,6 @@ START:
         call Phex16
         ShowS MsgCr
 
-        
         fstcw CWsave                    
         mov  ax, CWsave
         and  ax, 0FFFBh                 
@@ -47,7 +45,6 @@ START:
         call Phex16
         ShowS MsgHCr
 
-        
         fild word ptr OneI
         fild word ptr ZeroI
         fdivp                           
@@ -60,7 +57,6 @@ START:
         ShowS MsgClass
         call ShowCls
 
-        
         ShowS MsgCnt0
         mov  al, byte ptr Hcnt
         mov  dl, al
@@ -80,7 +76,6 @@ START:
         ShowS MsgClass
         call ShowCls
 
-        
         push ds
         lds  dx, Old75                  
         mov  al, 75h
@@ -88,14 +83,11 @@ START:
         int  21h
         pop  ds
         finit                           
-IFNDEF NOWAIT
         ShowS MsgPause
         mov  ah, 00h
         int  16h
-ENDIF
         mov  ax, 4C00h
         int  21h
-
 
 ISR75 PROC
         push ax bx
@@ -111,7 +103,6 @@ ISR75 PROC
         pop  bx ax
         iret
 ISR75 ENDP
-
 
 DecodeClass PROC
         push ax cx si
@@ -146,9 +137,6 @@ L_sc_none:
         pop  dx bx
         ret
 ShowCls ENDP
-
-
-
 
 PrintSW PROC
         mov  ax, SWv
@@ -208,7 +196,6 @@ L_nib_ok:
         ret
 Pnib ENDP
 
-
 Old75   DD  ?                         
 CWsave  DW  ?                         
 CWunm   DW  ?                         
@@ -250,3 +237,4 @@ MsgNone  DB 'no unmasked case','$'
 MsgPause DB 13,10,'>>> Press any key to finish... ','$'
 
 END START
+

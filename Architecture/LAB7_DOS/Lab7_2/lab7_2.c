@@ -1,9 +1,6 @@
 #include <stdio.h>
 
-#ifndef NOWAIT
 #include <conio.h>
-#endif
-
 
 static void pbytes(const char *lbl, const void *p, int n)
 {
@@ -13,7 +10,6 @@ static void pbytes(const char *lbl, const void *p, int n)
     for (i = 0; i < n; i++) printf("%02X ", b[i]);
     printf("\n");
 }
-
 
 static void dec_ext(const char *lbl, const void *p)
 {
@@ -47,9 +43,8 @@ int main(void)
     pbytes("  VV (ST(0), 10 byte)  : ", (const void *) &e, 10);
     dec_ext("  VV decode          : ", (const void *) &e);
     printf("  printf %%f of it     : %f\n", q);
-#ifndef NOWAIT
     printf("\n>>> Press Enter to continue... ");
     while (getch() != 13) {}
-#endif
     return 0;
 }
+

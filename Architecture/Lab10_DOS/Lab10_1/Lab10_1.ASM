@@ -27,11 +27,7 @@ Start:
         mov  [InDosOff],bx
         mov  [InDosSeg],es
 
-IFDEF NOWAIT
-        mov  byte ptr [DispVec],1Ch
-ELSE
         mov  byte ptr [DispVec],09h
-ENDIF
         mov  al,[DispVec]          
         mov  ah,35h
         int  21h
@@ -104,7 +100,6 @@ Isr:
         mov  al,20h
         out  20h,al
         pop  ax
-IFNDEF NOWAIT
         in   al,60h                
         push ax
         mov  al,20h                
@@ -114,7 +109,6 @@ IFNDEF NOWAIT
         jne  .NoEsc
         mov  byte ptr [ExitFlag],1
 .NoEsc:
-ENDIF
         mov  si,[CurTask]          
         shl  si,5
         add  si,offset Ctx
@@ -164,12 +158,10 @@ ENDIF
         jmp  LoadCtx
 
 .Ignore:
-IFNDEF NOWAIT
         push ax                    
         mov  al,20h
         out  20h,al
         pop  ax
-ENDIF
         iret
 
 LoadCtx:
@@ -203,17 +195,9 @@ LoadCtx:
         pop  es
         iret
 
-
-
-
 NextTask:
         cmp  byte ptr [ExitFlag],0
         jne  .ExitSlot
-IFDEF NOWAIT
-        cmp  word ptr [SwitchCnt],12
-        jb   .Work
-        jmp  .ExitSlot
-ENDIF
 .Work:
         inc  word ptr [SwitchCnt]
         mov  ax,[CurTask]          
@@ -229,9 +213,6 @@ ENDIF
 .ExitSlot:
         mov  ax,3
         ret
-
-
-
 
 AfterTasks:
         mov  al,[DispVec]          
@@ -278,9 +259,6 @@ AfterTasks:
         mov  ax,4C00h
         int  21h
 
-
-
-
 Delay:                             
         mov  bx,004h
 .Dl:    mov  cx,0FFFFh
@@ -317,7 +295,6 @@ Task3:
         jmp  Task3
 
 PauseEnter PROC
-IFNDEF NOWAIT
         push ax
         push dx
         mov  dx,offset MsgPauseEnter
@@ -330,7 +307,6 @@ IFNDEF NOWAIT
         jne  @@wait_enter
         pop  dx
         pop  ax
-ENDIF
         ret
 PauseEnter ENDP
 
@@ -367,9 +343,6 @@ PrintHex16:
         pop  ax
         ret
 
-
-
-
 Ctx        DB 4*32 DUP(0)         
 CurTask    DW 0
 SwitchCnt  DW 0
@@ -377,12 +350,10 @@ SliceCnt   DW 0,0,0
 InitFlags  DW 0
 DispVec    DB 0
 OldVec     DD 0
-KBDOld     DD 0
 InDosOff   DW 0
 InDosSeg   DW 0
 ExitFlag   DB 0
 Started    DB 0
-SchedIdx   DW 0
 Sched      DB 0,0,0,1,1,2
 Stack1     DB 256 DUP(0)
 Stack2     DB 256 DUP(0)
@@ -401,3 +372,4 @@ MsgEol     DB 13,10,"$"
 MsgDone    DB "multitasking ended, DONE",13,10,"$"
 MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
         END Start
+

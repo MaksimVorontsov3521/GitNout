@@ -1,5 +1,0 @@
---- 2) NaN IN THE FPU: 0.0 / 0.0 ---
-  DV (double, 8 byte)  : 00 00 00 00 00 00 F8 FF 
-  VV (ST(0), 10 byte)  : 00 00 00 00 00 00 00 C0 FF FF 
-  VV decode          : sign=1 exp=7FFFh J=1 Q=1 mantissa=00000000000000  -> QNaN
-  printf %f of it     : -NAN
