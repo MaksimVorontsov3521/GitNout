@@ -5,7 +5,7 @@ ORG 100h
 
 MAXHIT  EQU  32
 NEXMAX  EQU  64
-FILMAX  EQU  250
+FILMAX  EQU  1000
 CTXMAX  EQU  120                      
 
 Start:
@@ -421,13 +421,13 @@ I_cas:  ShowS AskCase
         lea  si, CasBuf
         call ReadLine
         ShowS CrLf
-        mov  word ptr CaseF, 0
+        mov  word ptr CaseF, 1
         mov  al, byte ptr [si+2]
         cmp  al, 'y'
         je   I_lc
         cmp  al, 'Y'
         jne  I_search
-I_lc:   mov  word ptr CaseF, 1
+        I_lc:   mov  word ptr CaseF, 0 
 I_search:
         mov  ax, word ptr OB
         mov  word ptr TB, ax
@@ -499,12 +499,12 @@ I_bye:  ShowS Bye
         int  21h
 
 ReadLine:
-        push ax bx dx si di               ; cx NE sohranjaetsja: dlina uhodit v CX
+        push ax bx dx si di               
         mov  dx, si
         mov  ah, 0Ah
         int  21h
         xor  ch, ch
-        mov  cl, byte ptr [si+1]          ; real length: 0Ah does not include CR
+        mov  cl, byte ptr [si+1]          
         pop  di si dx bx ax
         ret
 
@@ -534,7 +534,7 @@ CaseF   DW 0
 Hits    DW MAXHIT dup(?)
 RefHits DW MAXHIT dup(?)
 NextArr DB NEXMAX+2 dup(?)
-LowBuf  DB 256 dup(?)
+LowBuf  DB 1024 dup(?)
 LowPat  DB 40 dup(?)
 FileBuf DB FILMAX dup(?)
 CtxBuf  DB CTXMAX+2 dup(?)
@@ -552,19 +552,20 @@ Ind8    DB '        $'
 Caret   DB '^$'
 Und1    DB '~$'
 Colon   DB ':$'
-Ofsh    DB 'ofset=$'
+
 FName   DB 'd:\text.txt',0
-HeadI   DB 'KR7_2: poisk obrazca v tekste (interaktivnyj rezhim Find)$'
-MenuI   DB 'Istochnik teksta: 1 = vvesti s klaviatury, 2 = fajl d:\text.txt -> $'
-AskPat  DB 'Vvedite obrazec: $'
-AskTxt  DB 'Vvedite tekst: $'
-AskCase DB "Uchytyvat' registr? (y/n): $"
-AskAgain DB 'Esche raz? (y/n): $'
-FoundHdr DB 'Vhozhdenija (stroka:stolbec, ofset v baitah):$'
-NotFound DB 'Sovpadenij nejdeno.$'
-HitLine DB '  stroka $'
-TruncMsg DB 'Pokazany pervye 32 - dalshe limit (kak slishkom mnogo rezultatov)$'
-ErrF    DB 'Fajl d:\text.txt ne chitaetsja.$'
-ErrP    DB 'Pustoj obrazec - poisk ne ima smysla.$'
-Bye     DB 'Koniec.$'
+HeadI   DB 'KR7_2: pattern search in text (interactive Find mode)$'
+MenuI   DB 'Text source: 1 = type from keyboard, 2 = file d:\text.txt -> $'
+AskTxt  DB 'Enter text: $'
+AskPat  DB 'Enter pattern: $'
+AskCase DB 'Case sensitive? (y/n): $'
+AskAgain DB 'Search again? (y/n): $'
+FoundHdr DB 'Matches (line:column, byte offset):$'
+NotFound DB 'No matches found.$'
+HitLine DB '  line $'
+Ofsh    DB 'offset=$'
+TruncMsg DB 'Showing first 32 - limit reached (like "too many results")$'
+ErrF    DB 'File d:\text.txt cannot be read.$'
+ErrP    DB 'Empty pattern - nothing to search.$'
+Bye     DB 'Bye.$'
         END Start

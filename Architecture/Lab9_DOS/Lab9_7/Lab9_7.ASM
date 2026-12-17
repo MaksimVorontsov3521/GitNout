@@ -42,12 +42,24 @@ Start:
         mov  dx,offset MsgAckOk
         jmp  .prA
 .no:    mov  dx,offset MsgAckNo
-.prA:    call PrintStr
-        mov  dx,offset MsgDone
+.prA:   call PrintStr
+
+        mov  dx,offset MsgTest
         call PrintStr
-        call PauseEnter            
-        mov  ax,4C00h
+TestLoop:
+        xor  ax,ax
+        int  16h
+        cmp  al,1Bh
+        je   .exitTest
+        mov  dl,al
+        mov  ah,02h
         int  21h
+        jmp  TestLoop
+.exitTest:
+        mov  dx,offset MsgEol
+        call PrintStr
+
+        jmp  Start
 
 ReadNum:
         mov  dx,offset InBuf
@@ -131,24 +143,7 @@ MsgAck      DB "ACK=$"
 MsgAckOk    DB "0FAh (ok)",13,10,"$"
 MsgAckNo    DB "no answer (emulator did not accept command)",13,10,"$"
 MsgEol      DB 13,10,"$"
-MsgDone     DB "DONE",13,10,"$"
-MsgPauseEnter DB 13,10,"--- Press Enter to Continue ---",13,10,"$"
-
-PauseEnter PROC
-        push ax
-        push dx
-        mov  dx,offset MsgPauseEnter
-        mov  ah,09h
-        int  21h
-@@wait_enter:
-        xor  ax,ax
-        int  16h
-        cmp  al,0Dh
-        jne  @@wait_enter
-        pop  dx
-        pop  ax
-        ret
-PauseEnter ENDP
+MsgTest     DB 13,10,"Hold a key to test. Press ESC to restart.",13,10,"$"
 
 PrintStr:
         push ax
@@ -157,6 +152,7 @@ PrintStr:
         pop  ax
         ret
 
+PrintHexWord:
         push ax
         push bx
         push cx
@@ -207,5 +203,5 @@ PrintHexByte:
         pop  bx
         pop  ax
         ret
-END Start
 
+END Start
